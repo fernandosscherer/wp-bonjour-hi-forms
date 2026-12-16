@@ -45,3 +45,11 @@ Or target a specific form by its ID:
 ## License
 
 This project is open-source software licensed under the [GPL-2.0-or-later](LICENSE) license.
+
+---
+
+## Support this project
+
+WP Bonjour Hi Forms is independently developed and maintained. If it helps your work, consider supporting its continued development.
+
+☕ Buy me a coffee: https://buymeacoffee.com/fscherer
