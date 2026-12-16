@@ -61,3 +61,46 @@ if (!('CommandEvent' in window)) {
     if (target) copy(button, target);
   });
 }
+
+// Interactive Hero Preview (Contact vs Newsletter)
+const previewTabs = document.querySelectorAll('.preview-tab');
+const heroShortcode = document.getElementById('hero-shortcode');
+const subjectWrap = document.getElementById('demo-subject-wrap');
+const msgWrap = document.getElementById('demo-msg-wrap');
+const lgpdWrap = document.getElementById('demo-lgpd-wrap');
+const demoStatus = document.getElementById('demo-status');
+const demoForm = document.getElementById('demo-form');
+
+previewTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const mode = tab.dataset.preview;
+    previewTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+
+    if (mode === 'newsletter') {
+      heroShortcode.textContent = '[formulario_contato id="2"]';
+      subjectWrap.hidden = true;
+      msgWrap.hidden = true;
+      lgpdWrap.hidden = false;
+    } else {
+      heroShortcode.textContent = '[formulario_contato id="1"]';
+      subjectWrap.hidden = false;
+      msgWrap.hidden = false;
+      lgpdWrap.hidden = true;
+    }
+    demoStatus.textContent = '';
+  });
+});
+
+if (demoForm) {
+  demoForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const isNewsletter = !lgpdWrap.hidden;
+    demoStatus.textContent = isNewsletter
+      ? 'Lead saved & synced to Mailchimp / ActiveCampaign.'
+      : 'Message validated, logged, and queued via WP SMTP.';
+  });
+}

@@ -34,64 +34,81 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="badge">Open Source · GPL-2.0</span>
-            <span class="badge badge-muted">v8.2 · i18n Ready</span>
-          </div>
           <h1>WordPress forms, anti-spam, and lead capture — <span class="accent">built to ship.</span></h1>
           <p class="lead">
             Create contact and newsletter forms with a visual 12-field builder, multi-layer spam protection, encrypted SMTP credentials, analytics dashboard, and native Telegram, WhatsApp, and AI chat integrations.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/fernandosscherer/wp-bonjour-hi-forms" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-primary" href="https://github.com/fernandosscherer/wp-bonjour-hi-forms" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              View on GitHub
+            </a>
             <a class="btn btn-ghost" href="#quickstart">Quick Start</a>
           </div>
-          <dl class="hero-stats">
-            <div>
-              <dt>12</dt>
-              <dd>Custom field types</dd>
-            </div>
-            <div>
-              <dt>6</dt>
-              <dd>AI providers supported</dd>
-            </div>
-            <div>
-              <dt>0</dt>
-              <dd>External PHP dependencies</dd>
-            </div>
-          </dl>
+          <ul class="hero-meta" aria-label="Plugin highlights">
+            <li><span class="meta-dot" aria-hidden="true"></span>GPL-2.0-or-later</li>
+            <li><span class="meta-dot" aria-hidden="true"></span>12 custom field types</li>
+            <li><span class="meta-dot" aria-hidden="true"></span>6 AI providers</li>
+            <li><span class="meta-dot" aria-hidden="true"></span>Zero PHP dependencies</li>
+          </ul>
         </div>
 
-        <div class="hero-card" aria-label="Plugin preview">
+        <div class="hero-card" aria-label="Interactive plugin preview">
           <div class="window-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="window-title">Shortcode &amp; Live Config</span>
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="Preview mode">
+              <button type="button" class="preview-tab is-active" role="tab" aria-selected="true" data-preview="contact">Contact</button>
+              <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="newsletter">Newsletter</button>
+            </div>
           </div>
           <div class="card-body">
-            <p class="card-label">Embed anywhere with one shortcode</p>
             <div class="code-row">
               <pre><code id="hero-shortcode">[formulario_contato id="1"]</code></pre>
               <span class="copy">
                 <button type="button" class="copy-button" command="--copy" commandfor="hero-shortcode" aria-label="Copy shortcode">
-                  <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 </button>
                 <span class="tip" role="status"></span>
               </span>
             </div>
 
-            <div class="preview-form">
-              <div class="pf-row">
-                <span class="pf-field">Full name <small>*</small></span>
-                <span class="pf-field">Email <small>*</small></span>
+            <form class="preview-form" id="demo-form" novalidate>
+              <div class="pf-row" id="demo-row-contact">
+                <label class="pf-input-wrap">
+                  <span>Full name</span>
+                  <input type="text" value="Claire Tremblay" readonly tabindex="-1">
+                </label>
+                <label class="pf-input-wrap">
+                  <span>Email</span>
+                  <input type="email" value="claire@studio.ca" readonly tabindex="-1">
+                </label>
               </div>
-              <div class="pf-field pf-full">Subject · Information / Support / Quote</div>
-              <div class="pf-field pf-tall">Message…</div>
+              <label class="pf-input-wrap" id="demo-subject-wrap">
+                <span>Subject</span>
+                <input type="text" value="Project quote &amp; timeline" readonly tabindex="-1">
+              </label>
+              <label class="pf-input-wrap" id="demo-msg-wrap">
+                <span>Message</span>
+                <textarea rows="2" readonly tabindex="-1">Bonjour! We would like to integrate a custom quote form on our WordPress site.</textarea>
+              </label>
+              <div class="pf-lgpd" id="demo-lgpd-wrap" hidden>
+                <span class="pf-check-box" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>I agree to the Privacy Policy (LGPD / GDPR)</span>
+              </div>
               <div class="pf-footer">
-                <span class="pf-shield">🛡️ Honeypot · reCAPTCHA v3 · Rate Limit</span>
-                <span class="pf-btn">Send Message →</span>
+                <span class="pf-shield">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Honeypot · reCAPTCHA v3 · Rate Limit
+                </span>
+                <button type="submit" class="pf-btn">Test Submit →</button>
               </div>
-            </div>
+              <p class="pf-status" id="demo-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </div>
@@ -101,44 +118,55 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="kicker">Core Capabilities</p>
           <h2>Everything you need in one lightweight plugin</h2>
           <p class="section-sub">Designed for agencies, freelancers, and WordPress site owners who want full control without bloated SaaS lock-in.</p>
         </div>
 
         <div class="feature-grid">
           <article class="feature-card">
-            <div class="f-icon" aria-hidden="true">🧱</div>
+            <div class="f-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
             <h3>Visual Field Builder</h3>
             <p>Build contact or newsletter forms with 12 field types: text, email, phone mask, select, radio, checkbox, textarea, number, date, file upload, star rating, and privacy consent.</p>
           </article>
 
           <article class="feature-card">
-            <div class="f-icon" aria-hidden="true">🛡️</div>
+            <div class="f-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
             <h3>Multi-Layer Anti-Spam</h3>
             <p>Block bots silently with a hidden honeypot, Google reCAPTCHA v3 score threshold, per-IP transient rate limiting, and custom blocked keyword filtering.</p>
           </article>
 
           <article class="feature-card">
-            <div class="f-icon" aria-hidden="true">📋</div>
+            <div class="f-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
             <h3>Submission Logs &amp; CSV</h3>
             <p>Search, filter, reply directly from wp-admin, schedule automatic log retention cleanup, and export submissions or leads to CSV with formula-injection protection.</p>
           </article>
 
           <article class="feature-card">
-            <div class="f-icon" aria-hidden="true">📊</div>
+            <div class="f-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
             <h3>Analytics &amp; Email Digest</h3>
             <p>Monitor delivery and spam rates from the WordPress dashboard widget, inspect hourly heatmaps and top subjects, and receive scheduled email digests.</p>
           </article>
 
           <article class="feature-card">
-            <div class="f-icon" aria-hidden="true">🔐</div>
+            <div class="f-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
             <h3>SMTP &amp; Encrypted Secrets</h3>
             <p>Configure custom SMTP hosts with TLS/SSL and send test emails directly from settings. API keys and SMTP passwords are encrypted with AES-256-CBC at rest.</p>
           </article>
 
           <article class="feature-card">
-            <div class="f-icon" aria-hidden="true">🌍</div>
+            <div class="f-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
             <h3>WordPress i18n Ready</h3>
             <p>Automatically adapts to your WordPress site and admin language. Ships with English defaults, a full <code>.pot</code> template, and compiled Brazilian Portuguese (<code>pt_BR</code>).</p>
           </article>
@@ -150,7 +178,6 @@
     <section id="integrations" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <p class="kicker">Connected Workflow</p>
           <h2>Route leads where your team already works</h2>
           <p class="section-sub">Sync newsletter subscribers, get instant mobile alerts, or qualify visitors with an AI assistant.</p>
         </div>
@@ -176,8 +203,8 @@
     <section id="quickstart" class="section">
       <div class="container narrow">
         <div class="section-head">
-          <p class="kicker">Quick Start</p>
           <h2>Up and running in 3 steps</h2>
+          <p class="section-sub">Install directly from GitHub and embed your first form in under two minutes.</p>
         </div>
 
         <ol class="steps">
@@ -189,8 +216,8 @@
                 <pre><code id="cmd-clone">cd wp-content/plugins &amp;&amp; git clone https://github.com/fernandosscherer/wp-bonjour-hi-forms.git</code></pre>
                 <span class="copy">
                   <button type="button" class="copy-button" command="--copy" commandfor="cmd-clone" aria-label="Copy git clone command">
-                    <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                   </button>
                   <span class="tip" role="status"></span>
                 </span>
@@ -212,8 +239,8 @@
                 <pre><code id="cmd-shortcode">[formulario_contato]</code></pre>
                 <span class="copy">
                   <button type="button" class="copy-button" command="--copy" commandfor="cmd-shortcode" aria-label="Copy default shortcode">
-                    <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                   </button>
                   <span class="tip" role="status"></span>
                 </span>
@@ -235,7 +262,10 @@
       <div class="support-box">
         <strong>Support this project</strong>
         <p>WP Bonjour Hi Forms is independently developed and maintained. If it helps your work, consider supporting its continued development.</p>
-        <a class="btn btn-coffee" href="https://buymeacoffee.com/fscherer" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+        <a class="btn btn-coffee" href="https://buymeacoffee.com/fscherer" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          Buy me a coffee
+        </a>
       </div>
     </div>
   </footer>
