@@ -100,7 +100,7 @@ if (demoForm) {
     event.preventDefault();
     const isNewsletter = !lgpdWrap.hidden;
     demoStatus.textContent = isNewsletter
-      ? 'Lead saved & synced to Mailchimp / ActiveCampaign.'
-      : 'Message validated, logged, and queued via WP SMTP.';
+      ? 'Demo complete. No subscriber was added.'
+      : 'Demo complete. No message was sent.';
   });
 }
