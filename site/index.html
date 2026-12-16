@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WP Bonjour Hi Forms — Open-Source WordPress Form &amp; Lead Plugin</title>
+  <meta name="description" content="Open-source WordPress plugin for contact and newsletter forms with visual field builder, anti-spam protection, submission logs, CSV export, SMTP, and AI/messaging integrations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">BH</span>
+        <span class="brand-name">WP Bonjour Hi Forms</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/fernandosscherer/wp-bonjour-hi-forms" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://github.com/fernandosscherer/wp-bonjour-hi-forms/releases" target="_blank" rel="noopener">Download v8.2</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="badge">Open Source · GPL-2.0</span>
+            <span class="badge badge-muted">v8.2 · i18n Ready</span>
+          </div>
+          <h1>WordPress forms, anti-spam, and lead capture — <span class="accent">built to ship.</span></h1>
+          <p class="lead">
+            Create contact and newsletter forms with a visual 12-field builder, multi-layer spam protection, encrypted SMTP credentials, analytics dashboard, and native Telegram, WhatsApp, and AI chat integrations.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/fernandosscherer/wp-bonjour-hi-forms" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-ghost" href="#quickstart">Quick Start</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>12</dt>
+              <dd>Custom field types</dd>
+            </div>
+            <div>
+              <dt>6</dt>
+              <dd>AI providers supported</dd>
+            </div>
+            <div>
+              <dt>0</dt>
+              <dd>External PHP dependencies</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-card" aria-label="Plugin preview">
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-title">Shortcode &amp; Live Config</span>
+          </div>
+          <div class="card-body">
+            <p class="card-label">Embed anywhere with one shortcode</p>
+            <div class="code-row">
+              <pre><code id="hero-shortcode">[formulario_contato id="1"]</code></pre>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="hero-shortcode" aria-label="Copy shortcode">
+                  <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+
+            <div class="preview-form">
+              <div class="pf-row">
+                <span class="pf-field">Full name <small>*</small></span>
+                <span class="pf-field">Email <small>*</small></span>
+              </div>
+              <div class="pf-field pf-full">Subject · Information / Support / Quote</div>
+              <div class="pf-field pf-tall">Message…</div>
+              <div class="pf-footer">
+                <span class="pf-shield">🛡️ Honeypot · reCAPTCHA v3 · Rate Limit</span>
+                <span class="pf-btn">Send Message →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Core Capabilities</p>
+          <h2>Everything you need in one lightweight plugin</h2>
+          <p class="section-sub">Designed for agencies, freelancers, and WordPress site owners who want full control without bloated SaaS lock-in.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="f-icon" aria-hidden="true">🧱</div>
+            <h3>Visual Field Builder</h3>
+            <p>Build contact or newsletter forms with 12 field types: text, email, phone mask, select, radio, checkbox, textarea, number, date, file upload, star rating, and privacy consent.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon" aria-hidden="true">🛡️</div>
+            <h3>Multi-Layer Anti-Spam</h3>
+            <p>Block bots silently with a hidden honeypot, Google reCAPTCHA v3 score threshold, per-IP transient rate limiting, and custom blocked keyword filtering.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon" aria-hidden="true">📋</div>
+            <h3>Submission Logs &amp; CSV</h3>
+            <p>Search, filter, reply directly from wp-admin, schedule automatic log retention cleanup, and export submissions or leads to CSV with formula-injection protection.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon" aria-hidden="true">📊</div>
+            <h3>Analytics &amp; Email Digest</h3>
+            <p>Monitor delivery and spam rates from the WordPress dashboard widget, inspect hourly heatmaps and top subjects, and receive scheduled email digests.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon" aria-hidden="true">🔐</div>
+            <h3>SMTP &amp; Encrypted Secrets</h3>
+            <p>Configure custom SMTP hosts with TLS/SSL and send test emails directly from settings. API keys and SMTP passwords are encrypted with AES-256-CBC at rest.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon" aria-hidden="true">🌍</div>
+            <h3>WordPress i18n Ready</h3>
+            <p>Automatically adapts to your WordPress site and admin language. Ships with English defaults, a full <code>.pot</code> template, and compiled Brazilian Portuguese (<code>pt_BR</code>).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations -->
+    <section id="integrations" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Connected Workflow</p>
+          <h2>Route leads where your team already works</h2>
+          <p class="section-sub">Sync newsletter subscribers, get instant mobile alerts, or qualify visitors with an AI assistant.</p>
+        </div>
+
+        <div class="int-grid">
+          <div class="int-card">
+            <h3>Newsletter Sync</h3>
+            <p>Automatically push opt-in leads from newsletter forms to <strong>Mailchimp</strong> and <strong>ActiveCampaign</strong> while storing a local backup in WordPress.</p>
+          </div>
+          <div class="int-card">
+            <h3>Telegram &amp; WhatsApp</h3>
+            <p>Send formatted real-time lead notifications via <strong>Telegram Bot API</strong>, <strong>Evolution API</strong>, <strong>Z-API</strong>, or a customizable <code>wa.me</code> floating chat bubble.</p>
+          </div>
+          <div class="int-card">
+            <h3>AI Chat Assistant</h3>
+            <p>Enable an optional floating AI assistant powered by <strong>Groq</strong>, <strong>OpenAI</strong>, <strong>Gemini</strong>, <strong>Anthropic</strong>, <strong>Cerebras</strong>, or <strong>OpenRouter</strong> with built-in lead capture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="kicker">Quick Start</p>
+          <h2>Up and running in 3 steps</h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Clone into your WordPress plugins directory</h3>
+              <div class="code-row">
+                <pre><code id="cmd-clone">cd wp-content/plugins &amp;&amp; git clone https://github.com/fernandosscherer/wp-bonjour-hi-forms.git</code></pre>
+                <span class="copy">
+                  <button type="button" class="copy-button" command="--copy" commandfor="cmd-clone" aria-label="Copy git clone command">
+                    <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Activate &amp; configure</h3>
+              <p>Activate <strong>WP Bonjour Hi Forms</strong> in <strong>Plugins</strong>, then open <strong>Settings → Bonjour Hi Forms</strong> for global SMTP/anti-spam or <strong>Bonjour Hi Forms → Forms</strong> to customize fields.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Embed the shortcode</h3>
+              <div class="code-row">
+                <pre><code id="cmd-shortcode">[formulario_contato]</code></pre>
+                <span class="copy">
+                  <button type="button" class="copy-button" command="--copy" commandfor="cmd-shortcode" aria-label="Copy default shortcode">
+                    <svg class="icon icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="icon icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <strong>WP Bonjour Hi Forms</strong>
+        <p>Open-source WordPress plugin licensed under <a href="https://www.gnu.org/licenses/gpl-2.0.html" target="_blank" rel="noopener">GPL-2.0-or-later</a>.</p>
+        <p>Maintained by <a href="https://github.com/fernandosscherer/" target="_blank" rel="noopener">Fernando Scherer</a>.</p>
+      </div>
+      <div class="support-box">
+        <strong>Support this project</strong>
+        <p>WP Bonjour Hi Forms is independently developed and maintained. If it helps your work, consider supporting its continued development.</p>
+        <a class="btn btn-coffee" href="https://buymeacoffee.com/fscherer" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
