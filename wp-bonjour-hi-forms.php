@@ -9,6 +9,7 @@
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wp-bonjour-hi-forms
+ * Domain Path: /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -82,7 +83,7 @@ function mif_defaults() {
         'email_destino'    => 'email@domain.com',
         'email_remetente'  => 'email@domain.com',
         'nome_remetente'   => get_bloginfo('name'),
-        'assunto_prefixo'  => mif__( '[Contact Form]' ),
+        'assunto_prefixo'  => __( '[Contact Form]', 'wp-bonjour-hi-forms' ),
         'notif_remetente'  => '1',
         // SMTP
         'smtp_ativo'       => '0',
@@ -93,10 +94,10 @@ function mif_defaults() {
         'smtp_user'        => '',
         'smtp_pass'        => '',
         // Texts
-        'titulo_form'      => mif__( 'Contact Us' ),
-        'subtitulo_form'   => mif__( 'We will get back to you as soon as possible.' ),
-        'msg_sucesso'      => mif__( '✅ Mensagem enviada com sucesso! Entraremos em contato em breve.' ),
-        'msg_erro'         => mif__( '❌ Falha ao enviar. Verifique se preencheu todos os campos do formulário.' ),
+        'titulo_form'      => __( 'Contact Us', 'wp-bonjour-hi-forms' ),
+        'subtitulo_form'   => __( 'We will get back to you as soon as possible.', 'wp-bonjour-hi-forms' ),
+        'msg_sucesso'      => __( '✅ Message sent successfully! We will get back to you soon.', 'wp-bonjour-hi-forms' ),
+        'msg_erro'         => __( '❌ Failed to send. Please check that you have filled in all form fields.', 'wp-bonjour-hi-forms' ),
         // Colors
         'cor_acento'       => '#0072ff',
         'cor_label'        => '#555555',
@@ -159,9 +160,9 @@ function mif_defaults() {
         'ai_model_anthropic'  => 'claude-haiku-4-5',
         'ai_temperature'      => '40',   // stored as int × 100 (0–100)
         'ai_max_tokens'       => '600',
-        'ai_training'         => "Você é um assistente virtual da empresa. Seja cordial, breve e direto. Responda apenas sobre os produtos e serviços da empresa. Se não souber algo, diga que vai encaminhar para um atendente humano.",
-        'ai_nome_bot'         => 'Assistente Virtual',
-        'ai_msg_inicial'      => 'Olá! 👋 Sou o assistente virtual. Como posso ajudar?',
+        'ai_training'         => __( 'You are a virtual assistant for the company. Be polite, brief, and direct. Answer only about the company\'s products and services. If you do not know something, say you will forward it to a human agent.', 'wp-bonjour-hi-forms' ),
+        'ai_nome_bot'         => __( 'Virtual Assistant', 'wp-bonjour-hi-forms' ),
+        'ai_msg_inicial'      => __( 'Hello! 👋 I am the virtual assistant. How can I help you?', 'wp-bonjour-hi-forms' ),
         'ai_pedir_lead'       => '1',
         'ai_oferecer_wa'      => '1',
         'ai_bubble_cor'       => '#7c3aed',
@@ -169,10 +170,10 @@ function mif_defaults() {
         // WhatsApp Bubble
         'wa_bubble_ativo'  => '0',
         'wa_bubble_numero' => '',
-        'wa_bubble_msg'    => 'Olá! Pode me ajudar?',
-        'wa_bubble_label'  => 'Fale conosco',
+        'wa_bubble_msg'    => __( 'Hello! Can you help me?', 'wp-bonjour-hi-forms' ),
+        'wa_bubble_label'  => __( 'Contact us', 'wp-bonjour-hi-forms' ),
         'wa_bubble_nome'   => '',
-        'wa_bubble_cargo'  => 'Atendimento',
+        'wa_bubble_cargo'  => __( 'Support', 'wp-bonjour-hi-forms' ),
         'wa_bubble_pos'    => 'right',
         'wa_bubble_cor'    => '#25d366',
         'wa_bubble_cor_txt'=> '#ffffff',
@@ -225,13 +226,13 @@ add_action( 'admin_menu', function () {
 
 add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), function ( $links ) {
     $url = admin_url( 'options-general.php?page=wp-bonjour-hi-forms' );
-    array_unshift( $links, "<a href=\"$url\">⚙️ Configurações</a>" );
+    array_unshift( $links, '<a href="' . esc_url( $url ) . '">⚙️ ' . esc_html__( 'Settings', 'wp-bonjour-hi-forms' ) . '</a>' );
     $url2 = admin_url( 'admin.php?page=mif-reports' );
-    array_unshift( $links, "<a href=\"$url2\">Relatórios</a>" );
+    array_unshift( $links, '<a href="' . esc_url( $url2 ) . '">' . esc_html__( 'Reports', 'wp-bonjour-hi-forms' ) . '</a>' );
     $url3 = admin_url( 'admin.php?page=mif-forms' );
-    array_unshift( $links, "<a href=\"$url3\">Formulários</a>" );
+    array_unshift( $links, '<a href="' . esc_url( $url3 ) . '">' . esc_html__( 'Forms', 'wp-bonjour-hi-forms' ) . '</a>' );
     $url5 = admin_url( 'admin.php?page=mif-leads' );
-    array_unshift( $links, "<a href=\"$url5\">Leads</a>" );
+    array_unshift( $links, '<a href="' . esc_url( $url5 ) . '">' . esc_html__( 'Leads', 'wp-bonjour-hi-forms' ) . '</a>' );
     return $links;
 } );
 
@@ -248,32 +249,32 @@ add_action( 'admin_menu', function () {
     );
     add_submenu_page(
         'mif-reports',
-        'Relatórios & Logs',
-        'Relatórios & Logs',
+        __( 'Reports & Logs', 'wp-bonjour-hi-forms' ),
+        __( 'Reports & Logs', 'wp-bonjour-hi-forms' ),
         'manage_options',
         'mif-reports',
         'mif_reports_page'
     );
     add_submenu_page(
         'mif-reports',
-        'Formulários',
-        'Formulários',
+        __( 'Forms', 'wp-bonjour-hi-forms' ),
+        __( 'Forms', 'wp-bonjour-hi-forms' ),
         'manage_options',
         'mif-forms',
         'mif_forms_page'
     );
     add_submenu_page(
         'mif-reports',
-        'Logs de Contato',
-        'Logs de Contato',
+        __( 'Contact Logs', 'wp-bonjour-hi-forms' ),
+        __( 'Contact Logs', 'wp-bonjour-hi-forms' ),
         'manage_options',
         'mif-logs',
         'mif_logs_page'
     );
     add_submenu_page(
         'mif-reports',
-        'Leads & Newsletter',
-        'Leads & Newsletter',
+        __( 'Leads & Newsletter', 'wp-bonjour-hi-forms' ),
+        __( 'Leads & Newsletter', 'wp-bonjour-hi-forms' ),
         'manage_options',
         'mif-leads',
         'mif_leads_page'
@@ -1215,20 +1216,26 @@ function mif_form_defaults() {
         // Form type: 'contato' | 'newsletter'
         'tipo'             => 'contato',
         // Identity
-        'titulo'           => mif__( 'Contact Us' ),
+        'titulo'           => __( 'Contact Us', 'wp-bonjour-hi-forms' ),
         // Email
         'email_destino'    => mif_get('email_destino'),
         'notif_remetente'  => '1',
-        'assunto_prefixo'  => mif__( '[Contact Form]' ),
+        'assunto_prefixo'  => __( '[Contact Form]', 'wp-bonjour-hi-forms' ),
         // Subjects
-        'assuntos'         => implode( "\n", [ mif__('Information'), mif__('Enrollment'), mif__('Complaint'), mif__('Suggestion'), mif__('Other') ] ),
+        'assuntos'         => implode( "\n", [
+            __( 'Information', 'wp-bonjour-hi-forms' ),
+            __( 'Enrollment', 'wp-bonjour-hi-forms' ),
+            __( 'Complaint', 'wp-bonjour-hi-forms' ),
+            __( 'Suggestion', 'wp-bonjour-hi-forms' ),
+            __( 'Other', 'wp-bonjour-hi-forms' ),
+        ] ),
         // Active fields
         'campo_telefone'   => '1',
         'campo_assunto'    => '1',
         'campo_mensagem'   => '1',
         // Messages
-        'msg_sucesso'      => mif__( '✅ Mensagem enviada com sucesso! Entraremos em contato em breve.' ),
-        'msg_erro'         => mif__( '❌ Falha ao enviar. Verifique se preencheu todos os campos do formulário.' ),
+        'msg_sucesso'      => __( '✅ Message sent successfully! We will get back to you soon.', 'wp-bonjour-hi-forms' ),
+        'msg_erro'         => __( '❌ Failed to send. Please check that you have filled in all form fields.', 'wp-bonjour-hi-forms' ),
         // Redirect
         'redirect_url'     => '',
         // Colors (inherit from global by default — empty = use global)
@@ -1427,9 +1434,9 @@ function mif_forms_page() {
     <div id="mif-forms">
         <h1>Formulários</h1>
 
-        <?php if($saved): ?><div class="mif-notice ok"><?php mif_e( "✅ Form saved! Use the shortcode below to embed it on your site." ); ?></div><?php endif; ?>
-        <?php if($duped): ?><div class="mif-notice ok"><?php mif_e( "✅ Form duplicated successfully." ); ?></div><?php endif; ?>
-        <?php if($deleted): ?><div class="mif-notice ok"><?php mif_e( "🗑️ Form removed." ); ?></div><?php endif; ?>
+        <?php if($saved): ?><div class="mif-notice ok"><?php esc_html_e( '✅ Form saved! Use the shortcode below to embed it on your site.', 'wp-bonjour-hi-forms' ); ?></div><?php endif; ?>
+        <?php if($duped): ?><div class="mif-notice ok"><?php esc_html_e( '✅ Form duplicated successfully.', 'wp-bonjour-hi-forms' ); ?></div><?php endif; ?>
+        <?php if($deleted): ?><div class="mif-notice ok"><?php esc_html_e( '🗑️ Form removed.', 'wp-bonjour-hi-forms' ); ?></div><?php endif; ?>
 
         <?php if ( ! $editing ): ?>
         <!-- LISTA DE FORMULÁRIOS -->
@@ -1460,7 +1467,7 @@ function mif_forms_page() {
                     <a href="<?php echo esc_url($edit_url); ?>" class="btn-edit">✏️ Editar</a>
                     <a href="<?php echo esc_url($dup_url); ?>" class="btn-dup">⧉ Duplicar</a>
                     <?php if(count($forms)>1): ?>
-                    <a href="<?php echo esc_url($del_url); ?>" class="btn-del" onclick="return confirm('<?php echo esc_js( mif__( "Remove this form?" ) ); ?>')">🗑️ Apagar</a>
+                    <a href="<?php echo esc_url($del_url); ?>" class="btn-del" onclick="return confirm('<?php echo esc_js( __( 'Remove this form?', 'wp-bonjour-hi-forms' ) ); ?>')">🗑️ <?php esc_html_e( 'Delete', 'wp-bonjour-hi-forms' ); ?></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -2254,7 +2261,7 @@ function mif_settings_page() {
         <p class="mif-sub">Desenvolvido por <strong>Data Maple Ai</strong></p>
 
         <?php if ( $saved ): ?>
-            <div class="mif-notice ok"><?php mif_e( "✅ Settings saved successfully!" ); ?></div>
+            <div class="mif-notice ok"><?php esc_html_e( '✅ Settings saved successfully!', 'wp-bonjour-hi-forms' ); ?></div>
         <?php endif; ?>
         <?php mif_handle_test_mail(); ?>
 
@@ -2506,7 +2513,7 @@ function mif_settings_page() {
                         <div class="mif-row">
                             <div class="mif-f">
                                 <label for="smtp_user">Usuário SMTP</label>
-                                <input type="text" id="smtp_user" name="smtp_user" value="<?php echo $e('smtp_user'); ?>" placeholder="<?php echo esc_attr( mif__('your@email.com') ); ?>" autocomplete="off">
+                                <input type="text" id="smtp_user" name="smtp_user" value="<?php echo $e('smtp_user'); ?>" placeholder="<?php echo esc_attr__( 'your@email.com', 'wp-bonjour-hi-forms' ); ?>" autocomplete="off">
                             </div>
                             <div class="mif-f">
                                 <label for="smtp_pass">Senha SMTP</label>
@@ -3295,8 +3302,8 @@ function mif_handle_test_mail() {
     if ( ! isset($_GET['mif_test_mail']) || ! current_user_can('manage_options') || ! check_admin_referer('mif_test_mail') ) return;
     $dest = mif_get('email_destino');
     $ok   = wp_mail( $dest, '📨 Teste – WP Bonjour Hi Forms', "Este é um e-mail de teste.\n\nSe recebeu, o envio está funcionando!\n\n— Data Maple Ai" );
-    if ($ok) echo "<div class=\"mif-notice ok\">" . sprintf( mif__( "📨 Test email sent to %s. Check your inbox (and spam folder)." ), "<strong>" . esc_html($dest) . "</strong>" ) . "</div>";
-    else     echo "<div class=\"mif-notice err\">" . mif__( "❌ Failed to send the test email. Check your SMTP settings and try again." ) . "</div>";
+    if ($ok) echo "<div class=\"mif-notice ok\">" . sprintf( esc_html__( '📨 Test email sent to %s. Check your inbox (and spam folder).', 'wp-bonjour-hi-forms' ), "<strong>" . esc_html($dest) . "</strong>" ) . "</div>";
+    else     echo "<div class=\"mif-notice err\">" . esc_html__( '❌ Failed to send the test email. Check your SMTP settings and try again.', 'wp-bonjour-hi-forms' ) . "</div>";
 }
 }
 
@@ -3404,18 +3411,18 @@ function mif_check_blocked_keywords( $fields ) {
 if ( ! function_exists( 'mif_field_types' ) ) {
 function mif_field_types() {
     return [
-        'text'     => ['label'=>'Texto',      'icon'=>'✏️',  'has_options'=>false],
-        'email'    => ['label'=>'E-mail',     'icon'=>'📧',  'has_options'=>false],
-        'tel'      => ['label'=>'Telefone',   'icon'=>'📞',  'has_options'=>false],
-        'textarea' => ['label'=>'Texto longo','icon'=>'📝',  'has_options'=>false],
-        'select'   => ['label'=>'Select',     'icon'=>'🔽',  'has_options'=>true],
-        'radio'    => ['label'=>'Radio',      'icon'=>'🔘',  'has_options'=>true],
-        'checkbox' => ['label'=>'Checkbox',   'icon'=>'☑️',  'has_options'=>true],
-        'number'   => ['label'=>'Número',     'icon'=>'🔢',  'has_options'=>false],
-        'date'     => ['label'=>'Data',       'icon'=>'📅',  'has_options'=>false],
-        'file'     => ['label'=>'Arquivo',    'icon'=>'📎',  'has_options'=>false],
-        'stars'    => ['label'=>'Avaliação',  'icon'=>'⭐',  'has_options'=>false],
-        'lgpd'     => ['label'=>'Aceite LGPD','icon'=>'🔒',  'has_options'=>false],
+        'text'     => ['label'=>__( 'Text', 'wp-bonjour-hi-forms' ),        'icon'=>'✏️',  'has_options'=>false],
+        'email'    => ['label'=>__( 'Email', 'wp-bonjour-hi-forms' ),       'icon'=>'📧',  'has_options'=>false],
+        'tel'      => ['label'=>__( 'Phone', 'wp-bonjour-hi-forms' ),       'icon'=>'📞',  'has_options'=>false],
+        'textarea' => ['label'=>__( 'Long text', 'wp-bonjour-hi-forms' ),   'icon'=>'📝',  'has_options'=>false],
+        'select'   => ['label'=>__( 'Select', 'wp-bonjour-hi-forms' ),      'icon'=>'🔽',  'has_options'=>true],
+        'radio'    => ['label'=>__( 'Radio', 'wp-bonjour-hi-forms' ),       'icon'=>'🔘',  'has_options'=>true],
+        'checkbox' => ['label'=>__( 'Checkbox', 'wp-bonjour-hi-forms' ),    'icon'=>'☑️',  'has_options'=>true],
+        'number'   => ['label'=>__( 'Number', 'wp-bonjour-hi-forms' ),      'icon'=>'🔢',  'has_options'=>false],
+        'date'     => ['label'=>__( 'Date', 'wp-bonjour-hi-forms' ),        'icon'=>'📅',  'has_options'=>false],
+        'file'     => ['label'=>__( 'File', 'wp-bonjour-hi-forms' ),        'icon'=>'📎',  'has_options'=>false],
+        'stars'    => ['label'=>__( 'Rating', 'wp-bonjour-hi-forms' ),      'icon'=>'⭐',  'has_options'=>false],
+        'lgpd'     => ['label'=>__( 'Privacy consent', 'wp-bonjour-hi-forms' ),'icon'=>'🔒','has_options'=>false],
     ];
 }
 }
@@ -3425,18 +3432,24 @@ if ( ! function_exists( 'mif_default_fields' ) ) {
 function mif_default_fields( $tipo = 'contato' ) {
     if ( $tipo === 'newsletter' ) {
         return [
-            ['id'=>'f1','type'=>'text', 'label'=>'Nome',   'placeholder'=>'Seu nome','required'=>true],
-            ['id'=>'f2','type'=>'email','label'=>'E-mail', 'placeholder'=>'seu@email.com','required'=>true],
-            ['id'=>'f3','type'=>'lgpd', 'label'=>'Aceite LGPD','lgpd_text'=>'Concordo com a <a href="#" target="_blank">Política de Privacidade</a>','required'=>true],
+            ['id'=>'f1','type'=>'text', 'label'=>__( 'Name', 'wp-bonjour-hi-forms' ),   'placeholder'=>__( 'Your name', 'wp-bonjour-hi-forms' ),'required'=>true],
+            ['id'=>'f2','type'=>'email','label'=>__( 'Email', 'wp-bonjour-hi-forms' ),  'placeholder'=>__( 'your@email.com', 'wp-bonjour-hi-forms' ),'required'=>true],
+            ['id'=>'f3','type'=>'lgpd', 'label'=>__( 'Privacy consent', 'wp-bonjour-hi-forms' ),'lgpd_text'=>__( 'I agree to the <a href="#" target="_blank">Privacy Policy</a>', 'wp-bonjour-hi-forms' ),'required'=>true],
         ];
     }
     return [
-        ['id'=>'f1','type'=>'text', 'label'=>'Nome completo', 'placeholder'=>'Seu nome completo','required'=>true],
-        ['id'=>'f2','type'=>'tel',  'label'=>'Telefone',      'placeholder'=>'(51) 90000-0000','required'=>false],
-        ['id'=>'f3','type'=>'email','label'=>'E-mail',        'placeholder'=>'seu@email.com','required'=>true],
-        ['id'=>'f4','type'=>'select','label'=>'Assunto',      'placeholder'=>'Selecione um assunto…','required'=>true,
-         'options'=>"Informação\nMatrícula\nReclamação\nSugestão\nOutras Informações"],
-        ['id'=>'f5','type'=>'textarea','label'=>'Mensagem',   'placeholder'=>'Escreva sua mensagem aqui…','required'=>true],
+        ['id'=>'f1','type'=>'text', 'label'=>__( 'Full name', 'wp-bonjour-hi-forms' ), 'placeholder'=>__( 'Your full name', 'wp-bonjour-hi-forms' ),'required'=>true],
+        ['id'=>'f2','type'=>'tel',  'label'=>__( 'Phone', 'wp-bonjour-hi-forms' ),     'placeholder'=>__( '(51) 90000-0000', 'wp-bonjour-hi-forms' ),'required'=>false],
+        ['id'=>'f3','type'=>'email','label'=>__( 'Email', 'wp-bonjour-hi-forms' ),     'placeholder'=>__( 'your@email.com', 'wp-bonjour-hi-forms' ),'required'=>true],
+        ['id'=>'f4','type'=>'select','label'=>__( 'Subject', 'wp-bonjour-hi-forms' ),  'placeholder'=>__( 'Select a subject…', 'wp-bonjour-hi-forms' ),'required'=>true,
+         'options'=>implode("\n", [
+             __( 'Information', 'wp-bonjour-hi-forms' ),
+             __( 'Enrollment', 'wp-bonjour-hi-forms' ),
+             __( 'Complaint', 'wp-bonjour-hi-forms' ),
+             __( 'Suggestion', 'wp-bonjour-hi-forms' ),
+             __( 'Other', 'wp-bonjour-hi-forms' ),
+         ])],
+        ['id'=>'f5','type'=>'textarea','label'=>__( 'Message', 'wp-bonjour-hi-forms' ),'placeholder'=>__( 'Write your message here…', 'wp-bonjour-hi-forms' ),'required'=>true],
     ];
 }
 }
@@ -4723,10 +4736,10 @@ function mif_ai_chat_handler() {
     check_ajax_referer( 'mif_ai_chat_nonce', 'nonce' );
 
     if ( ! mif_check_rate_limit() ) {
-        wp_send_json_error('Muitas requisições. Aguarde alguns minutos.');
+        wp_send_json_error( __( 'Too many requests. Please wait a few minutes.', 'wp-bonjour-hi-forms' ) );
     }
 
-    if ( mif_get('ai_chat_ativo') !== '1' ) wp_send_json_error('Chat desativado.');
+    if ( mif_get('ai_chat_ativo') !== '1' ) wp_send_json_error( __( 'Chat is disabled.', 'wp-bonjour-hi-forms' ) );
 
     $history = json_decode( wp_unslash( $_POST['history'] ?? '[]' ), true );
     if ( ! is_array($history) ) $history = [];
@@ -4759,7 +4772,7 @@ function mif_ai_save_lead_handler() {
     check_ajax_referer( 'mif_ai_chat_nonce', 'nonce' );
 
     if ( ! mif_check_rate_limit() ) {
-        wp_send_json_error('Muitas requisições. Aguarde alguns minutos.');
+        wp_send_json_error( __( 'Too many requests. Please wait a few minutes.', 'wp-bonjour-hi-forms' ) );
     }
 
     $nome     = sanitize_text_field( wp_unslash($_POST['nome']     ?? '') );
@@ -4768,7 +4781,7 @@ function mif_ai_save_lead_handler() {
     $resumo   = sanitize_textarea_field( wp_unslash($_POST['resumo'] ?? '') );
 
     if ( empty($nome) && empty($email) && empty($telefone) ) {
-        wp_send_json_error('Dados insuficientes.');
+        wp_send_json_error( __( 'Insufficient data.', 'wp-bonjour-hi-forms' ) );
     }
 
     global $wpdb;
@@ -5029,14 +5042,14 @@ add_action( 'wp_footer', function () {
     $phone   = preg_replace('/\D/', '', mif_get('wa_bubble_numero') ?: mif_get('wa_numero_admin'));
     if ( empty($phone) ) return;
 
-    $msg     = esc_js( mif_get('wa_bubble_msg')   ?: 'Olá! Pode me ajudar?' );
-    $label   = esc_html( mif_get('wa_bubble_label')  ?: 'Fale conosco' );
+    $msg     = esc_js( mif_get('wa_bubble_msg')   ?: __( 'Hello! Can you help me?', 'wp-bonjour-hi-forms' ) );
+    $label   = esc_html( mif_get('wa_bubble_label')  ?: __( 'Contact us', 'wp-bonjour-hi-forms' ) );
     $nome    = esc_html( mif_get('wa_bubble_nome')   ?: get_bloginfo('name') );
-    $cargo   = esc_html( mif_get('wa_bubble_cargo')  ?: 'Atendimento' );
+    $cargo   = esc_html( mif_get('wa_bubble_cargo')  ?: __( 'Support', 'wp-bonjour-hi-forms' ) );
     $pos     = mif_get('wa_bubble_pos') === 'left' ? 'left:20px;' : 'right:20px;';
     $cor     = preg_match('/^#[0-9a-fA-F]{3,6}$/', mif_get('wa_bubble_cor') ?: '') ? mif_get('wa_bubble_cor') : '#25d366';
     $cor_txt = preg_match('/^#[0-9a-fA-F]{3,6}$/', mif_get('wa_bubble_cor_txt') ?: '') ? mif_get('wa_bubble_cor_txt') : '#ffffff';
-    $wa_url  = "https://wa.me/{$phone}?text=" . urlencode( mif_get('wa_bubble_msg') ?: 'Olá! Pode me ajudar?' );
+    $wa_url  = "https://wa.me/{$phone}?text=" . urlencode( mif_get('wa_bubble_msg') ?: __( 'Hello! Can you help me?', 'wp-bonjour-hi-forms' ) );
     $site    = esc_html( get_bloginfo('name') );
 
     ?>
@@ -5077,18 +5090,18 @@ add_action( 'wp_footer', function () {
                     <strong><?php echo $nome; ?></strong>
                     <span class="mif-bc-status"><span class="mif-bc-dot"></span><?php echo $cargo; ?></span>
                 </div>
-                <button class="mif-bc-close" onclick="mifBubbleToggle()" aria-label="Fechar">&times;</button>
+                <button class="mif-bc-close" onclick="mifBubbleToggle()" aria-label="<?php echo esc_attr__( 'Close', 'wp-bonjour-hi-forms' ); ?>">&times;</button>
             </div>
             <div class="mif-bc-body">
                 <div class="mif-bc-bubble">
-                    Olá! Seja bem-vindo(a) ao <strong><?php echo $site; ?></strong>. Como posso ajudar você hoje? 😊
+                    <?php echo sprintf( wp_kses( __( 'Hello! Welcome to <strong>%s</strong>. How can I help you today? 😊', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ), $site ); ?>
                     <div class="mif-bc-time"><?php echo date_i18n('H:i'); ?></div>
                 </div>
             </div>
             <div class="mif-bc-footer">
                 <a href="<?php echo esc_url($wa_url); ?>" target="_blank" rel="noopener" class="mif-bc-cta">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    Iniciar conversa
+                    <?php esc_html_e( 'Start conversation', 'wp-bonjour-hi-forms' ); ?>
                 </a>
             </div>
         </div>
@@ -5133,7 +5146,7 @@ function mif_render_form( $atts = [] ) {
     /* Load specific form config or fall back to global defaults */
     if ( $fid > 0 ) {
         $form = mif_get_form( $fid );
-        if ( ! $form ) return '<p style="color:#b91c1c;">Formulário #'.$fid.' não encontrado.</p>';
+        if ( ! $form ) return '<p style="color:#b91c1c;">' . sprintf( esc_html__( 'Form #%d not found.', 'wp-bonjour-hi-forms' ), $fid ) . '</p>';
     } else {
         /* No id= attribute → use first registered form */
         global $wpdb;
@@ -5153,7 +5166,13 @@ function mif_render_form( $atts = [] ) {
     /* Form subjects */
     $assuntos_raw = $form['assuntos'] ?? '';
     $assuntos     = array_values( array_filter( array_map('trim', explode("\n", $assuntos_raw)) ) );
-    if ( empty($assuntos) ) $assuntos = [ mif__('Information'), mif__('Enrollment'), mif__('Complaint'), mif__('Suggestion'), mif__('Other') ];
+    if ( empty($assuntos) ) $assuntos = [
+        __( 'Information', 'wp-bonjour-hi-forms' ),
+        __( 'Enrollment', 'wp-bonjour-hi-forms' ),
+        __( 'Complaint', 'wp-bonjour-hi-forms' ),
+        __( 'Suggestion', 'wp-bonjour-hi-forms' ),
+        __( 'Other', 'wp-bonjour-hi-forms' ),
+    ];
 
     $msg       = '';
     $recaptcha = mif_get('recaptcha_ativo') === '1';
@@ -5314,19 +5333,19 @@ function mif_render_form( $atts = [] ) {
 
             } elseif ( $rl_blocked ) {
                 mif_save_log( array_merge($log_base, ['status'=>'blocked','spam_reason'=>'rate_limit']) );
-                $msg = '<p class="mif-msg mif-erro">' . mif__( '⚠️ Too many attempts. Please wait a few minutes and try again.' ) . '</p>';
+                $msg = '<p class="mif-msg mif-erro">' . esc_html__( '⚠️ Too many attempts. Please wait a few minutes and try again.', 'wp-bonjour-hi-forms' ) . '</p>';
 
             } elseif ( $required_missing ) {
-                $msg = '<p class="mif-msg mif-erro">' . mif__( '⚠️ Please fill in all required fields.' ) . '</p>';
+                $msg = '<p class="mif-msg mif-erro">' . esc_html__( '⚠️ Please fill in all required fields.', 'wp-bonjour-hi-forms' ) . '</p>';
 
             } elseif ( $invalid_email ) {
-                $msg = '<p class="mif-msg mif-erro">' . mif__( '⚠️ Invalid email address.' ) . '</p>';
+                $msg = '<p class="mif-msg mif-erro">' . esc_html__( '⚠️ Invalid email address.', 'wp-bonjour-hi-forms' ) . '</p>';
 
             } elseif ( $invalid_subject ) {
-                $msg = '<p class="mif-msg mif-erro">' . mif__( '⚠️ Invalid subject.' ) . '</p>';
+                $msg = '<p class="mif-msg mif-erro">' . esc_html__( '⚠️ Invalid subject.', 'wp-bonjour-hi-forms' ) . '</p>';
 
             } elseif ( $invalid_file ) {
-                $msg = '<p class="mif-msg mif-erro">' . mif__( '⚠️ Invalid file type or size.' ) . '</p>';
+                $msg = '<p class="mif-msg mif-erro">' . esc_html__( '⚠️ Invalid file type or size.', 'wp-bonjour-hi-forms' ) . '</p>';
 
             } else {
                 /* Process validated file uploads only after all anti-spam and field checks pass */
@@ -5349,26 +5368,26 @@ function mif_render_form( $atts = [] ) {
                 $data_envio = date_i18n( get_option('date_format') . ' ' . get_option('time_format') );
 
                 $body  = "════════════════════════════════════════\n";
-                $body .= "  " . strtoupper( $site_name ) . " — NOVO CONTATO RECEBIDO\n";
+                $body .= "  " . strtoupper( $site_name ) . " — " . __( 'NEW CONTACT RECEIVED', 'wp-bonjour-hi-forms' ) . "\n";
                 $body .= "════════════════════════════════════════\n\n";
-                $body .= "📅 Data: {$data_envio}\n";
-                $body .= "📋 Assunto: {$assunto}\n\n";
+                $body .= "📅 " . __( 'Date:', 'wp-bonjour-hi-forms' ) . " {$data_envio}\n";
+                $body .= "📋 " . __( 'Subject:', 'wp-bonjour-hi-forms' ) . " {$assunto}\n\n";
                 $body .= "────────────────────────────────────────\n";
-                $body .= "  DADOS DO CLIENTE\n";
+                $body .= "  " . __( 'CLIENT DETAILS', 'wp-bonjour-hi-forms' ) . "\n";
                 $body .= "────────────────────────────────────────\n";
-                $body .= "👤 Nome:      {$nome}\n";
-                $body .= "📧 E-mail:    {$email}\n";
+                $body .= "👤 " . __( 'Name:', 'wp-bonjour-hi-forms' ) . "    {$nome}\n";
+                $body .= "📧 " . __( 'Email:', 'wp-bonjour-hi-forms' ) . "   {$email}\n";
                 if ( ! empty($telefone) ) {
-                $body .= "📞 Telefone:  {$telefone}\n";
+                $body .= "📞 " . __( 'Phone:', 'wp-bonjour-hi-forms' ) . "   {$telefone}\n";
                 }
                 $body .= "\n";
                 $body .= "────────────────────────────────────────\n";
-                $body .= "  MENSAGEM\n";
+                $body .= "  " . __( 'MESSAGE', 'wp-bonjour-hi-forms' ) . "\n";
                 $body .= "────────────────────────────────────────\n";
                 $body .= "{$mensagem}\n\n";
                 if ( $use_custom && ! empty($custom_data) ) {
                     $body .= "────────────────────────────────────────\n";
-                    $body .= "  CAMPOS DO FORMULÁRIO\n";
+                    $body .= "  " . __( 'FORM FIELDS', 'wp-bonjour-hi-forms' ) . "\n";
                     $body .= "────────────────────────────────────────\n";
                     foreach ( $custom_fields as $cf ) {
                         $cfid  = sanitize_key($cf['id'] ?? '');
@@ -5467,12 +5486,12 @@ function mif_render_form( $atts = [] ) {
 
                 if ( $ok && $fg('notif_remetente') === '1' ) {
                     $copy_body = sprintf(
-                        mif__( "Olá, %1\$s!\n\nRecebemos sua mensagem através do formulário de contato e nossa equipe irá analisá-la com atenção.\n\nEm breve entraremos em contato com você.\n\nResumo da sua mensagem:\n%2\$s\n\nAtenciosamente,\n%3\$s" ),
+                        __( "Hello, %1\$s!\n\nWe have received your message through our contact form and our team will review it carefully.\n\nWe will get back to you soon.\n\nSummary of your message:\n%2\$s\n\nBest regards,\n%3\$s", 'wp-bonjour-hi-forms' ),
                         $nome,
                         $mensagem,
                         mif_get('nome_remetente')
                     );
-                    wp_mail( $email, sprintf( mif__( 'Recebemos sua mensagem – %s' ), mif_get('nome_remetente') ), $copy_body );
+                    wp_mail( $email, sprintf( __( 'We received your message – %s', 'wp-bonjour-hi-forms' ), mif_get('nome_remetente') ), $copy_body );
                 }
 
                 if ( $ok ) {
@@ -5580,7 +5599,7 @@ function mif_render_form( $atts = [] ) {
 
             <?php if ($honeypot): ?>
             <div class="mif-hp" aria-hidden="true">
-                <label for="mif_website_<?php echo (int)$fid; ?>">Deixe este campo em branco</label>
+                <label for="mif_website_<?php echo (int)$fid; ?>"><?php esc_html_e( 'Leave this field blank', 'wp-bonjour-hi-forms' ); ?></label>
                 <input type="text" id="mif_website_<?php echo (int)$fid; ?>" name="mif_website" tabindex="-1" autocomplete="off">
             </div>
             <?php endif; ?>
@@ -5644,14 +5663,14 @@ function mif_render_form( $atts = [] ) {
                             $opts = array_values(array_filter(array_map('trim', explode("\n", $cf['options'] ?? ''))));
                         ?>
                             <select name="<?php echo esc_attr($fkey); ?>"<?php echo $req_attr; ?>>
-                                <option value="" disabled <?php if($fval==='') echo 'selected'; ?>><?php mif_e( "Select…" ); ?></option>
+                                <option value="" disabled <?php if($fval==='') echo 'selected'; ?>><?php esc_html_e( 'Select…', 'wp-bonjour-hi-forms' ); ?></option>
                                 <?php foreach ( $opts as $op ): ?>
                                 <option value="<?php echo esc_attr($op); ?>" <?php if($fval===$op) echo 'selected'; ?>><?php echo esc_html($op); ?></option>
                                 <?php endforeach; ?>
                             </select>
                         <?php elseif ( $ftype === 'file' ): ?>
                             <input type="file" name="<?php echo esc_attr($fkey); ?>" data-max="<?php echo (int)($cf['max_size'] ?? 5); ?>"<?php echo $req_attr; ?>>
-                            <?php if ( ! empty($cf['accept']) ): ?><span class="mif-hint-field">Máx. <?php echo (int)($cf['max_size'] ?? 5); ?> MB — <?php echo esc_html($cf['accept']); ?></span><?php endif; ?>
+                            <?php if ( ! empty($cf['accept']) ): ?><span class="mif-hint-field"><?php echo sprintf( esc_html__( 'Max. %d MB', 'wp-bonjour-hi-forms' ), (int)($cf['max_size'] ?? 5) ); ?> — <?php echo esc_html($cf['accept']); ?></span><?php endif; ?>
                         <?php else:
                             $input_type = in_array($ftype, ['email','tel','number','date'], true) ? $ftype : 'text';
                         ?>
@@ -5665,27 +5684,27 @@ function mif_render_form( $atts = [] ) {
                 <?php endforeach; ?>
                 <?php else: ?>
                 <div class="mif-field mif-full">
-                    <label>Nome completo</label>
-                    <input type="text" name="mif_nome" placeholder="<?php echo esc_attr( mif__('Your full name') ); ?>"
+                    <label><?php esc_html_e( 'Full name', 'wp-bonjour-hi-forms' ); ?></label>
+                    <input type="text" name="mif_nome" placeholder="<?php echo esc_attr__( 'Your full name', 'wp-bonjour-hi-forms' ); ?>"
                         value="<?php echo esc_attr( wp_unslash($_POST['mif_nome'] ?? '') ); ?>" autocomplete="name" required>
                 </div>
                 <?php if ($show_tel): ?>
                 <div class="mif-field">
-                    <label>Telefone / WhatsApp</label>
-                    <input type="tel" class="mif-tel-mask" id="mif_tel_<?php echo esc_attr($form_id); ?>" name="mif_telefone" placeholder="<?php echo esc_attr( mif__('(51) 90000-0000') ); ?>"
+                    <label><?php esc_html_e( 'Phone / WhatsApp', 'wp-bonjour-hi-forms' ); ?></label>
+                    <input type="tel" class="mif-tel-mask" id="mif_tel_<?php echo esc_attr($form_id); ?>" name="mif_telefone" placeholder="<?php echo esc_attr__( '(51) 90000-0000', 'wp-bonjour-hi-forms' ); ?>"
                         value="<?php echo esc_attr( wp_unslash($_POST['mif_telefone'] ?? '') ); ?>" autocomplete="tel" required>
                 </div>
                 <?php endif; ?>
                 <div class="mif-field <?php echo $show_tel ? '' : 'mif-full'; ?>">
-                    <label>E-mail</label>
-                    <input type="email" name="mif_email" placeholder="<?php echo esc_attr( mif__('your@email.com') ); ?>"
+                    <label><?php esc_html_e( 'Email', 'wp-bonjour-hi-forms' ); ?></label>
+                    <input type="email" name="mif_email" placeholder="<?php echo esc_attr__( 'your@email.com', 'wp-bonjour-hi-forms' ); ?>"
                         value="<?php echo esc_attr( wp_unslash($_POST['mif_email'] ?? '') ); ?>" autocomplete="email" required>
                 </div>
                 <?php if ($show_assunto): ?>
                 <div class="mif-field mif-full">
-                    <label>Assunto</label>
+                    <label><?php esc_html_e( 'Subject', 'wp-bonjour-hi-forms' ); ?></label>
                     <select name="mif_assunto" required>
-                        <option value="" disabled <?php if(empty($_POST['mif_assunto'])) echo 'selected'; ?>><?php mif_e( "Select a subject…" ); ?></option>
+                        <option value="" disabled <?php if(empty($_POST['mif_assunto'])) echo 'selected'; ?>><?php esc_html_e( 'Select a subject…', 'wp-bonjour-hi-forms' ); ?></option>
                         <?php foreach($assuntos as $op): ?>
                             <option value="<?php echo esc_attr($op); ?>" <?php if( wp_unslash($_POST['mif_assunto'] ?? '') === $op ) echo 'selected'; ?>><?php echo esc_html($op); ?></option>
                         <?php endforeach; ?>
@@ -5694,13 +5713,13 @@ function mif_render_form( $atts = [] ) {
                 <?php endif; ?>
                 <?php if ($show_msg_f): ?>
                 <div class="mif-field mif-full">
-                    <label>Mensagem</label>
-                    <textarea name="mif_mensagem" placeholder="Write your message here…" required><?php echo esc_textarea( wp_unslash($_POST['mif_mensagem'] ?? '') ); ?></textarea>
+                    <label><?php esc_html_e( 'Message', 'wp-bonjour-hi-forms' ); ?></label>
+                    <textarea name="mif_mensagem" placeholder="<?php echo esc_attr__( 'Write your message here…', 'wp-bonjour-hi-forms' ); ?>" required><?php echo esc_textarea( wp_unslash($_POST['mif_mensagem'] ?? '') ); ?></textarea>
                 </div>
                 <?php endif; ?>
                 <?php endif; ?>
             </div>
-            <button type="submit" class="mif-btn" id="<?php echo esc_attr($form_id); ?>-btn"><?php mif_e( "Send Message →" ); ?></button>
+            <button type="submit" class="mif-btn" id="<?php echo esc_attr($form_id); ?>-btn"><?php esc_html_e( 'Send Message →', 'wp-bonjour-hi-forms' ); ?></button>
         </form>
 
     </div>
@@ -5746,7 +5765,7 @@ function mif_render_form( $atts = [] ) {
         if(form) form.addEventListener('submit', function(e){
             e.preventDefault();
             btn.disabled = true;
-            btn.textContent = '<?php echo esc_js( mif__( "Verifying…" ) ); ?>';
+            btn.textContent = '<?php echo esc_js( __( 'Verifying…', 'wp-bonjour-hi-forms' ) ); ?>';
             grecaptcha.ready(function(){
                 grecaptcha.execute('<?php echo esc_js($site_key); ?>', {action:'contact'}).then(function(token){
                     document.getElementById('mif_recaptcha_token_<?php echo esc_js($form_id); ?>').value = token;
