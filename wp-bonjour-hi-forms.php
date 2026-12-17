@@ -2258,7 +2258,7 @@ function mif_settings_page() {
 
     <div id="mif-admin">
         <h1>WP Bonjour Hi Forms <span class="mif-version">v<?php echo MIF_VERSION; ?></span></h1>
-        <p class="mif-sub">Desenvolvido por <strong>Data Maple Ai</strong></p>
+        <p class="mif-sub">Desenvolvido por <a href="https://github.com/fernandosscherer" target="_blank" rel="noopener"><strong>Fernando Scherer</strong></a></p>
 
         <?php if ( $saved ): ?>
             <div class="mif-notice ok"><?php esc_html_e( '✅ Settings saved successfully!', 'wp-bonjour-hi-forms' ); ?></div>
@@ -3257,7 +3257,7 @@ function mif_settings_page() {
             </div>
         </form>
 
-        <p class="mif-credit">WP Bonjour Hi Forms v<?php echo MIF_VERSION; ?> &nbsp;·&nbsp; <a href="https://www.datamapleai.com" target="_blank">Data Maple Ai</a></p>
+        <p class="mif-credit">WP Bonjour Hi Forms v<?php echo MIF_VERSION; ?> by <a href="https://github.com/fernandosscherer" target="_blank" rel="noopener">Fernando Scherer</a></p>
     </div>
 
     <script>
@@ -3301,7 +3301,7 @@ if ( ! function_exists( 'mif_handle_test_mail' ) ) {
 function mif_handle_test_mail() {
     if ( ! isset($_GET['mif_test_mail']) || ! current_user_can('manage_options') || ! check_admin_referer('mif_test_mail') ) return;
     $dest = mif_get('email_destino');
-    $ok   = wp_mail( $dest, '📨 Teste – WP Bonjour Hi Forms', "Este é um e-mail de teste.\n\nSe recebeu, o envio está funcionando!\n\n— Data Maple Ai" );
+    $ok   = wp_mail( $dest, '📨 Teste – WP Bonjour Hi Forms', "Este é um e-mail de teste.\n\nSe recebeu, o envio está funcionando!\n\n— Fernando Scherer" );
     if ($ok) echo "<div class=\"mif-notice ok\">" . sprintf( esc_html__( '📨 Test email sent to %s. Check your inbox (and spam folder).', 'wp-bonjour-hi-forms' ), "<strong>" . esc_html($dest) . "</strong>" ) . "</div>";
     else     echo "<div class=\"mif-notice err\">" . esc_html__( '❌ Failed to send the test email. Check your SMTP settings and try again.', 'wp-bonjour-hi-forms' ) . "</div>";
 }
