@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: WP Bonjour Hi Forms 8.2\n"
 "Report-Msgid-Bugs-To: https://github.com/fernandosscherer/wp-bonjour-hi-"
 "forms/issues\n"
-"POT-Creation-Date: 2026-12-16 12:57-0300\n"
+"POT-Creation-Date: 2026-12-17 11:44-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,12 +17,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: wp-bonjour-hi-forms.php:86 wp-bonjour-hi-forms.php:1223
+#: wp-bonjour-hi-forms.php:86 wp-bonjour-hi-forms.php:1198
 msgid "[Contact Form]"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:97 wp-bonjour-hi-forms.php:1219
+#: wp-bonjour-hi-forms.php:97 wp-bonjour-hi-forms.php:1194
 msgid "Contact Us"
 msgstr ""
 
@@ -30,11 +31,11 @@ msgstr ""
 msgid "We will get back to you as soon as possible."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:99 wp-bonjour-hi-forms.php:1237
+#: wp-bonjour-hi-forms.php:99 wp-bonjour-hi-forms.php:1212
 msgid "✅ Message sent successfully! We will get back to you soon."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:100 wp-bonjour-hi-forms.php:1238
+#: wp-bonjour-hi-forms.php:100 wp-bonjour-hi-forms.php:1213
 msgid ""
 "❌ Failed to send. Please check that you have filled in all form fields."
 msgstr ""
@@ -46,7 +47,8 @@ msgid ""
 "something, say you will forward it to a human agent."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:164
+#: wp-bonjour-hi-forms.php:164 wp-bonjour-hi-forms.php:2945
+#: wp-bonjour-hi-forms.php:4801
 msgid "Virtual Assistant"
 msgstr ""
 
@@ -54,16 +56,18 @@ msgstr ""
 msgid "Hello! 👋 I am the virtual assistant. How can I help you?"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:173 wp-bonjour-hi-forms.php:5045
-#: wp-bonjour-hi-forms.php:5052
+#: wp-bonjour-hi-forms.php:173 wp-bonjour-hi-forms.php:3146
+#: wp-bonjour-hi-forms.php:5004 wp-bonjour-hi-forms.php:5011
 msgid "Hello! Can you help me?"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:174 wp-bonjour-hi-forms.php:5046
+#: wp-bonjour-hi-forms.php:174 wp-bonjour-hi-forms.php:3164
+#: wp-bonjour-hi-forms.php:5005
 msgid "Contact us"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:176 wp-bonjour-hi-forms.php:5048
+#: wp-bonjour-hi-forms.php:176 wp-bonjour-hi-forms.php:3158
+#: wp-bonjour-hi-forms.php:5007
 msgid "Support"
 msgstr ""
 
@@ -71,12 +75,12 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:231
+#: wp-bonjour-hi-forms.php:231 wp-bonjour-hi-forms.php:4123
 msgid "Reports"
 msgstr ""
 
 #: wp-bonjour-hi-forms.php:233 wp-bonjour-hi-forms.php:260
-#: wp-bonjour-hi-forms.php:261
+#: wp-bonjour-hi-forms.php:261 wp-bonjour-hi-forms.php:1410
 msgid "Forms"
 msgstr ""
 
@@ -85,261 +89,2261 @@ msgid "Leads"
 msgstr ""
 
 #: wp-bonjour-hi-forms.php:252 wp-bonjour-hi-forms.php:253
+#: wp-bonjour-hi-forms.php:894
 msgid "Reports & Logs"
 msgstr ""
 
 #: wp-bonjour-hi-forms.php:268 wp-bonjour-hi-forms.php:269
+#: wp-bonjour-hi-forms.php:1885
 msgid "Contact Logs"
 msgstr ""
 
 #: wp-bonjour-hi-forms.php:276 wp-bonjour-hi-forms.php:277
+#: wp-bonjour-hi-forms.php:3547
 msgid "Leads & Newsletter"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1226 wp-bonjour-hi-forms.php:3446
-#: wp-bonjour-hi-forms.php:5170
+#: wp-bonjour-hi-forms.php:509 wp-bonjour-hi-forms.php:582
+#: wp-bonjour-hi-forms.php:5330
+msgid "NEW CONTACT RECEIVED"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:511 wp-bonjour-hi-forms.php:584
+msgid "Company:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:512 wp-bonjour-hi-forms.php:585
+#: wp-bonjour-hi-forms.php:740 wp-bonjour-hi-forms.php:5332
+msgid "Date:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:514 wp-bonjour-hi-forms.php:587
+#: wp-bonjour-hi-forms.php:5335
+msgid "CLIENT DETAILS"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:516 wp-bonjour-hi-forms.php:589
+#: wp-bonjour-hi-forms.php:5337
+msgid "Name:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:517 wp-bonjour-hi-forms.php:590
+#: wp-bonjour-hi-forms.php:5338
+msgid "Email:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:518 wp-bonjour-hi-forms.php:591
+#: wp-bonjour-hi-forms.php:5340
+msgid "Phone:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:519 wp-bonjour-hi-forms.php:536
+#: wp-bonjour-hi-forms.php:592 wp-bonjour-hi-forms.php:614
+#: wp-bonjour-hi-forms.php:5333
+msgid "Subject:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:521 wp-bonjour-hi-forms.php:594
+#: wp-bonjour-hi-forms.php:5344
+msgid "MESSAGE"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:532 wp-bonjour-hi-forms.php:609
+msgid "MESSAGE RECEIVED"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:534
+#, php-format
+msgid "Hello, <b>%s</b>! 👋"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:535
+#, php-format
+msgid "Your message was successfully received by the <b>%s</b> team."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:537 wp-bonjour-hi-forms.php:616
+msgid "Our team will review it carefully and get back to you soon."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:539 wp-bonjour-hi-forms.php:618
+msgid "Best regards,"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:563
+msgid "WP Bonjour Hi Forms Test"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:563
+msgid "The Telegram integration is working properly!"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:611
+#, php-format
+msgid "Hello, *%s*! 👋"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:612
+#, php-format
+msgid "Your message was successfully received by the *%s* team."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:721
+msgid "✅ WP Bonjour Hi Forms Test — WhatsApp integration is working!"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:736
+msgid "INTEGRATION TEST"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:738
+msgid "Plugin:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:739
+msgid "Method:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:741
+msgid "The WhatsApp integration is working properly!"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:895
+msgid "Contact form performance analytics."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:902 wp-bonjour-hi-forms.php:2616
+msgid "Last 7 days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:903 wp-bonjour-hi-forms.php:2618
+msgid "Last 30 days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:904
+msgid "Last 90 days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:905
+msgid "Last year"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:911
+msgid "All forms"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:916 wp-bonjour-hi-forms.php:1913
+#: wp-bonjour-hi-forms.php:3558
+msgid "Filter"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:923 wp-bonjour-hi-forms.php:1889
+msgid "Total contacts"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:926 wp-bonjour-hi-forms.php:4241
+#: wp-bonjour-hi-forms.php:4243
+#, php-format
+msgid "%s%% vs previous period"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:932
+msgid "Successfully sent"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:933
+#, php-format
+msgid "%s%% delivery rate"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:937
+msgid "Blocked (spam)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:938 wp-bonjour-hi-forms.php:4332
+#, php-format
+msgid "%s%% of total"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:942
+msgid "Send errors"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:943
+msgid "SMTP server failure"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:947
+msgid "Active forms"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:948
+msgid "in selected period"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:955
+msgid "Daily contact volume"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:959 wp-bonjour-hi-forms.php:4360
+msgid "Top subjects"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:966
+msgid "Peak hours"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:966
+msgid "(hour × day of week — successful sends)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:969
+msgid "Sun"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:970
+msgid "Mon"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:971
+msgid "Tue"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:972
+msgid "Wed"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:973
+msgid "Thu"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:974
+msgid "Fri"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:975
+msgid "Sat"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1013 wp-bonjour-hi-forms.php:1940
+#: wp-bonjour-hi-forms.php:3556 wp-bonjour-hi-forms.php:3571
+#: wp-bonjour-hi-forms.php:4348
+msgid "Form"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1014 wp-bonjour-hi-forms.php:4321
+#: wp-bonjour-hi-forms.php:4349
+msgid "Total"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1015 wp-bonjour-hi-forms.php:1098
+#: wp-bonjour-hi-forms.php:1161 wp-bonjour-hi-forms.php:4326
+#: wp-bonjour-hi-forms.php:4350
+msgid "Sent"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1016
+msgid "Spam"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1017 wp-bonjour-hi-forms.php:4351
+msgid "Volume"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1021
+msgid "No data for this period."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1028
+msgid "Form #"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1046
+msgid "Block reasons (spam)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1048
+msgid "No blocks in this period. 🎉"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1052
+msgid "Honeypot (bot)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1054
+msgid "Blocked keyword"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1055
+msgid "Rate limit (IP)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1105 wp-bonjour-hi-forms.php:1161
+#: wp-bonjour-hi-forms.php:4331
+msgid "Spam/Blocked"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1161
+msgid "Error"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1201 wp-bonjour-hi-forms.php:3405
+#: wp-bonjour-hi-forms.php:5129
 msgid "Information"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1227 wp-bonjour-hi-forms.php:3447
-#: wp-bonjour-hi-forms.php:5171
+#: wp-bonjour-hi-forms.php:1202 wp-bonjour-hi-forms.php:3406
+#: wp-bonjour-hi-forms.php:5130
 msgid "Enrollment"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1228 wp-bonjour-hi-forms.php:3448
-#: wp-bonjour-hi-forms.php:5172
+#: wp-bonjour-hi-forms.php:1203 wp-bonjour-hi-forms.php:3407
+#: wp-bonjour-hi-forms.php:5131
 msgid "Complaint"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1229 wp-bonjour-hi-forms.php:3449
-#: wp-bonjour-hi-forms.php:5173
+#: wp-bonjour-hi-forms.php:1204 wp-bonjour-hi-forms.php:3408
+#: wp-bonjour-hi-forms.php:5132
 msgid "Suggestion"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1230 wp-bonjour-hi-forms.php:3450
-#: wp-bonjour-hi-forms.php:5174
+#: wp-bonjour-hi-forms.php:1205 wp-bonjour-hi-forms.php:3409
+#: wp-bonjour-hi-forms.php:5133
 msgid "Other"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1437
+#: wp-bonjour-hi-forms.php:1354 wp-bonjour-hi-forms.php:1420
+#: wp-bonjour-hi-forms.php:1456
+msgid "New Form"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1412
 msgid "✅ Form saved! Use the shortcode below to embed it on your site."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1438
+#: wp-bonjour-hi-forms.php:1413
 msgid "✅ Form duplicated successfully."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1439
+#: wp-bonjour-hi-forms.php:1414
 msgid "🗑️ Form removed."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1470
+#: wp-bonjour-hi-forms.php:1419
+#, php-format
+msgid "%d form registered"
+msgid_plural "%d forms registered"
+msgstr[0] ""
+msgstr[1] ""
+
+#: wp-bonjour-hi-forms.php:1435
+#, php-format
+msgid "%s submission"
+msgid_plural "%s submissions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: wp-bonjour-hi-forms.php:1436
+#, php-format
+msgid "created on %s"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1438 wp-bonjour-hi-forms.php:1626
+#: wp-bonjour-hi-forms.php:2297
+msgid "Copied ✓"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1442
+msgid "Edit"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1443
+msgid "Duplicate"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1445
 msgid "Remove this form?"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:1470
+#: wp-bonjour-hi-forms.php:1445
 msgid "Delete"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:2264
+#: wp-bonjour-hi-forms.php:1456
+#, php-format
+msgid "Edit: %s"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1457
+msgid "Back to list"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1466
+msgid "Identity"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1469
+msgid "Internal name (admin only)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1473
+msgid "Form title (visible on site)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1475
+msgid "Leave blank to hide the title."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1480 wp-bonjour-hi-forms.php:1943
+#: wp-bonjour-hi-forms.php:3374 wp-bonjour-hi-forms.php:3395
+#: wp-bonjour-hi-forms.php:3402 wp-bonjour-hi-forms.php:3571
+#: wp-bonjour-hi-forms.php:3681 wp-bonjour-hi-forms.php:3807
+#: wp-bonjour-hi-forms.php:5658
+msgid "Email"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1483
+msgid "Recipient email"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1485
+msgid "Where messages from this form will be sent."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1488
+msgid "Subject prefix"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1495
+msgid "Send automatic confirmation email to visitor"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1500
+msgid "Form Fields"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1504
+msgid "Show Phone field"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1508
+msgid "Show Subject field"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1512
+msgid "Show Message field"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1517
+msgid "Subject Options"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1520
+msgid "Subject options (one per line)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1522
+msgid "Each line becomes an option in the dropdown. Blank lines are ignored."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1527
+msgid "Messages & Redirect"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1530
+msgid "Success message"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1534
+msgid "Error message"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1540 wp-bonjour-hi-forms.php:2582
+msgid "Post-submission redirect URL"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1542
+msgid "Leave blank to show the success message within the form."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1547
+msgid "Colors (leave blank to inherit from global)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1551
+msgid "Accent / Focus"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1552
+msgid "Labels"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1553 wp-bonjour-hi-forms.php:2535
+msgid "Field Text"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1554 wp-bonjour-hi-forms.php:2536
+msgid "Field Border"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1555 wp-bonjour-hi-forms.php:2537
+msgid "Field Background"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1556
+msgid "Button — Background"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1557
+msgid "Button — Text"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1558
+msgid "Footer"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1577
+msgid "(inherit global)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1585
+msgid "Form Fields (drag & drop)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1591
+msgid "Contact Form"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1592
+msgid "Newsletter / Lead Capture"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1598
+msgid "Field types"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1607
+msgid "Form fields"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1610
+msgid "Save fields"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1617
+msgid "Save Form"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1623
+msgid "Shortcode to embed this form in any page or post:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1626 wp-bonjour-hi-forms.php:2297
+msgid "Copy"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1768
+msgid "Error: please fill in all fields before sending."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1770
+msgid "✅ Reply sent successfully!"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1772
+msgid "❌ Failed to send reply. Please check your email settings."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1777
+msgid "Record removed."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1782
+msgid "All records have been removed."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1890
+msgid "Received today"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1891
+msgid "Blocked as spam"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1898
+msgid "From"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1899 wp-bonjour-hi-forms.php:2040
+msgid "To"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1900 wp-bonjour-hi-forms.php:1945
+#: wp-bonjour-hi-forms.php:2042 wp-bonjour-hi-forms.php:3403
+#: wp-bonjour-hi-forms.php:3684 wp-bonjour-hi-forms.php:4363
+#: wp-bonjour-hi-forms.php:5664
+msgid "Subject"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1902 wp-bonjour-hi-forms.php:1908
+#: wp-bonjour-hi-forms.php:3555 wp-bonjour-hi-forms.php:3556
+msgid "All"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1906 wp-bonjour-hi-forms.php:1947
+#: wp-bonjour-hi-forms.php:3555 wp-bonjour-hi-forms.php:3571
+msgid "Status"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1912 wp-bonjour-hi-forms.php:3557
+msgid "Search"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1912
+msgid "Name, email, or message…"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1914 wp-bonjour-hi-forms.php:3559
+msgid "Clear"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1921
+#, php-format
+msgid "%s record"
+msgid_plural "%s records"
+msgstr[0] ""
+msgstr[1] ""
+
+#: wp-bonjour-hi-forms.php:1922
+#, php-format
+msgid "page %1$d of %2$d"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1925 wp-bonjour-hi-forms.php:3564
+msgid "Export CSV"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1926 wp-bonjour-hi-forms.php:3565
+msgid "Delete all"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1933
+msgid "No records found."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1939 wp-bonjour-hi-forms.php:3381
+#: wp-bonjour-hi-forms.php:3571 wp-bonjour-hi-forms.php:3688
+#: wp-bonjour-hi-forms.php:3807
+msgid "Date"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1941 wp-bonjour-hi-forms.php:3394
+#: wp-bonjour-hi-forms.php:3571
+msgid "Name"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1942
+msgid "WhatsApp"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1944 wp-bonjour-hi-forms.php:3375
+#: wp-bonjour-hi-forms.php:3401 wp-bonjour-hi-forms.php:3571
+#: wp-bonjour-hi-forms.php:3682 wp-bonjour-hi-forms.php:3807
+msgid "Phone"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1946 wp-bonjour-hi-forms.php:3411
+#: wp-bonjour-hi-forms.php:3683 wp-bonjour-hi-forms.php:5675
+msgid "Message"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1972
+#, php-format
+msgid ""
+"Hello, %1$s! We received your message about \"%2$s\" and are getting in "
+"touch."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1974
+msgid "Open"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1990
+msgid "Reply"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:1993
+msgid "Remove this record?"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2022
+msgid "Delete all records?"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2023
+#, php-format
+msgid ""
+"This action is irreversible. All %s records will be permanently removed."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2026
+msgid "Yes, delete all"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2028 wp-bonjour-hi-forms.php:2050
+#: wp-bonjour-hi-forms.php:3600
+msgid "Cancel"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2036
+msgid "Reply to contact"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2044
+msgid "Original message"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2046
+msgid "Your reply"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2047
+msgid "Write your reply here…"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2049
+msgid "Send Reply"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2236
+msgid "Developed by"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2239
 msgid "✅ Settings saved successfully!"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:2516 wp-bonjour-hi-forms.php:3436
-#: wp-bonjour-hi-forms.php:3443 wp-bonjour-hi-forms.php:5700
+#: wp-bonjour-hi-forms.php:2247
+msgid "🤖 AI responded successfully! The integration is working."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2249
+msgid "Unknown error"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2250
+#, php-format
+msgid "❌ Failed to test AI: %s"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2257
+msgid "📊 Digest sent successfully! Check your inbox."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2265
+msgid "✅ Test message sent successfully on Telegram!"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2267
+msgid "❌ Failed to send via Telegram. Check your Bot Token and Chat ID."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2269
+msgid "⚠️ Please enter the Bot Token before testing."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2271
+msgid "⚠️ Please enter the Chat ID before testing."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2280
+msgid "💬 Test message sent successfully on WhatsApp!"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2282
+msgid ""
+"❌ Failed to send via WhatsApp. Check your API credentials and whether the "
+"instance is connected."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2284
+msgid "⚠️ Please enter the admin WhatsApp number before testing."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2293
+msgid "Shortcode"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2299
+msgid "Paste into any WordPress page, post, or text widget."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2306
+msgid "Anti-Spam Protection"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2307
+msgid "Security"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2314
+msgid "Honeypot"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2317
+msgid "Rate Limit"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2323
+msgid "Blocked Keywords"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2328
+msgid "Honeypot Field"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2332
+msgid ""
+"Enable hidden honeypot field (invisible to humans, filled by bots and "
+"blocked)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2337
+msgid "Submission Limit (Rate Limit)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2341
+msgid "Limit number of submissions per IP to prevent flooding"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2347
+msgid "Max submissions"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2349
+msgid "Maximum number of submissions allowed per IP within the window below."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2352
+msgid "Time window (minutes)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2354
+msgid "Default: 5 submissions every 10 minutes per IP."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2360
+msgid "Google reCAPTCHA v3 (Invisible)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2364
+msgid "Enable reCAPTCHA v3 — automatic validation with no visitor interaction"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2370
+msgid "Site Key"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2374
+msgid "Secret Key"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2375 wp-bonjour-hi-forms.php:2494
+msgid "Leave blank to keep current"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2376
+msgid "Stored securely. Leave blank to keep unchanged."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2380
+msgid "Minimum accepted score (0.0 = allow all · 1.0 = strict human)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2382
+msgid ""
+"Recommended: <strong>0.5</strong>. Higher values block more (may affect "
+"legitimate users)."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2385
+msgid ""
+"Create your free keys at <a href=\"https://www.google.com/recaptcha/admin/"
+"create\" target=\"_blank\">google.com/recaptcha</a>.<br>Select "
+"<strong>reCAPTCHA v3</strong>, enter your domain, and copy both generated "
+"keys."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2390
+msgid "Blocked Keywords & Domains"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2392
+msgid "Blocklist (one per line)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2394
+msgid ""
+"If any form field contains one of these words or domains, the submission is "
+"silently rejected."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2398
+msgid "How layered protection works:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2399
+msgid "verifies the form was generated by your site."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2400
+msgid "hidden field: humans leave it blank, bots fill it and get blocked."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2401
+msgid "blocks IPs trying to send too many messages in a short period."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2402
+msgid "analyzes user behavior in the background and assigns a score."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2403
+msgid "Blocked keywords"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2403
+msgid "rejects messages containing known spam terms or domains."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2404
+msgid "Server-side validation"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2404
+msgid "all fields are validated and sanitized on the server."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2411
+msgid "Email Settings"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2415
+msgid "Recipient Email"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2417
+msgid "Where form messages will be sent."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2420
+msgid "Sender Email (From)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2426
+msgid "Sender Name"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2430
+msgid "Subject Prefix"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2432
+msgid "Ex:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2438
+msgid "Send automatic confirmation email to visitor after submission"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2447
+msgid "SMTP Settings"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2448 wp-bonjour-hi-forms.php:2675
+#: wp-bonjour-hi-forms.php:2801
+msgid "Optional"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2452
+msgid ""
+"By default WordPress uses the server <code>mail()</code> function, which "
+"often lands in spam. Enable SMTP for reliable delivery."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2456
+msgid "Enable SMTP delivery"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2461
+msgid "SMTP Server (Host)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2465
+msgid "Port"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2467
+msgid "TLS → 587 | SSL → 465 | No encryption → 25"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2472
+msgid "Encryption"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2474
+msgid "TLS (recommended)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2476
+msgid "None"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2480
+msgid "Authentication"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2483
+msgid "Require username and password"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2489
+msgid "SMTP Username"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2490 wp-bonjour-hi-forms.php:3395
+#: wp-bonjour-hi-forms.php:3402 wp-bonjour-hi-forms.php:3681
+#: wp-bonjour-hi-forms.php:5659
 msgid "your@email.com"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3305
+#: wp-bonjour-hi-forms.php:2493
+msgid "SMTP Password"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2498
+msgid ""
+"Use an <a href=\"https://myaccount.google.com/apppasswords\" "
+"target=\"_blank\">App Password</a>. Host: <code>smtp.gmail.com</code> · "
+"Port: <code>587</code> · TLS."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2499 wp-bonjour-hi-forms.php:2500
+#: wp-bonjour-hi-forms.php:2501
+msgid "Port:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2500
+msgid "Username:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2500
+msgid "Password: API Key."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2509
+msgid "Form Texts"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2513
+msgid "Success Message"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2517
+msgid "Error Message"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2526
+msgid "Form Colors"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2529
+msgid ""
+"The form is transparent and inherits your theme's look. Adjust only the "
+"elements below."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2533
+msgid "Accent Color (focus)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2534
+msgid "Label Color"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2538
+msgid "Button Background"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2539
+msgid "Button Text"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2540
+msgid "Footer Color"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2563
+msgid "Submission Logs & Redirect"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2567
+msgid "Contact logging"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2570
+msgid "Save all submissions in the WordPress database"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2572
+#, php-format
+msgid "View records under <a href=\"%s\">Contact Logs</a> in the sidebar menu."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2575
+msgid "Log retention (days)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2577
+msgid ""
+"Records older than this period are automatically deleted. Default: 365 days."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2584
+msgid ""
+"After a successful submission, the visitor is redirected to this URL. Useful "
+"for tracking conversions in Google Analytics or Meta Pixel. Leave blank to "
+"show the default message within the form."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2597
+msgid "Weekly Email Digest"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2598
+msgid "Automatic"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2602
+msgid ""
+"Receive an automatic report every <strong>Monday morning</strong> "
+"summarizing form activity — total contacts, per form, top subjects, and "
+"comparison with the previous period."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2607
+msgid "Enable automatic weekly digest"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2614
+msgid "Report period"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2617
+msgid "Last 15 days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2620
+msgid "Data range covered by each email sent."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2623
+msgid "Send time (Monday)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2629
+msgid "Time in your WordPress timezone."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2634
+msgid "Recipients"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2638
+msgid ""
+"Separate multiple emails with commas. If blank, uses the recipient email "
+"configured above."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2649
+#, php-format
+msgid ""
+"Last sent: <strong>%1$s</strong> — %2$s %3$d recipient(s) · %4$d contacts · "
+"%5$d-day period"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2658
+#, php-format
+msgid "Next scheduled send: <strong>%s</strong>"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2664
+msgid "Send summary now (test)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2665
+msgid "Sends immediately with data from the configured period."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2674
+msgid "Newsletter — Mailchimp & ActiveCampaign"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2679
+#, php-format
+msgid ""
+"When a <strong>Newsletter</strong> form is submitted, the lead is "
+"automatically saved under <a href=\"%s\">Leads &amp; Newsletter</a> and "
+"synced to the tools below (if configured)."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2686
+msgid "Enable Mailchimp sync"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2691
+msgid "Mailchimp API Key"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2696
+msgid "Audience (List) ID"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2708
+msgid "Enable ActiveCampaign sync"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2713
+msgid "Account API URL"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2725
+msgid "List ID (optional)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2727
+msgid "If set, the contact is automatically added to this list."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2738
+msgid "Telegram — Free Notifications"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2739
+msgid "Free"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2743
+msgid ""
+"Receive instant Telegram notifications when a new contact arrives. "
+"<strong>100% free</strong>, no paid API or custom server required."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2744
+msgid "How to create a bot →"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2748
+msgid "Setup in 3 steps:"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2749
+msgid ""
+"On Telegram, search for <code>@BotFather</code> and send <code>/newbot</"
+"code> — you will receive your <strong>Bot Token</strong>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2750
+msgid "Start a chat with your bot (click Start) or add it to a group."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2751
+msgid ""
+"To get your <strong>Chat ID</strong>, search for <code>@userinfobot</code> "
+"on Telegram and send <code>/start</code> — it replies with your ID."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2757
+msgid "Enable Telegram notifications"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2768
+msgid ""
+"Generated by <code>@BotFather</code>. Format: <code>123456789:AAF-xxxx</code>"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2775
+msgid ""
+"User or group ID that will receive notifications. Use <code>@userinfobot</"
+"code> to find it."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2781 wp-bonjour-hi-forms.php:2833
+msgid "Notify administrator on every new contact"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2785
+msgid ""
+"<strong>Team group:</strong> add the bot to a group and use the group ID as "
+"Chat ID to notify the whole team at once."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2786
+msgid ""
+"<strong>Negative Chat ID</strong> (e.g. <code>-100123456789</code>) "
+"indicates a group or channel — this is normal."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2787
+msgid ""
+"<strong>No cost:</strong> the Telegram Bot API is free with no message "
+"limits."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2791
+msgid "Send test message on Telegram"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2805
+msgid ""
+"Receive instant WhatsApp notifications when a form is submitted. Supports "
+"<strong>wa.me</strong> (direct link, free), <strong>Z-API</strong>, and "
+"<strong>Evolution API</strong>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2810
+msgid "Enable WhatsApp integration"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2817
+msgid "Delivery method"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2819
+msgid "Evolution API (self-hosted, free)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2821
+msgid "wa.me — Direct link (manual send)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2825
+msgid "WhatsApp number (admin)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2827
+msgid ""
+"Country code + area code + number, digits only. E.g. <code>5551999990000</"
+"code>"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2837
+msgid "Send confirmation message to visitor (requires Phone field)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2844
+msgid ""
+"<strong>How wa.me works:</strong> when a contact arrives, the plugin "
+"generates a <code>https://wa.me/{number}?text=...</code> link with formatted "
+"details. The link appears in <strong>Logs</strong> next to each entry — one "
+"click opens WhatsApp Web or the app ready to send. No paid API required."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2870
+msgid ""
+"Create your account at <a href=\"https://app.z-api.io\" "
+"target=\"_blank\">app.z-api.io</a>. Connect WhatsApp by scanning the QR "
+"Code. Endpoint: <code>https://api.z-api.io/instances/{id}/token/{token}/send-"
+"text</code>"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2878
+msgid "Instance URL"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2882
+msgid "Global API Key"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2884
+msgid ""
+"Set in Evolution API <code>.env</code> as <code>AUTHENTICATION_API_KEY</code>"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2889
+msgid "Instance name"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2891
+msgid ""
+"Name set when creating the instance. Endpoint: <code>{url}/message/sendText/"
+"{instance}</code>"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2895
+msgid ""
+"<a href=\"https://doc.evolution-api.com\" target=\"_blank\">Evolution API</"
+"a> is open-source and self-hosted. Install with Docker: <code>docker pull "
+"atendai/evolution-api</code>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2902
+msgid "Send test message on WhatsApp"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2913
+msgid "AI Chat — First-Line Support"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2918
+msgid ""
+"Adds a floating AI chat button for initial support, answering questions and "
+"capturing leads automatically. Works independently from the WhatsApp button."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2924
+msgid "Enable AI Chat on site"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2933
+msgid "AI Provider"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2935
+msgid "🟢 Groq — Llama 3.3 70B (free)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2936
+msgid "🟢 Cerebras — 1M tokens/day (free)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2937
+msgid "🟢 Google Gemini 2.5 Flash (free)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2938
+msgid "🟡 OpenRouter — free and paid models"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2939
+msgid "🔴 OpenAI — GPT-4o-mini (paid)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2940
+msgid "🔴 Anthropic — Claude Haiku (paid)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2944
+msgid "Assistant name"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2953
+msgid "API Key — Groq"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2955
+msgid ""
+"Free. 30 RPM · 1,000 req/day · 12K TPM. Create at <a href=\"https://"
+"console.groq.com/keys\" target=\"_blank\">console.groq.com/keys</a>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2958 wp-bonjour-hi-forms.php:2975
+#: wp-bonjour-hi-forms.php:2990 wp-bonjour-hi-forms.php:3023
+#: wp-bonjour-hi-forms.php:3038
+msgid "Model"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2960
+msgid "Llama 3.3 70B Versatile (recommended)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2970
+msgid "API Key — Cerebras"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2972
+msgid ""
+"Free. 1M tokens/day · 30 RPM · 8K context cap on free tier. Create at <a "
+"href=\"https://cloud.cerebras.ai\" target=\"_blank\">cloud.cerebras.ai</a>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2977
+msgid "Llama 3.3 70B (recommended)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2985
+msgid "API Key — Google Gemini"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2987
+msgid ""
+"Free with commercial use allowed. 1,500 RPD · 1M TPM. Create at <a "
+"href=\"https://aistudio.google.com/app/apikey\" "
+"target=\"_blank\">aistudio.google.com/app/apikey</a>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2992
+msgid "Gemini 2.5 Flash (recommended)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:2993
+msgid "Gemini 2.5 Flash-Lite (faster)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3000
+msgid "API Key — OpenRouter"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3002
+msgid ""
+"Free models: 20 RPM · 50 RPD without credits, 1,000 RPD with $10+ deposited. "
+"Create at <a href=\"https://openrouter.ai/keys\" "
+"target=\"_blank\">openrouter.ai/keys</a>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3005
+msgid "Available free model"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3007
+msgid "— click Refresh models →"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3009
+msgid "Refresh available models"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3012
+msgid ""
+"<strong>Note:</strong> OpenRouter <code>:free</code> model catalog changes "
+"without prior notice. Click \"Refresh available models\" periodically to "
+"verify your selected model is still available."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3018
+msgid "API Key — OpenAI"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3020
+msgid ""
+"Paid. ~$0.15/million tokens. Create at <a href=\"https://platform.openai.com/"
+"api-keys\" target=\"_blank\">platform.openai.com/api-keys</a>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3025
+msgid "GPT-4o Mini (recommended, cheaper)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3026
+msgid "GPT-4o (more capable, higher cost)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3033
+msgid "API Key — Anthropic"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3035
+msgid ""
+"Paid. Claude Haiku is Anthropic's most economical model. Create at <a "
+"href=\"https://console.anthropic.com/keys\" "
+"target=\"_blank\">console.anthropic.com/keys</a>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3040
+msgid "Claude Haiku 4.5 (fast & economical)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3041
+msgid "Claude Sonnet 4.6 (more capable)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3049
+msgid "Temperature"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3054
+msgid "0.00 = deterministic · 1.00 = creative. Recommended: 0.40 for support."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3057
+msgid "Max tokens per reply"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3062
+msgid ""
+"Default: 600. Replies over 800 tokens rarely improve support and consume "
+"more free-tier quota."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3068
+msgid "Assistant training (context & personality)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3070
+msgid ""
+"Describe your company, products/services, tone of voice, and what the "
+"assistant should or should not answer. Sent as context in every conversation."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3076
+msgid "Initial greeting"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3084
+msgid "Ask for name and email during chat (lead capture)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3088
+msgid ""
+"Offer \"Continue on WhatsApp\" (requires WhatsApp Floating Button active "
+"below)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3094
+msgid "Bubble color"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3101 wp-bonjour-hi-forms.php:3167
+msgid "Screen position"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3103
+msgid "Right"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3104 wp-bonjour-hi-forms.php:3170
+msgid "Left"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3110
+#, php-format
+msgid ""
+"Leads captured by chat appear under <a href=\"%s\">Leads &amp; Newsletter</"
+"a> with source \"AI Chat\"."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3111
+msgid ""
+"If Telegram or WhatsApp notifications are active, you receive an alert for "
+"every AI-captured lead."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3115
+msgid "Test AI connection"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3124
+msgid "WhatsApp Floating Button"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3125
+msgid "Front-end"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3129
+msgid ""
+"Displays a floating green button at the bottom of your site. Clicking it "
+"opens a mini-chat with an option to start a WhatsApp conversation. Works on "
+"all devices, no paid API needed."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3134
+msgid "Show floating button on site"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3140
+msgid "WhatsApp Number"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3142
+msgid "Country code + area code + number, digits only."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3145
+msgid "Pre-filled message"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3147
+msgid "Text pre-filled in the message box when opening WhatsApp."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3152
+msgid "Agent name"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3154
+msgid "Shown in the mini-chat header."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3157
+msgid "Role / department"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3163
+msgid "Button label"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3169
+msgid "Right (default)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3176
+msgid "Button color"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3192
+msgid "Text/icon color"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3214
+msgid "Save Settings"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3215
+msgid "Send Test Email"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3263
+msgid "📨 Test – WP Bonjour Hi Forms"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3263
+msgid ""
+"This is a test email.\n"
+"\n"
+"If you received it, email delivery is working!\n"
+"\n"
+"— Fernando Scherer"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3264
 #, php-format
 msgid "📨 Test email sent to %s. Check your inbox (and spam folder)."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3306
+#: wp-bonjour-hi-forms.php:3265
 msgid ""
 "❌ Failed to send the test email. Check your SMTP settings and try again."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3414
+#: wp-bonjour-hi-forms.php:3373 wp-bonjour-hi-forms.php:3680
+#: wp-bonjour-hi-forms.php:3807
 msgid "Text"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3415 wp-bonjour-hi-forms.php:3436
-#: wp-bonjour-hi-forms.php:3443 wp-bonjour-hi-forms.php:5699
-msgid "Email"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:3416 wp-bonjour-hi-forms.php:3442
-msgid "Phone"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:3417
+#: wp-bonjour-hi-forms.php:3376 wp-bonjour-hi-forms.php:3807
 msgid "Long text"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3418
+#: wp-bonjour-hi-forms.php:3377
 msgid "Select"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3419
+#: wp-bonjour-hi-forms.php:3378
 msgid "Radio"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3420
+#: wp-bonjour-hi-forms.php:3379
 msgid "Checkbox"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3421
+#: wp-bonjour-hi-forms.php:3380 wp-bonjour-hi-forms.php:3687
+#: wp-bonjour-hi-forms.php:3807
 msgid "Number"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3422
-msgid "Date"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:3423
+#: wp-bonjour-hi-forms.php:3382 wp-bonjour-hi-forms.php:3689
+#: wp-bonjour-hi-forms.php:3807
 msgid "File"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3424
+#: wp-bonjour-hi-forms.php:3383 wp-bonjour-hi-forms.php:3690
+#: wp-bonjour-hi-forms.php:3807
 msgid "Rating"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3425 wp-bonjour-hi-forms.php:3437
+#: wp-bonjour-hi-forms.php:3384 wp-bonjour-hi-forms.php:3396
+#: wp-bonjour-hi-forms.php:3691 wp-bonjour-hi-forms.php:3807
 msgid "Privacy consent"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3435
-msgid "Name"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:3435
+#: wp-bonjour-hi-forms.php:3394 wp-bonjour-hi-forms.php:4849
 msgid "Your name"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3437
+#: wp-bonjour-hi-forms.php:3396 wp-bonjour-hi-forms.php:3691
 msgid "I agree to the <a href=\"#\" target=\"_blank\">Privacy Policy</a>"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3441 wp-bonjour-hi-forms.php:5687
+#: wp-bonjour-hi-forms.php:3400 wp-bonjour-hi-forms.php:5646
 msgid "Full name"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3441 wp-bonjour-hi-forms.php:5688
+#: wp-bonjour-hi-forms.php:3400 wp-bonjour-hi-forms.php:5647
 msgid "Your full name"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3442 wp-bonjour-hi-forms.php:5694
+#: wp-bonjour-hi-forms.php:3401 wp-bonjour-hi-forms.php:3682
+#: wp-bonjour-hi-forms.php:5653
 msgid "(51) 90000-0000"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3444 wp-bonjour-hi-forms.php:5705
-msgid "Subject"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:3444 wp-bonjour-hi-forms.php:5707
+#: wp-bonjour-hi-forms.php:3403 wp-bonjour-hi-forms.php:5666
 msgid "Select a subject…"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:3452 wp-bonjour-hi-forms.php:5716
-msgid "Message"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:3452 wp-bonjour-hi-forms.php:5717
+#: wp-bonjour-hi-forms.php:3411 wp-bonjour-hi-forms.php:5676
 msgid "Write your message here…"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:4188
+#: wp-bonjour-hi-forms.php:3549
+msgid "Total leads"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3550
+msgid "Active (subscribed)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3551 wp-bonjour-hi-forms.php:3555
+msgid "Unsubscribed"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3555
+msgid "Active"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3557
+msgid "Name or email…"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3562
+#, php-format
+msgid "%s lead"
+msgid_plural "%s leads"
+msgstr[0] ""
+msgstr[1] ""
+
+#: wp-bonjour-hi-forms.php:3569
+msgid "No leads found."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3571
+msgid "Source"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3583
+msgid "Remove this lead?"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3596
+msgid "Delete all leads?"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3597
+#, php-format
+msgid "This action is irreversible. All %s leads will be removed."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3599
+msgid "Yes, delete"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3680
+msgid "Type here…"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3683
+msgid "Write here…"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3684
+msgid ""
+"Option 1\n"
+"Option 2\n"
+"Option 3"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3685
+msgid "Choose an option"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3685 wp-bonjour-hi-forms.php:3686
+msgid ""
+"Option 1\n"
+"Option 2"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3686
+msgid "Options"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3693
+msgid "Field"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3815
+msgid "Options (one per line)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3820
+msgid "Accepted types (e.g. .pdf,.jpg)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3821
+msgid "Max size (MB)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3826
+msgid "Min"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3827
+msgid "Max"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3831
+msgid "Text (HTML allowed)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3838
+msgid "Drag to reorder"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3842
+msgid "Label"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3843
+msgid "Placeholder"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3846
+msgid "Required field"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:3848
+msgid "Remove field"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4071
+msgid "7 days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4072
+msgid "30 days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4076
+msgid ""
+"No messages received yet.<br>Add a form using <code>[formulario_contato]</"
+"code>."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4081
+#, php-format
+msgid "Messages (%sd)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4085
+msgid "Deliverable"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4089
+msgid "Spam blocked"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4093
+msgid "Today"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4100 wp-bonjour-hi-forms.php:4102
+#, php-format
+msgid "vs. previous %s days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4104
+msgid "Steady vs. previous period"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4111
+msgid "visitors"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4114
+#, php-format
+msgid "%s detected — visitor data unavailable in this query."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4116
+#, php-format
+msgid "Install <a href=\"%s\">WP Statistics</a> (free) to see visitors here."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4122
+msgid "View messages"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4134
+msgid ""
+"Displays total messages received by forms and quick links to logs. Use the "
+"tabs above to switch between 7 and 30 days."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4147
 msgid "Once Weekly"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:4739 wp-bonjour-hi-forms.php:4775
+#: wp-bonjour-hi-forms.php:4245
+msgid "steady"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4253
+msgid "Unnamed form"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4268
+msgid "No submissions in this period."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4291
+msgid "Form Summary"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4301
+msgid "Automatic summary"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4302
+msgid "Forms Report"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4307
+msgid "Period"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4309
+msgid "days"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4327
+#, php-format
+msgid "%s%% delivered"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4336
+msgid "Errors"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4337
+msgid "SMTP failures"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4345
+msgid "Performance by form"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4364
+msgid "Count"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4375
+msgid "View full report →"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4383
+msgid "Automatically sent by <strong>WP Bonjour Hi Forms</strong>"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4386
+msgid "Manage digests"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4423
+#, php-format
+msgid "[%1$s] %2$d-day Summary — %3$d contacts received"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4485
+msgid "Groq API key is not configured."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4497
+msgid "Groq error."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4506
+msgid "OpenAI API key is not configured."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4518
+msgid "OpenAI error."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4526
+msgid "Gemini API key is not configured."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4558
+msgid "Unknown Gemini error."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4567
+msgid "Cerebras API key is not configured."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4579
+msgid "Cerebras error."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4587
+msgid "OpenRouter API key is not configured."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4588
+msgid "Select an OpenRouter model in settings."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4605
+msgid ""
+"Model not found on OpenRouter. The :free model catalog changes frequently — "
+"please select another model."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4607
+msgid "OpenRouter error."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4615
+msgid "Anthropic API key is not configured."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4698 wp-bonjour-hi-forms.php:4734
 msgid "Too many requests. Please wait a few minutes."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:4742
+#: wp-bonjour-hi-forms.php:4701
 msgid "Chat is disabled."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:4784
+#: wp-bonjour-hi-forms.php:4743
 msgid "Insufficient data."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5093
+#: wp-bonjour-hi-forms.php:4802
+msgid "Hello! How can I help?"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4843
+msgid "AI Support"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4844 wp-bonjour-hi-forms.php:5052
 msgid "Close"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5097
+#: wp-bonjour-hi-forms.php:4850
+msgid "Your email"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4851
+msgid "Your phone (optional)"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4852
+msgid "Send my details"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4857
+msgid "Continue on WhatsApp"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4862
+msgid "Type your message…"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4863
+msgid "Send"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4867
+msgid "Chat with assistant"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4896
+msgid "typing…"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4942 wp-bonjour-hi-forms.php:4963
+msgid "Client: "
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4942 wp-bonjour-hi-forms.php:4963
+msgid "Assistant: "
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4943
+msgid "Hello! I came from the website chat."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4948
+msgid "Sorry, I encountered a technical issue. Please try again shortly."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4953
+msgid "Could not connect right now. Please try again."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4961
+msgid "Please enter at least your name or email."
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4976
+msgid "Thank you, "
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:4976
+msgid "! Your details have been saved. Our team will contact you soon. 😊"
+msgstr ""
+
+#: wp-bonjour-hi-forms.php:5056
 #, php-format
 msgid "Hello! Welcome to <strong>%s</strong>. How can I help you today? 😊"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5104
+#: wp-bonjour-hi-forms.php:5063
 msgid "Start conversation"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5149
+#: wp-bonjour-hi-forms.php:5108
 #, php-format
 msgid "Form #%d not found."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5336
+#: wp-bonjour-hi-forms.php:5295
 msgid "⚠️ Too many attempts. Please wait a few minutes and try again."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5339
+#: wp-bonjour-hi-forms.php:5298
 msgid "⚠️ Please fill in all required fields."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5342
+#: wp-bonjour-hi-forms.php:5301
 msgid "⚠️ Invalid email address."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5345
+#: wp-bonjour-hi-forms.php:5304
 msgid "⚠️ Invalid subject."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5348
+#: wp-bonjour-hi-forms.php:5307
 msgid "⚠️ Invalid file type or size."
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5371
-msgid "NEW CONTACT RECEIVED"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5373
-msgid "Date:"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5374
-msgid "Subject:"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5376
-msgid "CLIENT DETAILS"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5378
-msgid "Name:"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5379
-msgid "Email:"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5381
-msgid "Phone:"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5385
-msgid "MESSAGE"
-msgstr ""
-
-#: wp-bonjour-hi-forms.php:5390
+#: wp-bonjour-hi-forms.php:5349
 msgid "FORM FIELDS"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5489
+#: wp-bonjour-hi-forms.php:5448
 #, php-format
 msgid ""
 "Hello, %1$s!\n"
@@ -356,32 +2360,32 @@ msgid ""
 "%3$s"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5494
+#: wp-bonjour-hi-forms.php:5453
 #, php-format
 msgid "We received your message – %s"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5602
+#: wp-bonjour-hi-forms.php:5561
 msgid "Leave this field blank"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5666
+#: wp-bonjour-hi-forms.php:5625
 msgid "Select…"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5673
+#: wp-bonjour-hi-forms.php:5632
 #, php-format
 msgid "Max. %d MB"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5693
+#: wp-bonjour-hi-forms.php:5652
 msgid "Phone / WhatsApp"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5722
+#: wp-bonjour-hi-forms.php:5681
 msgid "Send Message →"
 msgstr ""
 
-#: wp-bonjour-hi-forms.php:5768
+#: wp-bonjour-hi-forms.php:5727
 msgid "Verifying…"
 msgstr ""

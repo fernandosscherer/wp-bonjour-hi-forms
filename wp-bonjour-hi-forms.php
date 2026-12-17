@@ -506,42 +506,22 @@ function mif_tg_format_admin( $nome, $email, $telefone, $assunto, $mensagem ) {
     $site = get_bloginfo('name');
     $data = date_i18n( get_option('date_format') . ' ' . get_option('time_format') );
 
-    $msg  = "🔔 <b>NOVO CONTATO RECEBIDO</b>
-";
-    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━
-
-";
-    $msg .= "🏢 <b>Empresa:</b> " . htmlspecialchars($site) . "
-";
-    $msg .= "📅 <b>Data:</b> " . htmlspecialchars($data) . "
-
-";
-    $msg .= "────────────────────────
-";
-    $msg .= "👤 <b>DADOS DO CLIENTE</b>
-";
-    $msg .= "────────────────────────
-";
-    $msg .= "• <b>Nome:</b> " . htmlspecialchars($nome) . "
-";
-    $msg .= "• <b>E-mail:</b> " . htmlspecialchars($email) . "
-";
-    if ( ! empty($telefone) ) $msg .= "• <b>Telefone:</b> " . htmlspecialchars($telefone) . "
-";
-    if ( ! empty($assunto)  ) $msg .= "• <b>Assunto:</b> "  . htmlspecialchars($assunto)  . "
-";
-    $msg .= "
-────────────────────────
-";
-    $msg .= "💬 <b>MENSAGEM</b>
-";
-    $msg .= "────────────────────────
-";
-    $msg .= "<i>" . htmlspecialchars($mensagem) . "</i>
-
-";
-    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━
-";
+    $msg  = "🔔 <b>" . __( 'NEW CONTACT RECEIVED', 'wp-bonjour-hi-forms' ) . "</b>\n";
+    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
+    $msg .= "🏢 <b>" . __( 'Company:', 'wp-bonjour-hi-forms' ) . "</b> " . htmlspecialchars($site) . "\n";
+    $msg .= "📅 <b>" . __( 'Date:', 'wp-bonjour-hi-forms' ) . "</b> " . htmlspecialchars($data) . "\n\n";
+    $msg .= "────────────────────────\n";
+    $msg .= "👤 <b>" . __( 'CLIENT DETAILS', 'wp-bonjour-hi-forms' ) . "</b>\n";
+    $msg .= "────────────────────────\n";
+    $msg .= "• <b>" . __( 'Name:', 'wp-bonjour-hi-forms' ) . "</b> " . htmlspecialchars($nome) . "\n";
+    $msg .= "• <b>" . __( 'Email:', 'wp-bonjour-hi-forms' ) . "</b> " . htmlspecialchars($email) . "\n";
+    if ( ! empty($telefone) ) $msg .= "• <b>" . __( 'Phone:', 'wp-bonjour-hi-forms' ) . "</b> " . htmlspecialchars($telefone) . "\n";
+    if ( ! empty($assunto)  ) $msg .= "• <b>" . __( 'Subject:', 'wp-bonjour-hi-forms' ) . "</b> " . htmlspecialchars($assunto) . "\n";
+    $msg .= "\n────────────────────────\n";
+    $msg .= "💬 <b>" . __( 'MESSAGE', 'wp-bonjour-hi-forms' ) . "</b>\n";
+    $msg .= "────────────────────────\n";
+    $msg .= "<i>" . htmlspecialchars($mensagem) . "</i>\n\n";
+    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n";
     $msg .= "🌐 " . get_bloginfo('url');
     return $msg;
 }
@@ -549,28 +529,14 @@ function mif_tg_format_admin( $nome, $email, $telefone, $assunto, $mensagem ) {
 
 if ( ! function_exists( 'mif_tg_format_visitor' ) ) {
 function mif_tg_format_visitor( $nome, $assunto, $site_name ) {
-    $msg  = "✅ <b>MENSAGEM RECEBIDA</b>
-";
-    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━
-
-";
-    $msg .= "Olá, <b>" . htmlspecialchars($nome) . "</b>! 👋
-
-";
-    $msg .= "Sua mensagem foi recebida com sucesso pela equipe de <b>" . htmlspecialchars($site_name) . "</b>.
-
-";
-    if ( ! empty($assunto) ) $msg .= "📋 <b>Assunto:</b> " . htmlspecialchars($assunto) . "
-
-";
-    $msg .= "Nossa equipe irá analisá-la com atenção e em breve entraremos em contato.
-
-";
-    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━
-";
-    $msg .= "Atenciosamente,
-<b>" . htmlspecialchars($site_name) . "</b>
-";
+    $msg  = "✅ <b>" . __( 'MESSAGE RECEIVED', 'wp-bonjour-hi-forms' ) . "</b>\n";
+    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
+    $msg .= sprintf( __( 'Hello, <b>%s</b>! 👋', 'wp-bonjour-hi-forms' ), htmlspecialchars($nome) ) . "\n\n";
+    $msg .= sprintf( __( 'Your message was successfully received by the <b>%s</b> team.', 'wp-bonjour-hi-forms' ), htmlspecialchars($site_name) ) . "\n\n";
+    if ( ! empty($assunto) ) $msg .= "📋 <b>" . __( 'Subject:', 'wp-bonjour-hi-forms' ) . "</b> " . htmlspecialchars($assunto) . "\n\n";
+    $msg .= __( 'Our team will review it carefully and get back to you soon.', 'wp-bonjour-hi-forms' ) . "\n\n";
+    $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n";
+    $msg .= __( 'Best regards,', 'wp-bonjour-hi-forms' ) . "\n<b>" . htmlspecialchars($site_name) . "</b>\n";
     $msg .= "🌐 " . get_bloginfo('url');
     return $msg;
 }
@@ -594,11 +560,7 @@ add_action( 'admin_init', function () {
     }
 
     $site = get_bloginfo('name');
-    $msg  = "✅ <b>Teste WP Bonjour Hi Forms</b>
-
-A integração Telegram está funcionando corretamente!
-
-🌐 <i>{$site}</i>";
+    $msg  = "✅ <b>" . __( 'WP Bonjour Hi Forms Test', 'wp-bonjour-hi-forms' ) . "</b>\n\n" . __( 'The Telegram integration is working properly!', 'wp-bonjour-hi-forms' ) . "\n\n🌐 <i>{$site}</i>";
     $ok   = mif_tg_send( $chat_id, $msg );
 
     wp_redirect( admin_url('options-general.php?page=wp-bonjour-hi-forms&tg_test=' . ($ok ? 'ok' : 'fail')) );
@@ -617,19 +579,19 @@ function mif_wa_format_admin( $nome, $email, $telefone, $assunto, $mensagem ) {
     $site_url = get_bloginfo('url');
 
     $msg  = "━━━━━━━━━━━━━━━━━━━━━━━━\n";
-    $msg .= "🔔 *NOVO CONTATO RECEBIDO*\n";
+    $msg .= "🔔 *" . __( 'NEW CONTACT RECEIVED', 'wp-bonjour-hi-forms' ) . "*\n";
     $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
-    $msg .= "🏢 *Empresa:* {$site}\n";
-    $msg .= "📅 *Data:* {$data}\n\n";
+    $msg .= "🏢 *" . __( 'Company:', 'wp-bonjour-hi-forms' ) . "* {$site}\n";
+    $msg .= "📅 *" . __( 'Date:', 'wp-bonjour-hi-forms' ) . "* {$data}\n\n";
     $msg .= "────────────────────────\n";
-    $msg .= "👤 *DADOS DO CLIENTE*\n";
+    $msg .= "👤 *" . __( 'CLIENT DETAILS', 'wp-bonjour-hi-forms' ) . "*\n";
     $msg .= "────────────────────────\n";
-    $msg .= "• *Nome:* {$nome}\n";
-    $msg .= "• *E-mail:* {$email}\n";
-    if ( ! empty($telefone) ) $msg .= "• *Telefone:* {$telefone}\n";
-    if ( ! empty($assunto)  ) $msg .= "• *Assunto:* {$assunto}\n";
+    $msg .= "• *" . __( 'Name:', 'wp-bonjour-hi-forms' ) . "* {$nome}\n";
+    $msg .= "• *" . __( 'Email:', 'wp-bonjour-hi-forms' ) . "* {$email}\n";
+    if ( ! empty($telefone) ) $msg .= "• *" . __( 'Phone:', 'wp-bonjour-hi-forms' ) . "* {$telefone}\n";
+    if ( ! empty($assunto)  ) $msg .= "• *" . __( 'Subject:', 'wp-bonjour-hi-forms' ) . "* {$assunto}\n";
     $msg .= "\n────────────────────────\n";
-    $msg .= "💬 *MENSAGEM*\n";
+    $msg .= "💬 *" . __( 'MESSAGE', 'wp-bonjour-hi-forms' ) . "*\n";
     $msg .= "────────────────────────\n";
     $msg .= "_{$mensagem}_\n\n";
     $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n";
@@ -644,16 +606,16 @@ function mif_wa_format_visitor( $nome, $assunto, $site_name ) {
     $site_url = get_bloginfo('url');
 
     $msg  = "━━━━━━━━━━━━━━━━━━━━━━━━\n";
-    $msg .= "✅ *MENSAGEM RECEBIDA*\n";
+    $msg .= "✅ *" . __( 'MESSAGE RECEIVED', 'wp-bonjour-hi-forms' ) . "*\n";
     $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
-    $msg .= "Olá, *{$nome}*! 👋\n\n";
-    $msg .= "Sua mensagem foi recebida com sucesso pela equipe de *{$site_name}*.\n\n";
+    $msg .= sprintf( __( 'Hello, *%s*! 👋', 'wp-bonjour-hi-forms' ), $nome ) . "\n\n";
+    $msg .= sprintf( __( 'Your message was successfully received by the *%s* team.', 'wp-bonjour-hi-forms' ), $site_name ) . "\n\n";
     if ( ! empty($assunto) ) {
-        $msg .= "📋 *Assunto:* {$assunto}\n\n";
+        $msg .= "📋 *" . __( 'Subject:', 'wp-bonjour-hi-forms' ) . "* {$assunto}\n\n";
     }
-    $msg .= "Nossa equipe irá analisá-la com atenção e em breve entraremos em contato.\n\n";
+    $msg .= __( 'Our team will review it carefully and get back to you soon.', 'wp-bonjour-hi-forms' ) . "\n\n";
     $msg .= "────────────────────────\n";
-    $msg .= "Atenciosamente,\n";
+    $msg .= __( 'Best regards,', 'wp-bonjour-hi-forms' ) . "\n";
     $msg .= "*{$site_name}*\n";
     $msg .= "🌐 {$site_url}\n";
     $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━";
@@ -756,7 +718,7 @@ add_action( 'admin_init', function () {
     $method = mif_get('wa_metodo');
 
     if ( $method === 'wame' ) {
-        $text    = urlencode('✅ Teste WP Bonjour Hi Forms — integração WhatsApp funcionando!');
+        $text    = urlencode( __( '✅ WP Bonjour Hi Forms Test — WhatsApp integration is working!', 'wp-bonjour-hi-forms' ) );
         $wa_link = "https://wa.me/{$phone}?text={$text}";
         wp_redirect( $wa_link );
         exit;
@@ -771,12 +733,12 @@ add_action( 'admin_init', function () {
     $site_url = get_bloginfo('url');
     $data     = date_i18n( get_option('date_format') . ' ' . get_option('time_format') );
     $msg  = "━━━━━━━━━━━━━━━━━━━━━━━━\n";
-    $msg .= "✅ *TESTE DE INTEGRAÇÃO*\n";
+    $msg .= "✅ *" . __( 'INTEGRATION TEST', 'wp-bonjour-hi-forms' ) . "*\n";
     $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
-    $msg .= "🏢 *Plugin:* WP Bonjour Hi Forms\n";
-    $msg .= "🔧 *Método:* Evolution API\n";
-    $msg .= "📅 *Data:* {$data}\n\n";
-    $msg .= "A integração WhatsApp está funcionando corretamente!\n\n";
+    $msg .= "🏢 *" . __( 'Plugin:', 'wp-bonjour-hi-forms' ) . "* WP Bonjour Hi Forms\n";
+    $msg .= "🔧 *" . __( 'Method:', 'wp-bonjour-hi-forms' ) . "* Evolution API\n";
+    $msg .= "📅 *" . __( 'Date:', 'wp-bonjour-hi-forms' ) . "* {$data}\n\n";
+    $msg .= __( 'The WhatsApp integration is working properly!', 'wp-bonjour-hi-forms' ) . "\n\n";
     $msg .= "🌐 {$site} — {$site_url}\n";
     $msg .= "━━━━━━━━━━━━━━━━━━━━━━━━";
     $ok  = mif_wa_send( $phone, $msg );
@@ -929,76 +891,89 @@ function mif_reports_page() {
     </style>
 
     <div id="mif-rep">
-        <h1>Relatórios &amp; Logs <span style="font-size:.68rem;background:#dbeafe;color:#1d4ed8;padding:2px 9px;border-radius:20px;font-weight:700;">v<?php echo MIF_VERSION; ?></span></h1>
-        <p style="font-size:.82rem;color:#64748b;margin:0 0 20px;">Análise de desempenho dos formulários de contato.</p>
+        <h1><?php esc_html_e( 'Reports & Logs', 'wp-bonjour-hi-forms' ); ?> <span style="font-size:.68rem;background:#dbeafe;color:#1d4ed8;padding:2px 9px;border-radius:20px;font-weight:700;">v<?php echo MIF_VERSION; ?></span></h1>
+        <p style="font-size:.82rem;color:#64748b;margin:0 0 20px;"><?php esc_html_e( 'Contact form performance analytics.', 'wp-bonjour-hi-forms' ); ?></p>
 
         <!-- Toolbar -->
         <form method="get" class="mif-rep-toolbar">
             <input type="hidden" name="page" value="mif-reports">
             <select name="mif_period">
-                <?php foreach(['7'=>'Últimos 7 dias','30'=>'Últimos 30 dias','90'=>'Últimos 90 dias','365'=>'Último ano'] as $v=>$l): ?>
-                    <option value="<?php echo $v; ?>" <?php selected($period,$v); ?>><?php echo $l; ?></option>
+                <?php foreach([
+                    '7'   => __( 'Last 7 days', 'wp-bonjour-hi-forms' ),
+                    '30'  => __( 'Last 30 days', 'wp-bonjour-hi-forms' ),
+                    '90'  => __( 'Last 90 days', 'wp-bonjour-hi-forms' ),
+                    '365' => __( 'Last year', 'wp-bonjour-hi-forms' ),
+                ] as $v=>$l): ?>
+                    <option value="<?php echo $v; ?>" <?php selected($period,$v); ?>><?php echo esc_html($l); ?></option>
                 <?php endforeach; ?>
             </select>
             <select name="mif_fid">
-                <option value="0">Todos os formulários</option>
+                <option value="0"><?php esc_html_e( 'All forms', 'wp-bonjour-hi-forms' ); ?></option>
                 <?php foreach($all_forms as $f): ?>
                     <option value="<?php echo (int)$f->id; ?>" <?php selected($fid_filter,$f->id); ?>><?php echo esc_html($f->nome); ?></option>
                 <?php endforeach; ?>
             </select>
-            <button type="submit">Filtrar</button>
+            <button type="submit"><?php esc_html_e( 'Filter', 'wp-bonjour-hi-forms' ); ?></button>
         </form>
 
         <!-- KPI Cards -->
         <div class="mif-kpi-grid">
             <div class="mif-kpi">
                 <div class="num"><?php echo number_format($total); ?></div>
-                <div class="lbl">Total de contatos</div>
+                <div class="lbl"><?php esc_html_e( 'Total contacts', 'wp-bonjour-hi-forms' ); ?></div>
                 <?php if($trend != 0): ?>
                 <div class="trend <?php echo $trend > 0 ? 'up' : 'down'; ?>">
-                    <?php echo $trend > 0 ? '▲' : '▼'; ?> <?php echo abs($trend); ?>% vs período anterior
+                    <?php echo $trend > 0 ? '▲' : '▼'; ?> <?php echo sprintf( esc_html__( '%s%% vs previous period', 'wp-bonjour-hi-forms' ), abs($trend) ); ?>
                 </div>
                 <?php endif; ?>
             </div>
             <div class="mif-kpi">
                 <div class="num green"><?php echo number_format($sent); ?></div>
-                <div class="lbl">Enviados com sucesso</div>
-                <div class="trend up"><?php echo $deliv_rate; ?>% taxa de entrega</div>
+                <div class="lbl"><?php esc_html_e( 'Successfully sent', 'wp-bonjour-hi-forms' ); ?></div>
+                <div class="trend up"><?php echo sprintf( esc_html__( '%s%% delivery rate', 'wp-bonjour-hi-forms' ), $deliv_rate ); ?></div>
             </div>
             <div class="mif-kpi">
                 <div class="num amber"><?php echo number_format($spam); ?></div>
-                <div class="lbl">Bloqueados (spam)</div>
-                <div class="trend <?php echo $spam_rate > 20 ? 'down' : 'up'; ?>"><?php echo $spam_rate; ?>% do total</div>
+                <div class="lbl"><?php esc_html_e( 'Blocked (spam)', 'wp-bonjour-hi-forms' ); ?></div>
+                <div class="trend <?php echo $spam_rate > 20 ? 'down' : 'up'; ?>"><?php echo sprintf( esc_html__( '%s%% of total', 'wp-bonjour-hi-forms' ), $spam_rate ); ?></div>
             </div>
             <div class="mif-kpi">
                 <div class="num red"><?php echo number_format($error); ?></div>
-                <div class="lbl">Erros de envio</div>
-                <div class="trend" style="color:#94a3b8;">falha no servidor SMTP</div>
+                <div class="lbl"><?php esc_html_e( 'Send errors', 'wp-bonjour-hi-forms' ); ?></div>
+                <div class="trend" style="color:#94a3b8;"><?php esc_html_e( 'SMTP server failure', 'wp-bonjour-hi-forms' ); ?></div>
             </div>
             <div class="mif-kpi">
                 <div class="num" style="color:#8b5cf6;"><?php echo count($all_forms); ?></div>
-                <div class="lbl">Formulários ativos</div>
-                <div class="trend" style="color:#94a3b8;">no período selecionado</div>
+                <div class="lbl"><?php esc_html_e( 'Active forms', 'wp-bonjour-hi-forms' ); ?></div>
+                <div class="trend" style="color:#94a3b8;"><?php esc_html_e( 'in selected period', 'wp-bonjour-hi-forms' ); ?></div>
             </div>
         </div>
 
         <!-- Daily Volume + Subject Donut -->
         <div class="mif-charts-grid">
             <div class="mif-chart-card">
-                <h3>Volume diário de contatos</h3>
+                <h3><?php esc_html_e( 'Daily contact volume', 'wp-bonjour-hi-forms' ); ?></h3>
                 <canvas id="mif-daily-chart"></canvas>
             </div>
             <div class="mif-chart-card">
-                <h3>Assuntos mais frequentes</h3>
+                <h3><?php esc_html_e( 'Top subjects', 'wp-bonjour-hi-forms' ); ?></h3>
                 <canvas id="mif-subj-chart"></canvas>
             </div>
         </div>
 
         <!-- Heatmap -->
         <div class="mif-heatmap-wrap">
-            <h3>Horários de maior movimento <span style="font-weight:400;text-transform:none;font-size:.75rem;color:#94a3b8;">(hora × dia da semana — envios bem-sucedidos)</span></h3>
+            <h3><?php esc_html_e( 'Peak hours', 'wp-bonjour-hi-forms' ); ?> <span style="font-weight:400;text-transform:none;font-size:.75rem;color:#94a3b8;"><?php esc_html_e( '(hour × day of week — successful sends)', 'wp-bonjour-hi-forms' ); ?></span></h3>
             <?php
-            $days_labels = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+            $days_labels = [
+                __( 'Sun', 'wp-bonjour-hi-forms' ),
+                __( 'Mon', 'wp-bonjour-hi-forms' ),
+                __( 'Tue', 'wp-bonjour-hi-forms' ),
+                __( 'Wed', 'wp-bonjour-hi-forms' ),
+                __( 'Thu', 'wp-bonjour-hi-forms' ),
+                __( 'Fri', 'wp-bonjour-hi-forms' ),
+                __( 'Sat', 'wp-bonjour-hi-forms' ),
+            ];
             $max_val = 0;
             foreach ($heatmap as $drow) foreach ($drow as $v) if ($v > $max_val) $max_val = $v;
             ?>
@@ -1035,22 +1010,22 @@ function mif_reports_page() {
                 <div class="mif-rep-table-wrap">
                     <table>
                         <thead><tr>
-                            <th>Formulário</th>
-                            <th>Total</th>
-                            <th>Enviados</th>
-                            <th>Spam</th>
-                            <th style="width:120px;">Volume</th>
+                            <th><?php esc_html_e( 'Form', 'wp-bonjour-hi-forms' ); ?></th>
+                            <th><?php esc_html_e( 'Total', 'wp-bonjour-hi-forms' ); ?></th>
+                            <th><?php esc_html_e( 'Sent', 'wp-bonjour-hi-forms' ); ?></th>
+                            <th><?php esc_html_e( 'Spam', 'wp-bonjour-hi-forms' ); ?></th>
+                            <th style="width:120px;"><?php esc_html_e( 'Volume', 'wp-bonjour-hi-forms' ); ?></th>
                         </tr></thead>
                         <tbody>
                         <?php if(empty($forms_raw)): ?>
-                            <tr><td colspan="5" style="text-align:center;padding:32px;color:#94a3b8;">Nenhum dado no período.</td></tr>
+                            <tr><td colspan="5" style="text-align:center;padding:32px;color:#94a3b8;"><?php esc_html_e( 'No data for this period.', 'wp-bonjour-hi-forms' ); ?></td></tr>
                         <?php else:
                             $max_f = max(array_map(fn($r)=>(int)$r->total, $forms_raw));
                             foreach($forms_raw as $r):
                                 $pct = $max_f > 0 ? round((int)$r->total / $max_f * 100) : 0;
                         ?>
                         <tr>
-                            <td><?php echo esc_html($r->nome ?: 'Formulário #'.($r->form_id??'-')); ?></td>
+                            <td><?php echo esc_html($r->nome ?: __( 'Form #', 'wp-bonjour-hi-forms' ) . ($r->form_id??'-')); ?></td>
                             <td><strong><?php echo (int)$r->total; ?></strong></td>
                             <td style="color:#10b981;font-weight:600;"><?php echo (int)$r->sent; ?></td>
                             <td style="color:#f59e0b;font-weight:600;"><?php echo (int)$r->spam; ?></td>
@@ -1068,16 +1043,16 @@ function mif_reports_page() {
             </div>
 
             <div class="mif-chart-card">
-                <h3>Motivos de bloqueio (spam)</h3>
+                <h3><?php esc_html_e( 'Block reasons (spam)', 'wp-bonjour-hi-forms' ); ?></h3>
                 <?php if(empty($spam_reasons)): ?>
-                    <p style="color:#94a3b8;font-size:.83rem;text-align:center;padding:24px 0;">Nenhum bloqueio no período. 🎉</p>
+                    <p style="color:#94a3b8;font-size:.83rem;text-align:center;padding:24px 0;"><?php esc_html_e( 'No blocks in this period. 🎉', 'wp-bonjour-hi-forms' ); ?></p>
                 <?php else: ?>
                     <?php
                     $reason_labels = [
-                        'honeypot'   => 'Honeypot (bot)',
+                        'honeypot'   => __( 'Honeypot (bot)', 'wp-bonjour-hi-forms' ),
                         'recaptcha'  => 'reCAPTCHA',
-                        'keyword'    => 'Palavra bloqueada',
-                        'rate_limit' => 'Limite de envios (IP)',
+                        'keyword'    => __( 'Blocked keyword', 'wp-bonjour-hi-forms' ),
+                        'rate_limit' => __( 'Rate limit (IP)', 'wp-bonjour-hi-forms' ),
                     ];
                     $reason_total = array_sum(array_column($spam_reasons,'total'));
                     foreach($spam_reasons as $sr):
@@ -1120,14 +1095,14 @@ function mif_reports_page() {
                     labels: <?php echo $daily_labels; ?>,
                     datasets:[
                         {
-                            label:'Enviados',
+                            label:'<?php echo esc_js( __( 'Sent', 'wp-bonjour-hi-forms' ) ); ?>',
                             data: <?php echo $daily_sent; ?>,
                             backgroundColor:'rgba(0,114,255,.75)',
                             borderRadius:4,
                             borderSkipped:false
                         },
                         {
-                            label:'Spam/Bloqueado',
+                            label:'<?php echo esc_js( __( 'Spam/Blocked', 'wp-bonjour-hi-forms' ) ); ?>',
                             data: <?php echo $daily_spam; ?>,
                             backgroundColor:'rgba(245,158,11,.65)',
                             borderRadius:4,
@@ -1183,7 +1158,7 @@ function mif_reports_page() {
             new Chart(stCtx,{
                 type:'doughnut',
                 data:{
-                    labels:['Enviados','Spam/Bloqueado','Erro'],
+                    labels:['<?php echo esc_js( __( 'Sent', 'wp-bonjour-hi-forms' ) ); ?>','<?php echo esc_js( __( 'Spam/Blocked', 'wp-bonjour-hi-forms' ) ); ?>','<?php echo esc_js( __( 'Error', 'wp-bonjour-hi-forms' ) ); ?>'],
                     datasets:[{
                         data:[<?php echo $sent; ?>,<?php echo $spam; ?>,<?php echo $error; ?>],
                         backgroundColor:['rgba(16,185,129,.85)','rgba(245,158,11,.85)','rgba(239,68,68,.85)'],
@@ -1376,7 +1351,7 @@ function mif_forms_page() {
     $edit_id = isset($_GET['mif_edit']) ? (int)$_GET['mif_edit'] : 0;
     $editing = $edit_id ? mif_get_form($edit_id) : null;
     // New form
-    if ( isset($_GET['mif_new']) ) { $editing = mif_form_defaults(); $editing['_id'] = 0; $editing['_nome'] = 'Novo Formulário'; $editing['_tipo'] = $editing['tipo'] ?? 'contato'; }
+    if ( isset($_GET['mif_new']) ) { $editing = mif_form_defaults(); $editing['_id'] = 0; $editing['_nome'] = __( 'New Form', 'wp-bonjour-hi-forms' ); $editing['_tipo'] = $editing['tipo'] ?? 'contato'; }
 
     $saved  = isset($_GET['mif_form_saved']);
     $duped  = isset($_GET['mif_form_duped']);
@@ -1432,17 +1407,17 @@ function mif_forms_page() {
     </style>
 
     <div id="mif-forms">
-        <h1>Formulários</h1>
+        <h1><?php esc_html_e( 'Forms', 'wp-bonjour-hi-forms' ); ?></h1>
 
         <?php if($saved): ?><div class="mif-notice ok"><?php esc_html_e( '✅ Form saved! Use the shortcode below to embed it on your site.', 'wp-bonjour-hi-forms' ); ?></div><?php endif; ?>
         <?php if($duped): ?><div class="mif-notice ok"><?php esc_html_e( '✅ Form duplicated successfully.', 'wp-bonjour-hi-forms' ); ?></div><?php endif; ?>
         <?php if($deleted): ?><div class="mif-notice ok"><?php esc_html_e( '🗑️ Form removed.', 'wp-bonjour-hi-forms' ); ?></div><?php endif; ?>
 
         <?php if ( ! $editing ): ?>
-        <!-- LISTA DE FORMULÁRIOS -->
+        <!-- FORMS LIST -->
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-            <span style="font-size:.82rem;color:#64748b;"><?php echo count($forms); ?> form<?php echo count($forms)!==1?'s':''; ?> registered</span>
-            <a href="<?php echo admin_url('admin.php?page=mif-forms&mif_new=1'); ?>" class="btn-new">+ Novo Formulário</a>
+            <span style="font-size:.82rem;color:#64748b;"><?php echo sprintf( esc_html( _n( '%d form registered', '%d forms registered', count($forms), 'wp-bonjour-hi-forms' ) ), count($forms) ); ?></span>
+            <a href="<?php echo admin_url('admin.php?page=mif-forms&mif_new=1'); ?>" class="btn-new">+ <?php esc_html_e( 'New Form', 'wp-bonjour-hi-forms' ); ?></a>
         </div>
         <div class="mif-forms-grid">
             <?php foreach ( $forms as $f ):
@@ -1457,15 +1432,15 @@ function mif_forms_page() {
                     <span class="card-id">ID <?php echo (int)$f->id; ?></span>
                 </div>
                 <div class="card-meta">
-                    <?php echo number_format((int)$f->total_envios); ?> envio<?php echo $f->total_envios!=1?'s':''; ?>
-                    &nbsp;·&nbsp; criado em <?php echo date('d/m/Y', strtotime($f->criado_em)); ?>
+                    <?php echo sprintf( esc_html( _n( '%s submission', '%s submissions', (int)$f->total_envios, 'wp-bonjour-hi-forms' ) ), number_format((int)$f->total_envios) ); ?>
+                    &nbsp;·&nbsp; <?php echo sprintf( esc_html__( 'created on %s', 'wp-bonjour-hi-forms' ), date('Y-m-d', strtotime($f->criado_em)) ); ?>
                 </div>
-                <div class="card-shortcode" onclick="navigator.clipboard.writeText('<?php echo esc_js($shortcode); ?>');this.textContent='Copiado ✓';setTimeout(()=>this.textContent='<?php echo esc_js($shortcode); ?>',2000)">
+                <div class="card-shortcode" onclick="navigator.clipboard.writeText('<?php echo esc_js($shortcode); ?>');this.textContent='<?php echo esc_js( __( 'Copied ✓', 'wp-bonjour-hi-forms' ) ); ?>';setTimeout(()=>this.textContent='<?php echo esc_js($shortcode); ?>',2000)">
                     <?php echo esc_html($shortcode); ?>
                 </div>
                 <div class="card-actions">
-                    <a href="<?php echo esc_url($edit_url); ?>" class="btn-edit">✏️ Editar</a>
-                    <a href="<?php echo esc_url($dup_url); ?>" class="btn-dup">⧉ Duplicar</a>
+                    <a href="<?php echo esc_url($edit_url); ?>" class="btn-edit">✏️ <?php esc_html_e( 'Edit', 'wp-bonjour-hi-forms' ); ?></a>
+                    <a href="<?php echo esc_url($dup_url); ?>" class="btn-dup">⧉ <?php esc_html_e( 'Duplicate', 'wp-bonjour-hi-forms' ); ?></a>
                     <?php if(count($forms)>1): ?>
                     <a href="<?php echo esc_url($del_url); ?>" class="btn-del" onclick="return confirm('<?php echo esc_js( __( 'Remove this form?', 'wp-bonjour-hi-forms' ) ); ?>')">🗑️ <?php esc_html_e( 'Delete', 'wp-bonjour-hi-forms' ); ?></a>
                     <?php endif; ?>
@@ -1478,8 +1453,8 @@ function mif_forms_page() {
         <!-- EDITOR DE FORMULÁRIO -->
         <div class="mif-editor">
             <div class="mif-editor-head">
-                <h2><?php echo $editing['_id'] ? 'Editar: ' . esc_html($editing['_nome']) : 'Novo Formulário'; ?></h2>
-                <a href="<?php echo admin_url('admin.php?page=mif-forms'); ?>">← Voltar à lista</a>
+                <h2><?php echo $editing['_id'] ? sprintf( esc_html__( 'Edit: %s', 'wp-bonjour-hi-forms' ), esc_html($editing['_nome']) ) : esc_html__( 'New Form', 'wp-bonjour-hi-forms' ); ?></h2>
+                <a href="<?php echo admin_url('admin.php?page=mif-forms'); ?>">← <?php esc_html_e( 'Back to list', 'wp-bonjour-hi-forms' ); ?></a>
             </div>
             <div class="mif-editor-body">
                 <form method="post">
@@ -1487,100 +1462,100 @@ function mif_forms_page() {
                     <input type="hidden" name="mif_form_id" value="<?php echo (int)$editing['_id']; ?>">
                     <input type="hidden" name="mif_tipo" id="mif_tipo" value="<?php echo esc_attr($editing['_tipo'] ?? ($editing['tipo'] ?? 'contato')); ?>">
 
-                    <!-- IDENTIDADE -->
-                    <div class="mif-section-title">🏷️ Identidade</div>
+                    <!-- IDENTITY -->
+                    <div class="mif-section-title">🏷️ <?php esc_html_e( 'Identity', 'wp-bonjour-hi-forms' ); ?></div>
                     <div class="mif-er">
                         <div class="mif-ef">
-                            <label>Nome interno (só aparece no admin)</label>
+                            <label><?php esc_html_e( 'Internal name (admin only)', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" name="nome_form" value="<?php echo esc_attr($editing['_nome']); ?>" required>
                         </div>
                         <div class="mif-ef">
-                            <label>Fale Conosco (título visível no site)</label>
+                            <label><?php esc_html_e( 'Form title (visible on site)', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" name="titulo" value="<?php echo $e('titulo'); ?>">
-                            <span class="mif-hint">Leave blank to hide the title.</span>
+                            <span class="mif-hint"><?php esc_html_e( 'Leave blank to hide the title.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                     </div>
 
-                    <!-- E-MAIL -->
-                    <div class="mif-section-title">✉️ E-mail</div>
+                    <!-- EMAIL -->
+                    <div class="mif-section-title">✉️ <?php esc_html_e( 'Email', 'wp-bonjour-hi-forms' ); ?></div>
                     <div class="mif-er">
                         <div class="mif-ef">
-                            <label>E-mail de destino</label>
+                            <label><?php esc_html_e( 'Recipient email', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="email" name="email_destino" value="<?php echo $e('email_destino'); ?>" required>
-                            <span class="mif-hint">Where messages from this form will be sent.</span>
+                            <span class="mif-hint"><?php esc_html_e( 'Where messages from this form will be sent.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                         <div class="mif-ef">
-                            <label>Prefixo do assunto</label>
+                            <label><?php esc_html_e( 'Subject prefix', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" name="assunto_prefixo" value="<?php echo $e('assunto_prefixo'); ?>">
                         </div>
                     </div>
                     <div class="mif-er single">
                         <label class="mif-etoggle">
                             <input type="checkbox" name="notif_remetente" value="1" <?php checked($editing['notif_remetente']??'1','1'); ?>>
-                            <span>Enviar e-mail de confirmação automático ao visitante</span>
+                            <span><?php esc_html_e( 'Send automatic confirmation email to visitor', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
 
-                    <!-- CAMPOS ATIVOS -->
-                    <div class="mif-section-title">🔧 Campos do Formulário</div>
+                    <!-- ACTIVE FIELDS -->
+                    <div class="mif-section-title">🔧 <?php esc_html_e( 'Form Fields', 'wp-bonjour-hi-forms' ); ?></div>
                     <div class="mif-er tri">
                         <label class="mif-etoggle">
                             <input type="checkbox" name="campo_telefone" value="1" <?php checked($editing['campo_telefone']??'1','1'); ?>>
-                            <span>Exibir campo Telefone</span>
+                            <span><?php esc_html_e( 'Show Phone field', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                         <label class="mif-etoggle">
                             <input type="checkbox" name="campo_assunto" value="1" <?php checked($editing['campo_assunto']??'1','1'); ?>>
-                            <span>Exibir campo Assunto</span>
+                            <span><?php esc_html_e( 'Show Subject field', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                         <label class="mif-etoggle">
                             <input type="checkbox" name="campo_mensagem" value="1" <?php checked($editing['campo_mensagem']??'1','1'); ?>>
-                            <span>Exibir campo Mensagem</span>
+                            <span><?php esc_html_e( 'Show Message field', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
 
-                    <!-- ASSUNTOS -->
-                    <div class="mif-section-title">📋 Subject Options</div>
+                    <!-- SUBJECTS -->
+                    <div class="mif-section-title">📋 <?php esc_html_e( 'Subject Options', 'wp-bonjour-hi-forms' ); ?></div>
                     <div class="mif-er single">
                         <div class="mif-ef">
-                            <label>Subject options (one per line)</label>
+                            <label><?php esc_html_e( 'Subject options (one per line)', 'wp-bonjour-hi-forms' ); ?></label>
                             <textarea name="assuntos"><?php echo esc_textarea($editing['assuntos']??''); ?></textarea>
-                            <span class="mif-hint">Cada linha vira uma opção no select. Linhas em branco são ignoradas.</span>
+                            <span class="mif-hint"><?php esc_html_e( 'Each line becomes an option in the dropdown. Blank lines are ignored.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                     </div>
 
-                    <!-- MENSAGENS & REDIRECT -->
-                    <div class="mif-section-title">💬 Mensagens & Redirect</div>
+                    <!-- MESSAGES & REDIRECT -->
+                    <div class="mif-section-title">💬 <?php esc_html_e( 'Messages & Redirect', 'wp-bonjour-hi-forms' ); ?></div>
                     <div class="mif-er">
                         <div class="mif-ef">
-                            <label>Mensagem de sucesso</label>
+                            <label><?php esc_html_e( 'Success message', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" name="msg_sucesso" value="<?php echo $e('msg_sucesso'); ?>">
                         </div>
                         <div class="mif-ef">
-                            <label>Mensagem de erro</label>
+                            <label><?php esc_html_e( 'Error message', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" name="msg_erro" value="<?php echo $e('msg_erro'); ?>">
                         </div>
                     </div>
                     <div class="mif-er single">
                         <div class="mif-ef">
-                            <label>URL de redirecionamento pós-envio</label>
-                            <input type="url" name="redirect_url" value="<?php echo $e('redirect_url'); ?>" placeholder="https://seusite.com.br/obrigado">
-                            <span class="mif-hint">Leave blank to show the success message within the form.</span>
+                            <label><?php esc_html_e( 'Post-submission redirect URL', 'wp-bonjour-hi-forms' ); ?></label>
+                            <input type="url" name="redirect_url" value="<?php echo $e('redirect_url'); ?>" placeholder="https://yoursite.com/thank-you">
+                            <span class="mif-hint"><?php esc_html_e( 'Leave blank to show the success message within the form.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                     </div>
 
-                    <!-- CORES -->
-                    <div class="mif-section-title">🎨 Colors (leave blank to inherit from global)</div>
+                    <!-- COLORS -->
+                    <div class="mif-section-title">🎨 <?php esc_html_e( 'Colors (leave blank to inherit from global)', 'wp-bonjour-hi-forms' ); ?></div>
                     <div class="mif-er">
                         <?php
                         $color_pairs = [
-                            'cor_acento'      => 'Destaque / Foco',
-                            'cor_label'       => 'Labels',
-                            'cor_texto_campo' => 'Texto dos Campos',
-                            'cor_borda_campo' => 'Borda dos Campos',
-                            'cor_fundo_campo' => 'Fundo dos Campos',
-                            'cor_btn_fundo'   => 'Botão — Fundo',
-                            'cor_btn_texto'   => 'Botão — Texto',
-                            'cor_rodape_texto'=> 'Rodapé',
+                            'cor_acento'      => __( 'Accent / Focus', 'wp-bonjour-hi-forms' ),
+                            'cor_label'       => __( 'Labels', 'wp-bonjour-hi-forms' ),
+                            'cor_texto_campo' => __( 'Field Text', 'wp-bonjour-hi-forms' ),
+                            'cor_borda_campo' => __( 'Field Border', 'wp-bonjour-hi-forms' ),
+                            'cor_fundo_campo' => __( 'Field Background', 'wp-bonjour-hi-forms' ),
+                            'cor_btn_fundo'   => __( 'Button — Background', 'wp-bonjour-hi-forms' ),
+                            'cor_btn_texto'   => __( 'Button — Text', 'wp-bonjour-hi-forms' ),
+                            'cor_rodape_texto'=> __( 'Footer', 'wp-bonjour-hi-forms' ),
                         ];
                         foreach ( $color_pairs as $ck => $cl ):
                             $val        = $editing[$ck] ?? '';
@@ -1599,7 +1574,7 @@ function mif_forms_page() {
                                        data-picker="<?php echo esc_attr($ck); ?>"
                                        name="<?php echo esc_attr($ck); ?>_hex"
                                        value="<?php echo esc_attr($val); ?>"
-                                       placeholder="(herdar global)"
+                                       placeholder="<?php echo esc_attr__( '(inherit global)', 'wp-bonjour-hi-forms' ); ?>"
                                        pattern="^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$">
                             </div>
                         </div>
@@ -1607,20 +1582,20 @@ function mif_forms_page() {
                     </div>
 
                     <!-- FIELD BUILDER -->
-                    <div class="mif-section-title">🧱 Campos do Formulário (drag &amp; drop)</div>
+                    <div class="mif-section-title">🧱 <?php esc_html_e( 'Form Fields (drag & drop)', 'wp-bonjour-hi-forms' ); ?></div>
                     <input type="hidden" id="mif-existing-fields" value="<?php echo esc_attr( $editing['_fields'] ?? '[]' ); ?>">
 
                     <!-- Form type selector -->
                     <div class="mif-form-tipo-wrap">
                         <?php $tipo = $editing['_tipo'] ?? 'contato'; ?>
-                        <button type="button" class="mif-tipo-btn <?php echo $tipo==='contato'?'active':''; ?>" data-tipo="contato">📋 Formulário de Contato</button>
-                        <button type="button" class="mif-tipo-btn <?php echo $tipo==='newsletter'?'active':''; ?>" data-tipo="newsletter">📧 Newsletter / Captura de Leads</button>
+                        <button type="button" class="mif-tipo-btn <?php echo $tipo==='contato'?'active':''; ?>" data-tipo="contato">📋 <?php esc_html_e( 'Contact Form', 'wp-bonjour-hi-forms' ); ?></button>
+                        <button type="button" class="mif-tipo-btn <?php echo $tipo==='newsletter'?'active':''; ?>" data-tipo="newsletter">📧 <?php esc_html_e( 'Newsletter / Lead Capture', 'wp-bonjour-hi-forms' ); ?></button>
                     </div>
 
                     <div class="mif-fb-wrap" id="mif-field-builder">
                         <!-- Field type palette -->
                         <div class="mif-fb-panel">
-                            <h4>Tipos de campo</h4>
+                            <h4><?php esc_html_e( 'Field types', 'wp-bonjour-hi-forms' ); ?></h4>
                             <?php foreach( mif_field_types() as $type => $def ): ?>
                             <button type="button" class="mif-field-type-btn" data-type="<?php echo esc_attr($type); ?>">
                                 <span><?php echo $def['icon']; ?></span> <?php echo esc_html($def['label']); ?>
@@ -1629,26 +1604,26 @@ function mif_forms_page() {
                         </div>
                         <!-- Drop area -->
                         <div class="mif-fb-panel">
-                            <h4>Campos do formulário</h4>
+                            <h4><?php esc_html_e( 'Form fields', 'wp-bonjour-hi-forms' ); ?></h4>
                             <div id="mif-fields-area" class="mif-fields-area empty"></div>
                             <div style="margin-top:12px;display:flex;align-items:center;">
-                                <button type="button" id="mif-fb-save" class="mif-fb-save">💾 Salvar campos</button>
+                                <button type="button" id="mif-fb-save" class="mif-fb-save">💾 <?php esc_html_e( 'Save fields', 'wp-bonjour-hi-forms' ); ?></button>
                                 <span id="mif-fb-status" class="mif-fb-status"></span>
                             </div>
                         </div>
                     </div>
 
                     <div style="margin-top:20px;">
-                        <button type="submit" name="mif_save_form" class="mif-save-btn">💾 Salvar Formulário</button>
+                        <button type="submit" name="mif_save_form" class="mif-save-btn">💾 <?php esc_html_e( 'Save Form', 'wp-bonjour-hi-forms' ); ?></button>
                     </div>
                 </form>
 
                 <?php if($editing['_id']): ?>
                 <div style="margin-top:20px;padding-top:16px;border-top:1px solid #f1f5f9;">
-                    <p style="font-size:.8rem;color:#64748b;margin-bottom:8px;">Shortcode to embed this form in any page or post:</p>
+                    <p style="font-size:.8rem;color:#64748b;margin-bottom:8px;"><?php esc_html_e( 'Shortcode to embed this form in any page or post:', 'wp-bonjour-hi-forms' ); ?></p>
                     <div style="background:#1e2937;border-radius:8px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;">
                         <code style="color:#00c6ff;font-size:.95rem;">[formulario_contato id=<?php echo (int)$editing['_id']; ?>]</code>
-                        <button onclick="navigator.clipboard.writeText('[formulario_contato id=<?php echo (int)$editing['_id']; ?>]');this.textContent='Copiado ✓'" style="background:#0072ff;color:#fff;border:none;padding:5px 12px;border-radius:5px;font-size:.75rem;cursor:pointer;font-family:'Sora',sans-serif;font-weight:600;">Copiar</button>
+                        <button onclick="navigator.clipboard.writeText('[formulario_contato id=<?php echo (int)$editing['_id']; ?>]');this.textContent='<?php echo esc_js( __( 'Copied ✓', 'wp-bonjour-hi-forms' ) ); ?>'" style="background:#0072ff;color:#fff;border:none;padding:5px 12px;border-radius:5px;font-size:.75rem;cursor:pointer;font-family:'Sora',sans-serif;font-weight:600;"><?php esc_html_e( 'Copy', 'wp-bonjour-hi-forms' ); ?></button>
                     </div>
                 </div>
                 <?php endif; ?>
@@ -1790,21 +1765,21 @@ function mif_logs_page() {
     /* Action: reply notices */
     $reply_ok_id   = (int)($_GET['reply_id'] ?? 0);
     if ( isset($_GET['mif_reply_error']) )
-        echo '<div class="notice notice-error is-dismissible"><p>Erro: preencha todos os campos antes de enviar.</p></div>';
+        echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Error: please fill in all fields before sending.', 'wp-bonjour-hi-forms' ) . '</p></div>';
     if ( isset($_GET['reply_ok']) )
-        echo '<div class="notice notice-success is-dismissible"><p>✅ Resposta enviada com sucesso!</p></div>';
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( '✅ Reply sent successfully!', 'wp-bonjour-hi-forms' ) . '</p></div>';
     if ( isset($_GET['reply_fail']) )
-        echo '<div class="notice notice-error is-dismissible"><p>❌ Falha ao enviar a resposta. Verifique as configurações de e-mail.</p></div>';
+        echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( '❌ Failed to send reply. Please check your email settings.', 'wp-bonjour-hi-forms' ) . '</p></div>';
 
     /* Action: delete single log entry */
     if ( isset($_GET['mif_del']) && check_admin_referer('mif_del_log') ) {
         $wpdb->delete( $table, ['id' => (int)$_GET['mif_del']], ['%d'] );
-        echo '<div class="notice notice-success is-dismissible"><p>Registro removido.</p></div>';
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Record removed.', 'wp-bonjour-hi-forms' ) . '</p></div>';
     }
     /* Action: delete all entries */
     if ( isset($_POST['mif_del_all']) && check_admin_referer('mif_del_all') ) {
         $wpdb->query("TRUNCATE TABLE {$table}");
-        echo '<div class="notice notice-success is-dismissible"><p>Todos os registros foram removidos.</p></div>';
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'All records have been removed.', 'wp-bonjour-hi-forms' ) . '</p></div>';
     }
 
     /* Filters */
@@ -1907,69 +1882,69 @@ function mif_logs_page() {
     </style>
 
     <div id="mif-logs">
-        <h1>Logs de Contato <span style="font-size:.68rem;background:#dbeafe;color:#1d4ed8;padding:2px 9px;border-radius:20px;font-weight:700;">v<?php echo MIF_VERSION; ?></span></h1>
+        <h1><?php esc_html_e( 'Contact Logs', 'wp-bonjour-hi-forms' ); ?> <span style="font-size:.68rem;background:#dbeafe;color:#1d4ed8;padding:2px 9px;border-radius:20px;font-weight:700;">v<?php echo MIF_VERSION; ?></span></h1>
 
-        <!-- Estatísticas -->
+        <!-- Stats -->
         <div class="mif-stat-row">
-            <div class="mif-stat"><div class="num"><?php echo number_format($total_geral); ?></div><div class="lbl">Total de contatos</div></div>
-            <div class="mif-stat"><div class="num" style="color:#10b981;"><?php echo number_format($total_hoje); ?></div><div class="lbl">Recebidos hoje</div></div>
-            <div class="mif-stat"><div class="num" style="color:#f59e0b;"><?php echo number_format($total_spam); ?></div><div class="lbl">Bloqueados como spam</div></div>
+            <div class="mif-stat"><div class="num"><?php echo number_format($total_geral); ?></div><div class="lbl"><?php esc_html_e( 'Total contacts', 'wp-bonjour-hi-forms' ); ?></div></div>
+            <div class="mif-stat"><div class="num" style="color:#10b981;"><?php echo number_format($total_hoje); ?></div><div class="lbl"><?php esc_html_e( 'Received today', 'wp-bonjour-hi-forms' ); ?></div></div>
+            <div class="mif-stat"><div class="num" style="color:#f59e0b;"><?php echo number_format($total_spam); ?></div><div class="lbl"><?php esc_html_e( 'Blocked as spam', 'wp-bonjour-hi-forms' ); ?></div></div>
         </div>
 
         <!-- Filters -->
         <form method="get" action="">
             <input type="hidden" name="page" value="mif-logs">
             <div class="mif-filter-bar">
-                <label>De <input type="date" name="mif_de" value="<?php echo esc_attr($f_de); ?>"></label>
-                <label>Até <input type="date" name="mif_ate" value="<?php echo esc_attr($f_ate); ?>"></label>
-                <label>Assunto
+                <label><?php esc_html_e( 'From', 'wp-bonjour-hi-forms' ); ?> <input type="date" name="mif_de" value="<?php echo esc_attr($f_de); ?>"></label>
+                <label><?php esc_html_e( 'To', 'wp-bonjour-hi-forms' ); ?> <input type="date" name="mif_ate" value="<?php echo esc_attr($f_ate); ?>"></label>
+                <label><?php esc_html_e( 'Subject', 'wp-bonjour-hi-forms' ); ?>
                     <select name="mif_assunto">
-                        <option value="">Todos</option>
+                        <option value=""><?php esc_html_e( 'All', 'wp-bonjour-hi-forms' ); ?></option>
                         <?php foreach($assuntos_db as $a) echo '<option value="'.esc_attr($a).'"'.selected($f_assunto,$a,false).'>'.esc_html($a).'</option>'; ?>
                     </select>
                 </label>
-                <label>Status
+                <label><?php esc_html_e( 'Status', 'wp-bonjour-hi-forms' ); ?>
                     <select name="mif_status">
-                        <option value="">Todos</option>
+                        <option value=""><?php esc_html_e( 'All', 'wp-bonjour-hi-forms' ); ?></option>
                         <?php foreach(['sent','error','spam','blocked'] as $s) echo '<option value="'.$s.'"'.selected($f_status,$s,false).'>'.ucfirst($s).'</option>'; ?>
                     </select>
                 </label>
-                <label>Buscar <input type="text" name="mif_busca" value="<?php echo esc_attr($f_busca); ?>" placeholder="Nome, e-mail ou mensagem…" style="min-width:200px;"></label>
-                <button type="submit" class="mif-filter-btn">🔍 Filtrar</button>
-                <a href="<?php echo admin_url('admin.php?page=mif-logs'); ?>" class="mif-filter-reset">Limpar</a>
+                <label><?php esc_html_e( 'Search', 'wp-bonjour-hi-forms' ); ?> <input type="text" name="mif_busca" value="<?php echo esc_attr($f_busca); ?>" placeholder="<?php echo esc_attr__( 'Name, email, or message…', 'wp-bonjour-hi-forms' ); ?>" style="min-width:200px;"></label>
+                <button type="submit" class="mif-filter-btn">🔍 <?php esc_html_e( 'Filter', 'wp-bonjour-hi-forms' ); ?></button>
+                <a href="<?php echo admin_url('admin.php?page=mif-logs'); ?>" class="mif-filter-reset"><?php esc_html_e( 'Clear', 'wp-bonjour-hi-forms' ); ?></a>
             </div>
         </form>
 
-        <!-- Ações -->
+        <!-- Actions -->
         <div class="mif-actions-bar">
             <span style="font-size:.82rem;color:#64748b;">
-                <?php echo number_format($total); ?> registro<?php echo $total !== 1 ? 's' : ''; ?>
-                <?php if($total > $per_page) echo '— página ' . $paged . ' de ' . $total_pages; ?>
+                <?php echo sprintf( esc_html( _n( '%s record', '%s records', $total, 'wp-bonjour-hi-forms' ) ), number_format($total) ); ?>
+                <?php if($total > $per_page) echo '— ' . sprintf( esc_html__( 'page %1$d of %2$d', 'wp-bonjour-hi-forms' ), $paged, $total_pages ); ?>
             </span>
             <div style="display:flex;gap:8px;">
-                <a href="<?php echo esc_url($export_url); ?>" class="mif-export-btn">⬇️ Exportar CSV</a>
-                <button type="button" class="mif-del-all-btn" onclick="document.getElementById('mif-modal-delall').classList.add('open')">🗑️ Apagar tudo</button>
+                <a href="<?php echo esc_url($export_url); ?>" class="mif-export-btn">⬇️ <?php esc_html_e( 'Export CSV', 'wp-bonjour-hi-forms' ); ?></a>
+                <button type="button" class="mif-del-all-btn" onclick="document.getElementById('mif-modal-delall').classList.add('open')">🗑️ <?php esc_html_e( 'Delete all', 'wp-bonjour-hi-forms' ); ?></button>
             </div>
         </div>
 
         <!-- Table -->
         <div class="mif-table-wrap">
             <?php if ( empty($rows) ): ?>
-                <p style="text-align:center;padding:40px;color:#94a3b8;">Nenhum registro encontrado.</p>
+                <p style="text-align:center;padding:40px;color:#94a3b8;"><?php esc_html_e( 'No records found.', 'wp-bonjour-hi-forms' ); ?></p>
             <?php else: ?>
             <table>
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Data</th>
-                        <th>Formulário</th>
-                        <th>Nome</th>
-                        <th>WhatsApp</th>
-                        <th>E-mail</th>
-                        <th>Telefone</th>
-                        <th>Assunto</th>
-                        <th>Mensagem</th>
-                        <th>Status</th>
+                        <th><?php esc_html_e( 'Date', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'Form', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'Name', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'WhatsApp', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'Email', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'Phone', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'Subject', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'Message', 'wp-bonjour-hi-forms' ); ?></th>
+                        <th><?php esc_html_e( 'Status', 'wp-bonjour-hi-forms' ); ?></th>
                         <th>IP</th>
                         <th></th>
                     </tr>
@@ -1994,9 +1969,9 @@ function mif_logs_page() {
                         $tel_log = preg_replace('/\D/', '', $r->telefone ?? '');
                         if ( strlen($tel_log) >= 10 ) {
                             if ( strlen($tel_log) <= 11 ) $tel_log = '55'.$tel_log;
-                            $wa_text = urlencode("Olá, {$r->nome}! Recebemos seu contato sobre \"{$r->assunto}\" e estamos entrando em contato.");
+                            $wa_text = urlencode( sprintf( __( 'Hello, %1$s! We received your message about "%2$s" and are getting in touch.', 'wp-bonjour-hi-forms' ), $r->nome, $r->assunto ) );
                             $wa_link = "https://wa.me/{$tel_log}?text={$wa_text}";
-                            echo '<a href="'.esc_url($wa_link).'" target="_blank" style="background:#25d366;color:#fff;padding:3px 9px;border-radius:6px;font-size:.7rem;font-weight:700;text-decoration:none;white-space:nowrap;">💬 Abrir</a>';
+                            echo '<a href="'.esc_url($wa_link).'" target="_blank" style="background:#25d366;color:#fff;padding:3px 9px;border-radius:6px;font-size:.7rem;font-weight:700;text-decoration:none;white-space:nowrap;">💬 ' . esc_html__( 'Open', 'wp-bonjour-hi-forms' ) . '</a>';
                         } else {
                             echo '<span style="color:#cbd5e1;font-size:.72rem;">—</span>';
                         }
@@ -2012,10 +1987,10 @@ function mif_logs_page() {
                     <td style="white-space:nowrap;">
                         <button type="button" class="mif-btn-reply"
                             onclick="mifOpenReply(<?php echo (int)$r->id; ?>, '<?php echo esc_js($r->email); ?>', '<?php echo esc_js($r->nome); ?>', '<?php echo esc_js($r->assunto); ?>', '<?php echo esc_js($r->mensagem); ?>')">
-                            ↩ Responder
+                            ↩ <?php esc_html_e( 'Reply', 'wp-bonjour-hi-forms' ); ?>
                         </button>
                         &nbsp;
-                        <a href="<?php echo esc_url($del_url); ?>" class="mif-del-link" onclick="return confirm('Remover este registro?')">✕</a>
+                        <a href="<?php echo esc_url($del_url); ?>" class="mif-del-link" onclick="return confirm('<?php echo esc_js( __( 'Remove this record?', 'wp-bonjour-hi-forms' ) ); ?>')">✕</a>
                     </td>
                 </tr>
                 <?php endforeach; ?>
@@ -2041,16 +2016,16 @@ function mif_logs_page() {
             <?php endif; ?>
         </div>
 
-        <!-- Modal confirmar apagar tudo -->
+        <!-- Modal confirm delete all -->
         <div class="mif-modal-overlay" id="mif-modal-delall" onclick="if(event.target===this)this.classList.remove('open')">
             <div class="mif-modal">
-                <h3>⚠️ Apagar todos os registros?</h3>
-                <p>Esta ação é irreversível. Todos os <?php echo number_format($total_geral); ?> registros serão permanentemente removidos.</p>
+                <h3>⚠️ <?php esc_html_e( 'Delete all records?', 'wp-bonjour-hi-forms' ); ?></h3>
+                <p><?php echo sprintf( esc_html__( 'This action is irreversible. All %s records will be permanently removed.', 'wp-bonjour-hi-forms' ), number_format($total_geral) ); ?></p>
                 <div class="mif-modal-btns">
                     <form method="post"><?php wp_nonce_field('mif_del_all'); ?>
-                        <button type="submit" name="mif_del_all" style="background:#ef4444;color:#fff;border:none;padding:9px 20px;border-radius:7px;font-family:'Sora',sans-serif;font-weight:700;cursor:pointer;">Sim, apagar tudo</button>
+                        <button type="submit" name="mif_del_all" style="background:#ef4444;color:#fff;border:none;padding:9px 20px;border-radius:7px;font-family:'Sora',sans-serif;font-weight:700;cursor:pointer;"><?php esc_html_e( 'Yes, delete all', 'wp-bonjour-hi-forms' ); ?></button>
                     </form>
-                    <button onclick="document.getElementById('mif-modal-delall').classList.remove('open')" style="background:#f1f5f9;border:none;padding:9px 20px;border-radius:7px;cursor:pointer;font-family:'Sora',sans-serif;">Cancelar</button>
+                    <button onclick="document.getElementById('mif-modal-delall').classList.remove('open')" style="background:#f1f5f9;border:none;padding:9px 20px;border-radius:7px;cursor:pointer;font-family:'Sora',sans-serif;"><?php esc_html_e( 'Cancel', 'wp-bonjour-hi-forms' ); ?></button>
                 </div>
             </div>
         </div>
@@ -2058,21 +2033,21 @@ function mif_logs_page() {
         <!-- Reply modal -->
         <div class="mif-reply-modal" id="mif-reply-modal" onclick="if(event.target===this)this.classList.remove('open')">
             <div class="mif-reply-box">
-                <h3>↩ Responder ao contato</h3>
+                <h3>↩ <?php esc_html_e( 'Reply to contact', 'wp-bonjour-hi-forms' ); ?></h3>
                 <form method="post" id="mif-reply-form">
                     <?php wp_nonce_field('mif_reply_nonce'); ?>
                     <input type="hidden" name="mif_reply_log_id" id="mif_reply_log_id" value="">
-                    <label>Para</label>
+                    <label><?php esc_html_e( 'To', 'wp-bonjour-hi-forms' ); ?></label>
                     <input type="email" name="mif_reply_to" id="mif_reply_to" readonly style="background:#f8fafc;">
-                    <label>Assunto</label>
+                    <label><?php esc_html_e( 'Subject', 'wp-bonjour-hi-forms' ); ?></label>
                     <input type="text" name="mif_reply_subject" id="mif_reply_subject">
-                    <label>Mensagem original</label>
+                    <label><?php esc_html_e( 'Original message', 'wp-bonjour-hi-forms' ); ?></label>
                     <div class="mif-reply-quote" id="mif_reply_quote"></div>
-                    <label>Sua resposta</label>
-                    <textarea name="mif_reply_message" id="mif_reply_message" placeholder="Escreva sua resposta aqui…"></textarea>
+                    <label><?php esc_html_e( 'Your reply', 'wp-bonjour-hi-forms' ); ?></label>
+                    <textarea name="mif_reply_message" id="mif_reply_message" placeholder="<?php echo esc_attr__( 'Write your reply here…', 'wp-bonjour-hi-forms' ); ?>"></textarea>
                     <div>
-                        <button type="submit" name="mif_reply_submit" class="mif-reply-send">Enviar Resposta</button>
-                        <button type="button" class="mif-reply-cancel" onclick="document.getElementById('mif-reply-modal').classList.remove('open')">Cancelar</button>
+                        <button type="submit" name="mif_reply_submit" class="mif-reply-send"><?php esc_html_e( 'Send Reply', 'wp-bonjour-hi-forms' ); ?></button>
+                        <button type="button" class="mif-reply-cancel" onclick="document.getElementById('mif-reply-modal').classList.remove('open')"><?php esc_html_e( 'Cancel', 'wp-bonjour-hi-forms' ); ?></button>
                     </div>
                 </form>
             </div>
@@ -2258,7 +2233,7 @@ function mif_settings_page() {
 
     <div id="mif-admin">
         <h1>WP Bonjour Hi Forms <span class="mif-version">v<?php echo MIF_VERSION; ?></span></h1>
-        <p class="mif-sub">Desenvolvido por <a href="https://github.com/fernandosscherer" target="_blank" rel="noopener"><strong>Fernando Scherer</strong></a></p>
+        <p class="mif-sub"><?php esc_html_e( 'Developed by', 'wp-bonjour-hi-forms' ); ?> <a href="https://github.com/fernandosscherer" target="_blank" rel="noopener"><strong>Fernando Scherer</strong></a></p>
 
         <?php if ( $saved ): ?>
             <div class="mif-notice ok"><?php esc_html_e( '✅ Settings saved successfully!', 'wp-bonjour-hi-forms' ); ?></div>
@@ -2269,17 +2244,17 @@ function mif_settings_page() {
         // AI test notice
         if ( isset($_GET['ai_test']) ) {
             if ( $_GET['ai_test'] === 'ok' ) {
-                echo '<div class="mif-notice ok">🤖 IA respondeu com sucesso! A integração está funcionando.</div>';
+                echo '<div class="mif-notice ok">' . esc_html__( '🤖 AI responded successfully! The integration is working.', 'wp-bonjour-hi-forms' ) . '</div>';
             } else {
-                $err = sanitize_text_field( $_GET['ai_err'] ?? 'Erro desconhecido' );
-                echo '<div class="mif-notice err">❌ Falha ao testar a IA: ' . esc_html($err) . '</div>';
+                $err = sanitize_text_field( $_GET['ai_err'] ?? __( 'Unknown error', 'wp-bonjour-hi-forms' ) );
+                echo '<div class="mif-notice err">' . sprintf( esc_html__( '❌ Failed to test AI: %s', 'wp-bonjour-hi-forms' ), esc_html($err) ) . '</div>';
             }
         }
         ?>
         <?php
         // Digest test notice
         if ( isset($_GET['digest_test']) ) {
-            echo '<div class="mif-notice ok">📊 Digest enviado com sucesso! Verifique sua caixa de entrada.</div>';
+            echo '<div class="mif-notice ok">' . esc_html__( '📊 Digest sent successfully! Check your inbox.', 'wp-bonjour-hi-forms' ) . '</div>';
         }
         ?>
         <?php
@@ -2287,13 +2262,13 @@ function mif_settings_page() {
         if ( isset($_GET['tg_test']) ) {
             $tt = $_GET['tg_test'];
             if ( $tt === 'ok' )
-                echo '<div class="mif-notice ok">✅ Mensagem de teste enviada com sucesso no Telegram!</div>';
+                echo '<div class="mif-notice ok">' . esc_html__( '✅ Test message sent successfully on Telegram!', 'wp-bonjour-hi-forms' ) . '</div>';
             elseif ( $tt === 'fail' )
-                echo '<div class="mif-notice err">❌ Falha ao enviar pelo Telegram. Verifique o Bot Token e o Chat ID.</div>';
+                echo '<div class="mif-notice err">' . esc_html__( '❌ Failed to send via Telegram. Check your Bot Token and Chat ID.', 'wp-bonjour-hi-forms' ) . '</div>';
             elseif ( $tt === 'no_token' )
-                echo '<div class="mif-notice err">⚠️ Informe o Bot Token antes de testar.</div>';
+                echo '<div class="mif-notice err">' . esc_html__( '⚠️ Please enter the Bot Token before testing.', 'wp-bonjour-hi-forms' ) . '</div>';
             elseif ( $tt === 'no_chat' )
-                echo '<div class="mif-notice err">⚠️ Informe o Chat ID antes de testar.</div>';
+                echo '<div class="mif-notice err">' . esc_html__( '⚠️ Please enter the Chat ID before testing.', 'wp-bonjour-hi-forms' ) . '</div>';
         }
         ?>
 
@@ -2302,11 +2277,11 @@ function mif_settings_page() {
         if ( isset($_GET['wa_test']) ) {
             $wt = $_GET['wa_test'];
             if ( $wt === 'ok' )
-                echo '<div class="mif-notice ok">💬 Mensagem de teste enviada com sucesso no WhatsApp!</div>';
+                echo '<div class="mif-notice ok">' . esc_html__( '💬 Test message sent successfully on WhatsApp!', 'wp-bonjour-hi-forms' ) . '</div>';
             elseif ( $wt === 'fail' )
-                echo '<div class="mif-notice err">❌ Falha ao enviar pelo WhatsApp. Verifique as credenciais da API e se a instância está conectada.</div>';
+                echo '<div class="mif-notice err">' . esc_html__( '❌ Failed to send via WhatsApp. Check your API credentials and whether the instance is connected.', 'wp-bonjour-hi-forms' ) . '</div>';
             elseif ( $wt === 'no_phone' )
-                echo '<div class="mif-notice err">⚠️ Informe o número do WhatsApp do administrador antes de testar.</div>';
+                echo '<div class="mif-notice err">' . esc_html__( '⚠️ Please enter the admin WhatsApp number before testing.', 'wp-bonjour-hi-forms' ) . '</div>';
         }
         ?>
 
@@ -2315,153 +2290,152 @@ function mif_settings_page() {
 
             <!-- SHORTCODE -->
             <div class="mif-card">
-                <div class="mif-card-head"><h2>🔖 Shortcode</h2></div>
+                <div class="mif-card-head"><h2>🔖 <?php esc_html_e( 'Shortcode', 'wp-bonjour-hi-forms' ); ?></h2></div>
                 <div class="mif-card-body">
                     <div class="mif-shortcode-row">
                         <code>[formulario_contato]</code>
-                        <button type="button" onclick="navigator.clipboard.writeText('[formulario_contato]');this.textContent='Copiado ✓'">Copiar</button>
+                        <button type="button" onclick="navigator.clipboard.writeText('[formulario_contato]');this.textContent='<?php echo esc_js( __( 'Copied ✓', 'wp-bonjour-hi-forms' ) ); ?>'"><?php esc_html_e( 'Copy', 'wp-bonjour-hi-forms' ); ?></button>
                     </div>
-                    <p class="mif-hint" style="margin-top:10px;">Cole em qualquer página, post ou widget de texto do WordPress.</p>
+                    <p class="mif-hint" style="margin-top:10px;"><?php esc_html_e( 'Paste into any WordPress page, post, or text widget.', 'wp-bonjour-hi-forms' ); ?></p>
                 </div>
             </div>
 
             <!-- ANTI-SPAM -->
             <div class="mif-card">
                 <div class="mif-card-head">
-                    <h2>🛡️ Proteção Anti-Spam</h2>
-                    <span class="mif-badge warn">Segurança</span>
+                    <h2>🛡️ <?php esc_html_e( 'Anti-Spam Protection', 'wp-bonjour-hi-forms' ); ?></h2>
+                    <span class="mif-badge warn"><?php esc_html_e( 'Security', 'wp-bonjour-hi-forms' ); ?></span>
                 </div>
                 <div class="mif-card-body">
 
                     <!-- Status pills -->
                     <div class="mif-spam-status">
                         <div class="mif-spam-pill <?php echo mif_get('honeypot_ativo')==='1'?'on':'off'; ?>">
-                            <?php echo mif_get('honeypot_ativo')==='1'?'✅':'⭕'; ?> Honeypot
+                            <?php echo mif_get('honeypot_ativo')==='1'?'✅':'⭕'; ?> <?php esc_html_e( 'Honeypot', 'wp-bonjour-hi-forms' ); ?>
                         </div>
                         <div class="mif-spam-pill <?php echo mif_get('ratelimit_ativo')==='1'?'on':'off'; ?>">
-                            <?php echo mif_get('ratelimit_ativo')==='1'?'✅':'⭕'; ?> Rate Limit
+                            <?php echo mif_get('ratelimit_ativo')==='1'?'✅':'⭕'; ?> <?php esc_html_e( 'Rate Limit', 'wp-bonjour-hi-forms' ); ?>
                         </div>
                         <div class="mif-spam-pill <?php echo mif_get('recaptcha_ativo')==='1'?'on':'off'; ?>">
                             <?php echo mif_get('recaptcha_ativo')==='1'?'✅':'⭕'; ?> reCAPTCHA v3
                         </div>
                         <div class="mif-spam-pill <?php echo mif_get('block_keywords')!==''?'on':'off'; ?>">
-                            <?php echo mif_get('block_keywords')!==''?'✅':'⭕'; ?> Palavras Bloqueadas
+                            <?php echo mif_get('block_keywords')!==''?'✅':'⭕'; ?> <?php esc_html_e( 'Blocked Keywords', 'wp-bonjour-hi-forms' ); ?>
                         </div>
                     </div>
 
                     <!-- Honeypot -->
-                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;">🍯 Campo Honeypot</p>
+                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;">🍯 <?php esc_html_e( 'Honeypot Field', 'wp-bonjour-hi-forms' ); ?></p>
                     <div class="mif-row single" style="margin-bottom:14px;">
                         <label class="mif-toggle">
                             <input type="checkbox" name="honeypot_ativo" value="1" <?php checked(mif_get('honeypot_ativo'),'1'); ?>>
-                            <span>Enable hidden honeypot field (invisible to humans, filled by bots and blocked)</span>
+                            <span><?php esc_html_e( 'Enable hidden honeypot field (invisible to humans, filled by bots and blocked)', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
 
                     <!-- Rate Limit -->
-                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;">⏱️ Limite de Envios (Rate Limit)</p>
+                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;">⏱️ <?php esc_html_e( 'Submission Limit (Rate Limit)', 'wp-bonjour-hi-forms' ); ?></p>
                     <div class="mif-row single" style="margin-bottom:10px;">
                         <label class="mif-toggle">
                             <input type="checkbox" id="mif_ratelimit_ativo" name="ratelimit_ativo" value="1" <?php checked(mif_get('ratelimit_ativo'),'1'); ?>>
-                            <span>Limitar número de envios por IP para evitar flood</span>
+                            <span><?php esc_html_e( 'Limit number of submissions per IP to prevent flooding', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
                     <div class="mif-sub-box <?php echo mif_get('ratelimit_ativo')==='1'?'':'hidden'; ?>" id="mif-ratelimit-box">
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="ratelimit_max">Máximo de envios</label>
+                                <label for="ratelimit_max"><?php esc_html_e( 'Max submissions', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="number" id="ratelimit_max" name="ratelimit_max" value="<?php echo $e('ratelimit_max'); ?>" min="1" max="100">
-                                <span class="mif-hint">Número máximo de submissões permitidas por IP no período abaixo.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Maximum number of submissions allowed per IP within the window below.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                             <div class="mif-f">
-                                <label for="ratelimit_min">Período (minutos)</label>
+                                <label for="ratelimit_min"><?php esc_html_e( 'Time window (minutes)', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="number" id="ratelimit_min" name="ratelimit_min" value="<?php echo $e('ratelimit_min'); ?>" min="1" max="1440">
-                                <span class="mif-hint">Padrão: 5 envios a cada 10 minutos por IP.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Default: 5 submissions every 10 minutes per IP.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
                     </div>
 
                     <!-- reCAPTCHA v3 -->
-                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em;">🤖 Google reCAPTCHA v3 (Invisível)</p>
+                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em;">🤖 <?php esc_html_e( 'Google reCAPTCHA v3 (Invisible)', 'wp-bonjour-hi-forms' ); ?></p>
                     <div class="mif-row single" style="margin-bottom:10px;">
                         <label class="mif-toggle">
                             <input type="checkbox" id="mif_recaptcha_ativo" name="recaptcha_ativo" value="1" <?php checked(mif_get('recaptcha_ativo'),'1'); ?>>
-                            <span>Ativar reCAPTCHA v3 — validação automática sem nenhuma interação do visitante</span>
+                            <span><?php esc_html_e( 'Enable reCAPTCHA v3 — automatic validation with no visitor interaction', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
                     <div class="mif-sub-box <?php echo mif_get('recaptcha_ativo')==='1'?'':'hidden'; ?>" id="mif-recaptcha-box">
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="recaptcha_site">Chave do Site (Site Key)</label>
+                                <label for="recaptcha_site"><?php esc_html_e( 'Site Key', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="text" id="recaptcha_site" name="recaptcha_site" value="<?php echo $e('recaptcha_site'); ?>" placeholder="6LeXXXXX...">
                             </div>
                             <div class="mif-f">
-                                <label for="recaptcha_secret">Chave Secreta (Secret Key)</label>
-                                <input type="password" id="recaptcha_secret" name="recaptcha_secret" placeholder="Leave blank to keep current" autocomplete="new-password">
-                                <span class="mif-hint">Stored securely. Leave blank to keep unchanged.</span>
+                                <label for="recaptcha_secret"><?php esc_html_e( 'Secret Key', 'wp-bonjour-hi-forms' ); ?></label>
+                                <input type="password" id="recaptcha_secret" name="recaptcha_secret" placeholder="<?php echo esc_attr__( 'Leave blank to keep current', 'wp-bonjour-hi-forms' ); ?>" autocomplete="new-password">
+                                <span class="mif-hint"><?php esc_html_e( 'Stored securely. Leave blank to keep unchanged.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
                         <div class="mif-f" style="margin-top:12px;">
-                            <label for="recaptcha_score">Pontuação mínima aceita (0.0 = tudo aceito · 1.0 = apenas humanos perfeitos)</label>
+                            <label for="recaptcha_score"><?php esc_html_e( 'Minimum accepted score (0.0 = allow all · 1.0 = strict human)', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="number" id="recaptcha_score" name="recaptcha_score" value="<?php echo $e('recaptcha_score'); ?>" min="0" max="1" step="0.1">
-                            <span class="mif-hint">Recomendado: <strong>0.5</strong>. Valores mais altos bloqueiam mais (pode afetar usuários legítimos).</span>
+                            <span class="mif-hint"><?php echo wp_kses( __( 'Recommended: <strong>0.5</strong>. Higher values block more (may affect legitimate users).', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ); ?></span>
                         </div>
                         <div class="mif-tip">
-                            💡 Crie suas chaves gratuitas em <a href="https://www.google.com/recaptcha/admin/create" target="_blank">google.com/recaptcha</a>.<br>
-                            Selecione <strong>reCAPTCHA v3</strong>, informe seu domínio e copie as duas chaves geradas.
+                            💡 <?php echo wp_kses( __( 'Create your free keys at <a href="https://www.google.com/recaptcha/admin/create" target="_blank">google.com/recaptcha</a>.<br>Select <strong>reCAPTCHA v3</strong>, enter your domain, and copy both generated keys.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]],'br'=>[],'strong'=>[]] ); ?>
                         </div>
                     </div>
 
-                    <!-- Palavras bloqueadas -->
-                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em;">🚫 Palavras e Domínios Bloqueados</p>
+                    <!-- Blocked keywords -->
+                    <p style="font-size:.8rem;font-weight:700;color:#374151;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em;">🚫 <?php esc_html_e( 'Blocked Keywords & Domains', 'wp-bonjour-hi-forms' ); ?></p>
                     <div class="mif-f">
-                        <label for="block_keywords">Lista de bloqueio (uma por linha)</label>
+                        <label for="block_keywords"><?php esc_html_e( 'Blocklist (one per line)', 'wp-bonjour-hi-forms' ); ?></label>
                         <textarea id="block_keywords" name="block_keywords" placeholder="casino&#10;viagra&#10;spamsite.com&#10;@temporarymail.net"><?php echo esc_textarea(mif_get('block_keywords')); ?></textarea>
-                        <span class="mif-hint">If any form field contains one of these words or domains, the submission is silently rejected.</span>
+                        <span class="mif-hint"><?php esc_html_e( 'If any form field contains one of these words or domains, the submission is silently rejected.', 'wp-bonjour-hi-forms' ); ?></span>
                     </div>
 
                     <div class="mif-info" style="margin-top:14px;">
-                        ℹ️ <strong>Como funciona a proteção em camadas:</strong><br>
-                        1. <strong>WordPress Nonce</strong> — verifies the form was generated by your site.<br>
-                        2. <strong>Honeypot</strong> — hidden field: humans leave it blank, bots fill it and get blocked.<br>
-                        3. <strong>Rate Limit</strong> — bloqueia IPs que tentam enviar muitas mensagens em pouco tempo.<br>
-                        4. <strong>reCAPTCHA v3</strong> — analisa o comportamento do usuário em segundo plano e atribui uma pontuação.<br>
-                        5. <strong>Palavras bloqueadas</strong> — rejeita mensagens com termos ou domínios de spam conhecidos.<br>
-                        6. <strong>Validação server-side</strong> — todos os campos são validados e sanitizados no servidor.
+                        ℹ️ <strong><?php esc_html_e( 'How layered protection works:', 'wp-bonjour-hi-forms' ); ?></strong><br>
+                        1. <strong>WordPress Nonce</strong> — <?php esc_html_e( 'verifies the form was generated by your site.', 'wp-bonjour-hi-forms' ); ?><br>
+                        2. <strong>Honeypot</strong> — <?php esc_html_e( 'hidden field: humans leave it blank, bots fill it and get blocked.', 'wp-bonjour-hi-forms' ); ?><br>
+                        3. <strong>Rate Limit</strong> — <?php esc_html_e( 'blocks IPs trying to send too many messages in a short period.', 'wp-bonjour-hi-forms' ); ?><br>
+                        4. <strong>reCAPTCHA v3</strong> — <?php esc_html_e( 'analyzes user behavior in the background and assigns a score.', 'wp-bonjour-hi-forms' ); ?><br>
+                        5. <strong><?php esc_html_e( 'Blocked keywords', 'wp-bonjour-hi-forms' ); ?></strong> — <?php esc_html_e( 'rejects messages containing known spam terms or domains.', 'wp-bonjour-hi-forms' ); ?><br>
+                        6. <strong><?php esc_html_e( 'Server-side validation', 'wp-bonjour-hi-forms' ); ?></strong> — <?php esc_html_e( 'all fields are validated and sanitized on the server.', 'wp-bonjour-hi-forms' ); ?>
                     </div>
                 </div>
             </div>
 
-            <!-- E-MAIL -->
+            <!-- EMAIL -->
             <div class="mif-card">
-                <div class="mif-card-head"><h2>✉️ Configurações de E-mail</h2></div>
+                <div class="mif-card-head"><h2>✉️ <?php esc_html_e( 'Email Settings', 'wp-bonjour-hi-forms' ); ?></h2></div>
                 <div class="mif-card-body">
                     <div class="mif-row">
                         <div class="mif-f">
-                            <label for="email_destino">E-mail de Recebimento</label>
+                            <label for="email_destino"><?php esc_html_e( 'Recipient Email', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="email" id="email_destino" name="email_destino" value="<?php echo $e('email_destino'); ?>" required>
-                            <span class="mif-hint">Where form messages will be sent.</span>
+                            <span class="mif-hint"><?php esc_html_e( 'Where form messages will be sent.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                         <div class="mif-f">
-                            <label for="email_remetente">E-mail Remetente (From)</label>
+                            <label for="email_remetente"><?php esc_html_e( 'Sender Email (From)', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="email" id="email_remetente" name="email_remetente" value="<?php echo $e('email_remetente'); ?>">
                         </div>
                     </div>
                     <div class="mif-row">
                         <div class="mif-f">
-                            <label for="nome_remetente">Nome Remetente</label>
+                            <label for="nome_remetente"><?php esc_html_e( 'Sender Name', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" id="nome_remetente" name="nome_remetente" value="<?php echo $e('nome_remetente'); ?>">
                         </div>
                         <div class="mif-f">
-                            <label for="assunto_prefixo">Prefixo do Assunto</label>
+                            <label for="assunto_prefixo"><?php esc_html_e( 'Subject Prefix', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" id="assunto_prefixo" name="assunto_prefixo" value="<?php echo $e('assunto_prefixo'); ?>">
-                            <span class="mif-hint">Ex: <code>[Contact Form]</code> → "[Contact Form] Enrollment – John"</span>
+                            <span class="mif-hint"><?php esc_html_e( 'Ex:', 'wp-bonjour-hi-forms' ); ?> <code>[Contact Form]</code> → "[Contact Form] Enrollment – John"</span>
                         </div>
                     </div>
                     <div class="mif-row single">
                         <label class="mif-toggle">
                             <input type="checkbox" name="notif_remetente" value="1" <?php checked(mif_get('notif_remetente'),'1'); ?>>
-                            <span>Enviar e-mail de confirmação automático ao visitante após o envio</span>
+                            <span><?php esc_html_e( 'Send automatic confirmation email to visitor after submission', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
                 </div>
@@ -2470,100 +2444,100 @@ function mif_settings_page() {
             <!-- SMTP -->
             <div class="mif-card">
                 <div class="mif-card-head">
-                    <h2>🔧 Configurações SMTP</h2>
-                    <span class="mif-badge">Opcional</span>
+                    <h2>🔧 <?php esc_html_e( 'SMTP Settings', 'wp-bonjour-hi-forms' ); ?></h2>
+                    <span class="mif-badge"><?php esc_html_e( 'Optional', 'wp-bonjour-hi-forms' ); ?></span>
                 </div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:14px;">
-                        Por padrão o WordPress usa a função <code>mail()</code> do servidor, que frequentemente cai no spam. Ative o SMTP para envio confiável.
+                        <?php echo wp_kses( __( 'By default WordPress uses the server <code>mail()</code> function, which often lands in spam. Enable SMTP for reliable delivery.', 'wp-bonjour-hi-forms' ), ['code'=>[]] ); ?>
                     </p>
                     <label class="mif-toggle">
                         <input type="checkbox" id="mif_smtp_ativo" name="smtp_ativo" value="1" <?php checked(mif_get('smtp_ativo'),'1'); ?>>
-                        <span>Ativar envio via SMTP</span>
+                        <span><?php esc_html_e( 'Enable SMTP delivery', 'wp-bonjour-hi-forms' ); ?></span>
                     </label>
                     <div class="mif-sub-box <?php echo mif_get('smtp_ativo')==='1'?'':'hidden'; ?>" id="mif-smtp-box">
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="smtp_host">Servidor SMTP (Host)</label>
+                                <label for="smtp_host"><?php esc_html_e( 'SMTP Server (Host)', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="text" id="smtp_host" name="smtp_host" value="<?php echo $e('smtp_host'); ?>" placeholder="smtp.gmail.com">
                             </div>
                             <div class="mif-f">
-                                <label for="smtp_port">Porta</label>
+                                <label for="smtp_port"><?php esc_html_e( 'Port', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="number" id="smtp_port" name="smtp_port" value="<?php echo $e('smtp_port'); ?>" placeholder="587">
-                                <span class="mif-hint">TLS → 587 &nbsp;|&nbsp; SSL → 465 &nbsp;|&nbsp; Sem criptografia → 25</span>
+                                <span class="mif-hint"><?php esc_html_e( 'TLS → 587 | SSL → 465 | No encryption → 25', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="smtp_secure">Criptografia</label>
+                                <label for="smtp_secure"><?php esc_html_e( 'Encryption', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="smtp_secure" name="smtp_secure">
-                                    <option value="tls" <?php selected(mif_get('smtp_secure'),'tls'); ?>>TLS (recomendado)</option>
+                                    <option value="tls" <?php selected(mif_get('smtp_secure'),'tls'); ?>><?php esc_html_e( 'TLS (recommended)', 'wp-bonjour-hi-forms' ); ?></option>
                                     <option value="ssl" <?php selected(mif_get('smtp_secure'),'ssl'); ?>>SSL</option>
-                                    <option value=""    <?php selected(mif_get('smtp_secure'),'');    ?>>Nenhuma</option>
+                                    <option value=""    <?php selected(mif_get('smtp_secure'),'');    ?>><?php esc_html_e( 'None', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                             <div class="mif-f">
-                                <label>Autenticação</label>
+                                <label><?php esc_html_e( 'Authentication', 'wp-bonjour-hi-forms' ); ?></label>
                                 <label class="mif-toggle" style="margin-top:3px;">
                                     <input type="checkbox" name="smtp_auth" value="1" <?php checked(mif_get('smtp_auth'),'1'); ?>>
-                                    <span>Exigir usuário e senha</span>
+                                    <span><?php esc_html_e( 'Require username and password', 'wp-bonjour-hi-forms' ); ?></span>
                                 </label>
                             </div>
                         </div>
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="smtp_user">Usuário SMTP</label>
+                                <label for="smtp_user"><?php esc_html_e( 'SMTP Username', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="text" id="smtp_user" name="smtp_user" value="<?php echo $e('smtp_user'); ?>" placeholder="<?php echo esc_attr__( 'your@email.com', 'wp-bonjour-hi-forms' ); ?>" autocomplete="off">
                             </div>
                             <div class="mif-f">
-                                <label for="smtp_pass">Senha SMTP</label>
-                                <input type="password" id="smtp_pass" name="smtp_pass" placeholder="Leave blank to keep current" autocomplete="new-password">
+                                <label for="smtp_pass"><?php esc_html_e( 'SMTP Password', 'wp-bonjour-hi-forms' ); ?></label>
+                                <input type="password" id="smtp_pass" name="smtp_pass" placeholder="<?php echo esc_attr__( 'Leave blank to keep current', 'wp-bonjour-hi-forms' ); ?>" autocomplete="new-password">
                             </div>
                         </div>
                         <div class="mif-tip">
-                            💡 <strong>Gmail:</strong> Use uma <a href="https://myaccount.google.com/apppasswords" target="_blank">Senha de App</a>. Host: <code>smtp.gmail.com</code> · Porta: <code>587</code> · TLS.<br>
-                            💡 <strong>Outlook:</strong> Host: <code>smtp.office365.com</code> · Porta: <code>587</code> · TLS.<br>
-                            💡 <strong>SendGrid:</strong> Host: <code>smtp.sendgrid.net</code> · Porta: <code>587</code> · Usuário: <code>apikey</code> · Senha: API Key.<br>
-                            💡 <strong>Hostinger:</strong> Host: <code>smtp.hostinger.com</code> · Porta: <code>465</code> · SSL.
+                            💡 <strong>Gmail:</strong> <?php echo wp_kses( __( 'Use an <a href="https://myaccount.google.com/apppasswords" target="_blank">App Password</a>. Host: <code>smtp.gmail.com</code> · Port: <code>587</code> · TLS.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]],'code'=>[]] ); ?><br>
+                            💡 <strong>Outlook:</strong> Host: <code>smtp.office365.com</code> · <?php esc_html_e( 'Port:', 'wp-bonjour-hi-forms' ); ?> <code>587</code> · TLS.<br>
+                            💡 <strong>SendGrid:</strong> Host: <code>smtp.sendgrid.net</code> · <?php esc_html_e( 'Port:', 'wp-bonjour-hi-forms' ); ?> <code>587</code> · <?php esc_html_e( 'Username:', 'wp-bonjour-hi-forms' ); ?> <code>apikey</code> · <?php esc_html_e( 'Password: API Key.', 'wp-bonjour-hi-forms' ); ?><br>
+                            💡 <strong>Hostinger:</strong> Host: <code>smtp.hostinger.com</code> · <?php esc_html_e( 'Port:', 'wp-bonjour-hi-forms' ); ?> <code>465</code> · SSL.
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- TEXTOS -->
+            <!-- TEXTS -->
             <div class="mif-card">
-                <div class="mif-card-head"><h2>✏️ Textos do Formulário</h2></div>
+                <div class="mif-card-head"><h2>✏️ <?php esc_html_e( 'Form Texts', 'wp-bonjour-hi-forms' ); ?></h2></div>
                 <div class="mif-card-body">
                     <div class="mif-row">
                         <div class="mif-f">
-                            <label for="msg_sucesso">Mensagem de Sucesso</label>
+                            <label for="msg_sucesso"><?php esc_html_e( 'Success Message', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" id="msg_sucesso" name="msg_sucesso" value="<?php echo $e('msg_sucesso'); ?>">
                         </div>
                         <div class="mif-f">
-                            <label for="msg_erro">Mensagem de Erro</label>
+                            <label for="msg_erro"><?php esc_html_e( 'Error Message', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="text" id="msg_erro" name="msg_erro" value="<?php echo $e('msg_erro'); ?>">
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- CORES -->
+            <!-- COLORS -->
             <div class="mif-card">
-                <div class="mif-card-head"><h2>🎨 Form Colors</h2></div>
+                <div class="mif-card-head"><h2>🎨 <?php esc_html_e( 'Form Colors', 'wp-bonjour-hi-forms' ); ?></h2></div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:16px;">
-                        The form is transparent and inherits your theme's look. Adjust only the elements below.
+                        <?php esc_html_e( "The form is transparent and inherits your theme's look. Adjust only the elements below.", 'wp-bonjour-hi-forms' ); ?>
                     </p>
                     <?php
                     $cores = [
-                        ['cor_acento',      'Cor de Destaque (foco)'],
-                        ['cor_label',       'Cor dos Labels'],
-                        ['cor_texto_campo', 'Texto nos Campos'],
-                        ['cor_borda_campo', 'Borda dos Campos'],
-                        ['cor_fundo_campo', 'Fundo dos Campos'],
-                        ['cor_btn_fundo',   'Fundo do Botão'],
-                        ['cor_btn_texto',   'Texto do Botão'],
-                        ['cor_rodape_texto','Cor do Rodapé'],
+                        ['cor_acento',      __( 'Accent Color (focus)', 'wp-bonjour-hi-forms' )],
+                        ['cor_label',       __( 'Label Color', 'wp-bonjour-hi-forms' )],
+                        ['cor_texto_campo', __( 'Field Text', 'wp-bonjour-hi-forms' )],
+                        ['cor_borda_campo', __( 'Field Border', 'wp-bonjour-hi-forms' )],
+                        ['cor_fundo_campo', __( 'Field Background', 'wp-bonjour-hi-forms' )],
+                        ['cor_btn_fundo',   __( 'Button Background', 'wp-bonjour-hi-forms' )],
+                        ['cor_btn_texto',   __( 'Button Text', 'wp-bonjour-hi-forms' )],
+                        ['cor_rodape_texto',__( 'Footer Color', 'wp-bonjour-hi-forms' )],
                     ];
                     echo '<div class="mif-row" style="grid-template-columns:repeat(2,1fr)">';
                     foreach ($cores as [$key, $label]):
@@ -2586,28 +2560,28 @@ function mif_settings_page() {
 
             <!-- LOGS & REDIRECT -->
             <div class="mif-card">
-                <div class="mif-card-head"><h2>📋 Logs de Envios &amp; Redirect</h2></div>
+                <div class="mif-card-head"><h2>📋 <?php esc_html_e( 'Submission Logs & Redirect', 'wp-bonjour-hi-forms' ); ?></h2></div>
                 <div class="mif-card-body">
                     <div class="mif-row">
                         <div class="mif-f">
-                            <label>Registro de contatos</label>
+                            <label><?php esc_html_e( 'Contact logging', 'wp-bonjour-hi-forms' ); ?></label>
                             <label class="mif-toggle">
                                 <input type="checkbox" name="logs_ativo" value="1" <?php checked(mif_get('logs_ativo'),'1'); ?>>
-                                <span>Salvar todos os envios no banco de dados do WordPress</span>
+                                <span><?php esc_html_e( 'Save all submissions in the WordPress database', 'wp-bonjour-hi-forms' ); ?></span>
                             </label>
-                            <span class="mif-hint" style="margin-top:4px;">Acesse os registros em <a href="<?php echo admin_url('admin.php?page=mif-logs'); ?>">Logs de Contato</a> no menu lateral.</span>
+                            <span class="mif-hint" style="margin-top:4px;"><?php echo sprintf( wp_kses( __( 'View records under <a href="%s">Contact Logs</a> in the sidebar menu.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[]]] ), esc_url(admin_url('admin.php?page=mif-logs')) ); ?></span>
                         </div>
                         <div class="mif-f">
-                            <label for="logs_retencao">Retenção dos logs (dias)</label>
+                            <label for="logs_retencao"><?php esc_html_e( 'Log retention (days)', 'wp-bonjour-hi-forms' ); ?></label>
                             <input type="number" id="logs_retencao" name="logs_retencao" value="<?php echo $e('logs_retencao'); ?>" min="1" max="3650">
-                            <span class="mif-hint">Registros mais antigos que este período são apagados automaticamente. Padrão: 365 dias.</span>
+                            <span class="mif-hint"><?php esc_html_e( 'Records older than this period are automatically deleted. Default: 365 days.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                     </div>
                     <div class="mif-row single">
                         <div class="mif-f">
-                            <label for="redirect_url">URL de redirecionamento pós-envio</label>
-                            <input type="text" id="redirect_url" name="redirect_url" value="<?php echo $e('redirect_url'); ?>" placeholder="https://seusite.com.br/obrigado">
-                            <span class="mif-hint">After a successful submission, the visitor is redirected to this URL. Useful for tracking conversions in Google Analytics or Meta Pixel. Leave blank to show the default message within the form.</span>
+                            <label for="redirect_url"><?php esc_html_e( 'Post-submission redirect URL', 'wp-bonjour-hi-forms' ); ?></label>
+                            <input type="text" id="redirect_url" name="redirect_url" value="<?php echo $e('redirect_url'); ?>" placeholder="https://yoursite.com/thank-you">
+                            <span class="mif-hint"><?php esc_html_e( 'After a successful submission, the visitor is redirected to this URL. Useful for tracking conversions in Google Analytics or Meta Pixel. Leave blank to show the default message within the form.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                     </div>
                 </div>
@@ -2620,49 +2594,48 @@ function mif_settings_page() {
             <!-- EMAIL DIGEST -->
             <div class="mif-card">
                 <div class="mif-card-head">
-                    <h2>📊 Resumo Semanal por E-mail</h2>
-                    <span class="mif-badge">Automático</span>
+                    <h2>📊 <?php esc_html_e( 'Weekly Email Digest', 'wp-bonjour-hi-forms' ); ?></h2>
+                    <span class="mif-badge"><?php esc_html_e( 'Automatic', 'wp-bonjour-hi-forms' ); ?></span>
                 </div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:14px;">
-                        Receba um relatório automático toda <strong>segunda-feira de manhã</strong> com o resumo
-                        dos formulários do período — total de contatos, por formulário, assuntos e comparativo com período anterior.
+                        <?php echo wp_kses( __( 'Receive an automatic report every <strong>Monday morning</strong> summarizing form activity — total contacts, per form, top subjects, and comparison with the previous period.', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ); ?>
                     </p>
                     <div class="mif-row single">
                         <label class="mif-toggle">
                             <input type="checkbox" id="mif_digest_ativo" name="digest_ativo" value="1" <?php checked(mif_get('digest_ativo'),'1'); ?>>
-                            <span>Ativar envio automático do resumo semanal</span>
+                            <span><?php esc_html_e( 'Enable automatic weekly digest', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
 
                     <div id="mif-digest-fields" class="<?php echo mif_get('digest_ativo')==='1' ? '' : 'hidden'; ?>" style="margin-top:14px;">
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="digest_periodo">Período do relatório</label>
+                                <label for="digest_periodo"><?php esc_html_e( 'Report period', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="digest_periodo" name="digest_periodo">
-                                    <option value="7"  <?php selected(mif_get('digest_periodo'),'7');  ?>>Últimos 7 dias</option>
-                                    <option value="15" <?php selected(mif_get('digest_periodo'),'15'); ?>>Últimos 15 dias</option>
-                                    <option value="30" <?php selected(mif_get('digest_periodo'),'30'); ?>>Últimos 30 dias</option>
+                                    <option value="7"  <?php selected(mif_get('digest_periodo'),'7');  ?>><?php esc_html_e( 'Last 7 days', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="15" <?php selected(mif_get('digest_periodo'),'15'); ?>><?php esc_html_e( 'Last 15 days', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="30" <?php selected(mif_get('digest_periodo'),'30'); ?>><?php esc_html_e( 'Last 30 days', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
-                                <span class="mif-hint">Dados cobertos por cada e-mail enviado.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Data range covered by each email sent.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                             <div class="mif-f">
-                                <label for="digest_hora">Horário de envio (segunda-feira)</label>
+                                <label for="digest_hora"><?php esc_html_e( 'Send time (Monday)', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="digest_hora" name="digest_hora">
                                     <?php for($h=6;$h<=12;$h++): ?>
                                     <option value="<?php echo $h; ?>" <?php selected((int)mif_get('digest_hora'),$h); ?>><?php echo sprintf('%02d:00', $h); ?></option>
                                     <?php endfor; ?>
                                 </select>
-                                <span class="mif-hint">Horário no fuso configurado no WordPress.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Time in your WordPress timezone.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
                         <div class="mif-row single">
                             <div class="mif-f">
-                                <label for="digest_destinat">Destinatários</label>
+                                <label for="digest_destinat"><?php esc_html_e( 'Recipients', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="text" id="digest_destinat" name="digest_destinat"
                                        value="<?php echo $e('digest_destinat'); ?>"
                                        placeholder="email1@site.com, email2@site.com">
-                                <span class="mif-hint">Separe múltiplos e-mails por vírgula. Se vazio, usa o e-mail de recebimento configurado acima.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Separate multiple emails with commas. If blank, uses the recipient email configured above.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
 
@@ -2673,7 +2646,7 @@ function mif_settings_page() {
                             $ts   = date_i18n( get_option('date_format').' '.get_option('time_format'), strtotime($last['timestamp']) );
                             $stat = $last['status'] === 'sent' ? '✅' : '❌';
                             echo '<div class="mif-hint" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;margin-top:4px;">';
-                            echo "Último envio: <strong>{$ts}</strong> — {$stat} {$last['recipients']} destinatário(s) · {$last['total']} contatos · período de {$last['period']} dias</div>";
+                            echo sprintf( wp_kses( __( 'Last sent: <strong>%1$s</strong> — %2$s %3$d recipient(s) · %4$d contacts · %5$d-day period', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ), esc_html($ts), $stat, (int)$last['recipients'], (int)$last['total'], (int)$last['period'] ) . '</div>';
                         }
                         ?>
 
@@ -2682,14 +2655,14 @@ function mif_settings_page() {
                         $next_ts = wp_next_scheduled('mif_send_digest');
                         if ( $next_ts ) {
                             $next_dt = date_i18n( get_option('date_format').' '.get_option('time_format'), $next_ts );
-                            echo '<div class="mif-hint" style="margin-top:6px;">⏰ Próximo envio agendado: <strong>' . $next_dt . '</strong></div>';
+                            echo '<div class="mif-hint" style="margin-top:6px;">⏰ ' . sprintf( wp_kses( __( 'Next scheduled send: <strong>%s</strong>', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ), esc_html($next_dt) ) . '</div>';
                         }
                         ?>
 
                         <div style="margin-top:12px;">
                             <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=wp-bonjour-hi-forms&mif_test_digest=1'),'mif_test_digest'); ?>"
-                               class="mif-btn-test">📊 Enviar resumo agora (teste)</a>
-                            <span class="mif-hint" style="margin-left:8px;">Envia imediatamente com os dados do período configurado.</span>
+                               class="mif-btn-test">📊 <?php esc_html_e( 'Send summary now (test)', 'wp-bonjour-hi-forms' ); ?></a>
+                            <span class="mif-hint" style="margin-left:8px;"><?php esc_html_e( 'Sends immediately with data from the configured period.', 'wp-bonjour-hi-forms' ); ?></span>
                         </div>
                     </div>
                 </div>
@@ -2698,31 +2671,29 @@ function mif_settings_page() {
             <!-- NEWSLETTER INTEGRATIONS -->
             <div class="mif-card">
                 <div class="mif-card-head">
-                    <h2>📧 Newsletter — Mailchimp &amp; ActiveCampaign</h2>
-                    <span class="mif-badge">Opcional</span>
+                    <h2>📧 <?php esc_html_e( 'Newsletter — Mailchimp & ActiveCampaign', 'wp-bonjour-hi-forms' ); ?></h2>
+                    <span class="mif-badge"><?php esc_html_e( 'Optional', 'wp-bonjour-hi-forms' ); ?></span>
                 </div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:14px;">
-                        Quando um formulário do tipo <strong>Newsletter</strong> for enviado, o lead é salvo automaticamente
-                        no painel <a href="<?php echo admin_url('admin.php?page=mif-leads'); ?>">Leads &amp; Newsletter</a>
-                        e sincronizado com as ferramentas abaixo (se configuradas).
+                        <?php echo sprintf( wp_kses( __( 'When a <strong>Newsletter</strong> form is submitted, the lead is automatically saved under <a href="%s">Leads &amp; Newsletter</a> and synced to the tools below (if configured).', 'wp-bonjour-hi-forms' ), ['strong'=>[],'a'=>['href'=>[]]] ), esc_url(admin_url('admin.php?page=mif-leads')) ); ?>
                     </p>
 
                     <!-- Mailchimp -->
                     <div style="margin-bottom:16px;">
                         <label class="mif-toggle" style="margin-bottom:12px;">
                             <input type="checkbox" id="mif_mc_ativo" name="mc_ativo" value="1" <?php checked(mif_get('mc_ativo'),'1'); ?>>
-                            <span>Ativar sincronização com Mailchimp</span>
+                            <span><?php esc_html_e( 'Enable Mailchimp sync', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                         <div id="mif-mc-fields" class="<?php echo mif_get('mc_ativo')==='1' ? '' : 'hidden'; ?>">
                             <div class="mif-row">
                                 <div class="mif-f">
-                                    <label for="mc_api_key">API Key do Mailchimp</label>
+                                    <label for="mc_api_key"><?php esc_html_e( 'Mailchimp API Key', 'wp-bonjour-hi-forms' ); ?></label>
                                     <input type="password" id="mc_api_key" name="mc_api_key" value="<?php echo $e('mc_api_key'); ?>" placeholder="••••••••">
                                     <span class="mif-hint">Mailchimp → Account → Extras → API Keys.</span>
                                 </div>
                                 <div class="mif-f">
-                                    <label for="mc_list_id">ID da Lista (Audience)</label>
+                                    <label for="mc_list_id"><?php esc_html_e( 'Audience (List) ID', 'wp-bonjour-hi-forms' ); ?></label>
                                     <input type="text" id="mc_list_id" name="mc_list_id" value="<?php echo $e('mc_list_id'); ?>" placeholder="abc123def">
                                     <span class="mif-hint">Audience → Settings → Audience name and defaults → Audience ID.</span>
                                 </div>
@@ -2734,13 +2705,13 @@ function mif_settings_page() {
                     <div>
                         <label class="mif-toggle" style="margin-bottom:12px;">
                             <input type="checkbox" id="mif_ac_ativo" name="ac_ativo" value="1" <?php checked(mif_get('ac_ativo'),'1'); ?>>
-                            <span>Ativar sincronização com ActiveCampaign</span>
+                            <span><?php esc_html_e( 'Enable ActiveCampaign sync', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                         <div id="mif-ac-fields" class="<?php echo mif_get('ac_ativo')==='1' ? '' : 'hidden'; ?>">
                             <div class="mif-row">
                                 <div class="mif-f">
-                                    <label for="ac_api_url">URL da sua conta</label>
-                                    <input type="url" id="ac_api_url" name="ac_api_url" value="<?php echo $e('ac_api_url'); ?>" placeholder="https://suaconta.api-us1.com">
+                                    <label for="ac_api_url"><?php esc_html_e( 'Account API URL', 'wp-bonjour-hi-forms' ); ?></label>
+                                    <input type="url" id="ac_api_url" name="ac_api_url" value="<?php echo $e('ac_api_url'); ?>" placeholder="https://youraccount.api-us1.com">
                                     <span class="mif-hint">Settings → Developer → API Access → URL.</span>
                                 </div>
                                 <div class="mif-f">
@@ -2751,9 +2722,9 @@ function mif_settings_page() {
                             </div>
                             <div class="mif-row single">
                                 <div class="mif-f">
-                                    <label for="ac_list_id">ID da Lista (opcional)</label>
+                                    <label for="ac_list_id"><?php esc_html_e( 'List ID (optional)', 'wp-bonjour-hi-forms' ); ?></label>
                                     <input type="text" id="ac_list_id" name="ac_list_id" value="<?php echo $e('ac_list_id'); ?>" placeholder="1">
-                                    <span class="mif-hint">Se preenchido, o contato é adicionado automaticamente à lista.</span>
+                                    <span class="mif-hint"><?php esc_html_e( 'If set, the contact is automatically added to this list.', 'wp-bonjour-hi-forms' ); ?></span>
                                 </div>
                             </div>
                         </div>
@@ -2764,27 +2735,26 @@ function mif_settings_page() {
             <!-- TELEGRAM -->
             <div class="mif-card">
                 <div class="mif-card-head">
-                    <h2>✈️ Telegram — Notificações Gratuitas</h2>
-                    <span class="mif-badge">Gratuito</span>
+                    <h2>✈️ <?php esc_html_e( 'Telegram — Free Notifications', 'wp-bonjour-hi-forms' ); ?></h2>
+                    <span class="mif-badge"><?php esc_html_e( 'Free', 'wp-bonjour-hi-forms' ); ?></span>
                 </div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:14px;">
-                        Receba notificações instantâneas no Telegram quando chegar um novo contato.
-                        <strong>100% gratuito</strong>, sem API paga, sem servidor próprio.
-                        <a href="https://core.telegram.org/bots#botfather" target="_blank">Como criar um bot →</a>
+                        <?php echo wp_kses( __( 'Receive instant Telegram notifications when a new contact arrives. <strong>100% free</strong>, no paid API or custom server required.', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ); ?>
+                        <a href="https://core.telegram.org/bots#botfather" target="_blank"><?php esc_html_e( 'How to create a bot →', 'wp-bonjour-hi-forms' ); ?></a>
                     </p>
 
                     <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.81rem;color:#0369a1;line-height:1.7;">
-                        <strong>Como configurar em 3 passos:</strong><br>
-                        1. No Telegram, busque <code>@BotFather</code> e envie <code>/newbot</code> — você receberá o <strong>Bot Token</strong>.<br>
-                        2. Inicie uma conversa com seu bot (clique em Start) ou adicione-o a um grupo.<br>
-                        3. Para obter o <strong>Chat ID</strong>, busque <code>@userinfobot</code> no Telegram e envie <code>/start</code> — ele responde com seu ID.
+                        <strong><?php esc_html_e( 'Setup in 3 steps:', 'wp-bonjour-hi-forms' ); ?></strong><br>
+                        1. <?php echo wp_kses( __( 'On Telegram, search for <code>@BotFather</code> and send <code>/newbot</code> — you will receive your <strong>Bot Token</strong>.', 'wp-bonjour-hi-forms' ), ['code'=>[],'strong'=>[]] ); ?><br>
+                        2. <?php esc_html_e( 'Start a chat with your bot (click Start) or add it to a group.', 'wp-bonjour-hi-forms' ); ?><br>
+                        3. <?php echo wp_kses( __( 'To get your <strong>Chat ID</strong>, search for <code>@userinfobot</code> on Telegram and send <code>/start</code> — it replies with your ID.', 'wp-bonjour-hi-forms' ), ['code'=>[],'strong'=>[]] ); ?>
                     </div>
 
                     <div class="mif-row single">
                         <label class="mif-toggle">
                             <input type="checkbox" id="mif_tg_ativo" name="tg_ativo" value="1" <?php checked(mif_get('tg_ativo'),'1'); ?>>
-                            <span>Ativar notificações via Telegram</span>
+                            <span><?php esc_html_e( 'Enable Telegram notifications', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
 
@@ -2795,30 +2765,30 @@ function mif_settings_page() {
                                 <input type="password" id="tg_bot_token" name="tg_bot_token"
                                        value="<?php echo $e('tg_bot_token'); ?>"
                                        placeholder="1234567890:AAF...">
-                                <span class="mif-hint">Gerado pelo <code>@BotFather</code>. Formato: <code>123456789:AAF-xxxx</code></span>
+                                <span class="mif-hint"><?php echo wp_kses( __( 'Generated by <code>@BotFather</code>. Format: <code>123456789:AAF-xxxx</code>', 'wp-bonjour-hi-forms' ), ['code'=>[]] ); ?></span>
                             </div>
                             <div class="mif-f">
                                 <label for="tg_chat_id">Chat ID</label>
                                 <input type="text" id="tg_chat_id" name="tg_chat_id"
                                        value="<?php echo $e('tg_chat_id'); ?>"
                                        placeholder="-100123456789">
-                                <span class="mif-hint">ID do usuário ou grupo que receberá as notificações. Use <code>@userinfobot</code> para descobrir.</span>
+                                <span class="mif-hint"><?php echo wp_kses( __( 'User or group ID that will receive notifications. Use <code>@userinfobot</code> to find it.', 'wp-bonjour-hi-forms' ), ['code'=>[]] ); ?></span>
                             </div>
                         </div>
                         <div class="mif-row single">
                             <label class="mif-toggle">
                                 <input type="checkbox" name="tg_notif_admin" value="1" <?php checked(mif_get('tg_notif_admin'),'1'); ?>>
-                                <span>Notificar administrador a cada novo contato recebido</span>
+                                <span><?php esc_html_e( 'Notify administrator on every new contact', 'wp-bonjour-hi-forms' ); ?></span>
                             </label>
                         </div>
                         <div class="mif-tip" style="margin-top:10px;">
-                            💡 <strong>Grupo de equipe:</strong> adicione o bot ao grupo e use o ID do grupo como Chat ID para notificar toda a equipe simultaneamente.<br>
-                            💡 <strong>Chat ID negativo</strong> (ex: <code>-100123456789</code>) indica um grupo ou canal — isso é normal.<br>
-                            💡 <strong>Sem custo:</strong> a API do Telegram é gratuita e sem limite de mensagens para bots.
+                            💡 <?php echo wp_kses( __( '<strong>Team group:</strong> add the bot to a group and use the group ID as Chat ID to notify the whole team at once.', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ); ?><br>
+                            💡 <?php echo wp_kses( __( '<strong>Negative Chat ID</strong> (e.g. <code>-100123456789</code>) indicates a group or channel — this is normal.', 'wp-bonjour-hi-forms' ), ['strong'=>[],'code'=>[]] ); ?><br>
+                            💡 <?php echo wp_kses( __( '<strong>No cost:</strong> the Telegram Bot API is free with no message limits.', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ); ?>
                         </div>
                         <div style="margin-top:12px;">
                             <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=wp-bonjour-hi-forms&mif_test_tg=1'),'mif_test_tg'); ?>"
-                               class="mif-btn-test">✈️ Enviar mensagem de teste no Telegram</a>
+                               class="mif-btn-test">✈️ <?php esc_html_e( 'Send test message on Telegram', 'wp-bonjour-hi-forms' ); ?></a>
                         </div>
                     </div>
                 </div>
@@ -2828,54 +2798,50 @@ function mif_settings_page() {
             <div class="mif-card">
                 <div class="mif-card-head">
                     <h2>💬 WhatsApp</h2>
-                    <span class="mif-badge">Opcional</span>
+                    <span class="mif-badge"><?php esc_html_e( 'Optional', 'wp-bonjour-hi-forms' ); ?></span>
                 </div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:14px;">
-                        Receba notificações instantâneas no WhatsApp quando um formulário for enviado.
-                        Suporte a <strong>wa.me</strong> (link direto, gratuito), <strong>Z-API</strong> e <strong>Evolution API</strong>.
+                        <?php echo wp_kses( __( 'Receive instant WhatsApp notifications when a form is submitted. Supports <strong>wa.me</strong> (direct link, free), <strong>Z-API</strong>, and <strong>Evolution API</strong>.', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ); ?>
                     </p>
                     <div class="mif-row single">
                         <label class="mif-toggle">
                             <input type="checkbox" id="mif_wa_ativo" name="wa_ativo" value="1" <?php checked(mif_get('wa_ativo'),'1'); ?>>
-                            <span>Ativar integração WhatsApp</span>
+                            <span><?php esc_html_e( 'Enable WhatsApp integration', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
 
                     <div id="mif-wa-fields" class="<?php echo mif_get('wa_ativo')==='1' ? '' : 'hidden'; ?>" style="margin-top:14px;">
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="wa_metodo">Método de envio</label>
+                                <label for="wa_metodo"><?php esc_html_e( 'Delivery method', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="wa_metodo" name="wa_metodo" onchange="mifToggleWaMethod(this.value)">
-                                    <option value="evolution" <?php selected(mif_get('wa_metodo'),'evolution'); ?>>Evolution API (self-hosted, gratuito)</option>
+                                    <option value="evolution" <?php selected(mif_get('wa_metodo'),'evolution'); ?>><?php esc_html_e( 'Evolution API (self-hosted, free)', 'wp-bonjour-hi-forms' ); ?></option>
                                     <option value="zapi"      <?php selected(mif_get('wa_metodo'),'zapi'); ?>>Z-API</option>
-                                    <option value="wame"      <?php selected(mif_get('wa_metodo'),'wame'); ?>>wa.me — Link direto (sem envio automático)</option>
+                                    <option value="wame"      <?php selected(mif_get('wa_metodo'),'wame'); ?>><?php esc_html_e( 'wa.me — Direct link (manual send)', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                             <div class="mif-f">
-                                <label for="wa_numero_admin">Número do WhatsApp (admin)</label>
+                                <label for="wa_numero_admin"><?php esc_html_e( 'WhatsApp number (admin)', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="text" id="wa_numero_admin" name="wa_numero_admin" value="<?php echo $e('wa_numero_admin'); ?>" placeholder="5551999990000">
-                                <span class="mif-hint">DDI + DDD + número, apenas dígitos. Ex: <code>5551999990000</code></span>
+                                <span class="mif-hint"><?php echo wp_kses( __( 'Country code + area code + number, digits only. E.g. <code>5551999990000</code>', 'wp-bonjour-hi-forms' ), ['code'=>[]] ); ?></span>
                             </div>
                         </div>
                         <div class="mif-row">
                             <label class="mif-toggle">
                                 <input type="checkbox" name="wa_notif_admin" value="1" <?php checked(mif_get('wa_notif_admin'),'1'); ?>>
-                                <span>Notificar administrador a cada novo contato recebido</span>
+                                <span><?php esc_html_e( 'Notify administrator on every new contact', 'wp-bonjour-hi-forms' ); ?></span>
                             </label>
                             <label class="mif-toggle">
                                 <input type="checkbox" name="wa_notif_visitor" value="1" <?php checked(mif_get('wa_notif_visitor'),'1'); ?>>
-                                <span>Enviar mensagem de confirmação ao visitante (requer campo Telefone)</span>
+                                <span><?php esc_html_e( 'Send confirmation message to visitor (requires Phone field)', 'wp-bonjour-hi-forms' ); ?></span>
                             </label>
                         </div>
 
                         <!-- wa.me info -->
                         <div id="mif-wa-wame" class="mif-smtp-box <?php echo (mif_get('wa_metodo')==='wame'||mif_get('wa_metodo')==='') ? '' : 'hidden'; ?>" style="margin-top:12px;">
                             <p style="font-size:.81rem;color:#374151;margin:0;">
-                                💡 <strong>Como funciona o wa.me:</strong> ao receber um contato, o plugin gera automaticamente um link
-                                <code>https://wa.me/{número}?text=...</code> com os dados formatados.
-                                O link é exibido no painel de <strong>Logs</strong> ao lado de cada registro — um clique abre o WhatsApp Web ou o app já com a mensagem pronta para enviar.
-                                Nenhuma API paga necessária.
+                                💡 <?php echo wp_kses( __( '<strong>How wa.me works:</strong> when a contact arrives, the plugin generates a <code>https://wa.me/{number}?text=...</code> link with formatted details. The link appears in <strong>Logs</strong> next to each entry — one click opens WhatsApp Web or the app ready to send. No paid API required.', 'wp-bonjour-hi-forms' ), ['strong'=>[],'code'=>[]] ); ?>
                             </p>
                         </div>
 
@@ -2885,25 +2851,23 @@ function mif_settings_page() {
                                 <div class="mif-f">
                                     <label for="wa_zapi_instance">Instance ID</label>
                                     <input type="text" id="wa_zapi_instance" name="wa_zapi_instance" value="<?php echo $e('wa_zapi_instance'); ?>" placeholder="3DBC...">
-                                    <span class="mif-hint">Painel Z-API → Instância → Instance ID</span>
+                                    <span class="mif-hint">Z-API Dashboard → Instance → Instance ID</span>
                                 </div>
                                 <div class="mif-f">
                                     <label for="wa_zapi_token">Token</label>
                                     <input type="password" id="wa_zapi_token" name="wa_zapi_token" value="<?php echo $e('wa_zapi_token'); ?>" placeholder="••••••••">
-                                    <span class="mif-hint">Painel Z-API → Instância → Token</span>
+                                    <span class="mif-hint">Z-API Dashboard → Instance → Token</span>
                                 </div>
                             </div>
                             <div class="mif-row single">
                                 <div class="mif-f">
                                     <label for="wa_zapi_client">Client Token (Security Token)</label>
                                     <input type="text" id="wa_zapi_client" name="wa_zapi_client" value="<?php echo $e('wa_zapi_client'); ?>" placeholder="F5...">
-                                    <span class="mif-hint">Painel Z-API → Security Token (gerado no painel da conta)</span>
+                                    <span class="mif-hint">Z-API Dashboard → Security Token</span>
                                 </div>
                             </div>
                             <div class="mif-tip" style="margin-top:8px;">
-                                💡 Crie sua conta em <a href="https://app.z-api.io" target="_blank">app.z-api.io</a>.
-                                Conecte o WhatsApp escaneando o QR Code no painel da instância.
-                                Endpoint usado: <code>https://api.z-api.io/instances/{id}/token/{token}/send-text</code>
+                                💡 <?php echo wp_kses( __( 'Create your account at <a href="https://app.z-api.io" target="_blank">app.z-api.io</a>. Connect WhatsApp by scanning the QR Code. Endpoint: <code>https://api.z-api.io/instances/{id}/token/{token}/send-text</code>', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]],'code'=>[]] ); ?>
                             </div>
                         </div>
 
@@ -2911,33 +2875,31 @@ function mif_settings_page() {
                         <div id="mif-wa-evo" class="mif-smtp-box <?php echo (mif_get('wa_metodo')==='evolution'||mif_get('wa_metodo')==='') ? '' : 'hidden'; ?>" style="margin-top:12px;">
                             <div class="mif-row">
                                 <div class="mif-f">
-                                    <label for="wa_evo_url">URL da sua instância</label>
-                                    <input type="url" id="wa_evo_url" name="wa_evo_url" value="<?php echo $e('wa_evo_url'); ?>" placeholder="https://evo.seuservidor.com">
+                                    <label for="wa_evo_url"><?php esc_html_e( 'Instance URL', 'wp-bonjour-hi-forms' ); ?></label>
+                                    <input type="url" id="wa_evo_url" name="wa_evo_url" value="<?php echo $e('wa_evo_url'); ?>" placeholder="https://evo.yourserver.com">
                                 </div>
                                 <div class="mif-f">
-                                    <label for="wa_evo_key">API Key global</label>
+                                    <label for="wa_evo_key"><?php esc_html_e( 'Global API Key', 'wp-bonjour-hi-forms' ); ?></label>
                                     <input type="password" id="wa_evo_key" name="wa_evo_key" value="<?php echo $e('wa_evo_key'); ?>" placeholder="••••••••">
-                                    <span class="mif-hint">Definida no <code>.env</code> da Evolution API como <code>AUTHENTICATION_API_KEY</code></span>
+                                    <span class="mif-hint"><?php echo wp_kses( __( 'Set in Evolution API <code>.env</code> as <code>AUTHENTICATION_API_KEY</code>', 'wp-bonjour-hi-forms' ), ['code'=>[]] ); ?></span>
                                 </div>
                             </div>
                             <div class="mif-row single">
                                 <div class="mif-f">
-                                    <label for="wa_evo_instance">Nome da instância</label>
-                                    <input type="text" id="wa_evo_instance" name="wa_evo_instance" value="<?php echo $e('wa_evo_instance'); ?>" placeholder="minha-instancia">
-                                    <span class="mif-hint">Nome definido ao criar a instância. Endpoint: <code>{url}/message/sendText/{instancia}</code></span>
+                                    <label for="wa_evo_instance"><?php esc_html_e( 'Instance name', 'wp-bonjour-hi-forms' ); ?></label>
+                                    <input type="text" id="wa_evo_instance" name="wa_evo_instance" value="<?php echo $e('wa_evo_instance'); ?>" placeholder="my-instance">
+                                    <span class="mif-hint"><?php echo wp_kses( __( 'Name set when creating the instance. Endpoint: <code>{url}/message/sendText/{instance}</code>', 'wp-bonjour-hi-forms' ), ['code'=>[]] ); ?></span>
                                 </div>
                             </div>
                             <div class="mif-tip" style="margin-top:8px;">
-                                💡 <a href="https://doc.evolution-api.com" target="_blank">Evolution API</a> é open-source e self-hosted.
-                                Instale com Docker: <code>docker pull atendai/evolution-api</code>.
-                                Após instalar, crie uma instância e conecte o WhatsApp via QR Code.
+                                💡 <?php echo wp_kses( __( '<a href="https://doc.evolution-api.com" target="_blank">Evolution API</a> is open-source and self-hosted. Install with Docker: <code>docker pull atendai/evolution-api</code>.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]],'code'=>[]] ); ?>
                             </div>
                         </div>
 
                         <!-- Test button -->
                         <div style="margin-top:14px;">
                             <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=wp-bonjour-hi-forms&mif_test_wa=1'),'mif_test_wa'); ?>"
-                               class="mif-btn-test">💬 Enviar mensagem de teste no WhatsApp</a>
+                               class="mif-btn-test">💬 <?php esc_html_e( 'Send test message on WhatsApp', 'wp-bonjour-hi-forms' ); ?></a>
                         </div>
                     </div>
                 </div>
@@ -2948,19 +2910,18 @@ function mif_settings_page() {
             <!-- AI CHAT -->
             <div class="mif-card">
                 <div class="mif-card-head">
-                    <h2>🤖 Chat com IA — Atendimento Inicial</h2>
+                    <h2>🤖 <?php esc_html_e( 'AI Chat — First-Line Support', 'wp-bonjour-hi-forms' ); ?></h2>
                     <span class="mif-badge">Beta</span>
                 </div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:14px;">
-                        Adiciona um botão flutuante de chat com inteligência artificial para fazer um atendimento inicial,
-                        responder dúvidas e captar o lead automaticamente. Independente do botão de WhatsApp.
+                        <?php esc_html_e( 'Adds a floating AI chat button for initial support, answering questions and capturing leads automatically. Works independently from the WhatsApp button.', 'wp-bonjour-hi-forms' ); ?>
                     </p>
 
                     <div class="mif-row single">
                         <label class="mif-toggle">
                             <input type="checkbox" id="mif_ai_ativo" name="ai_chat_ativo" value="1" <?php checked(mif_get('ai_chat_ativo'),'1'); ?>>
-                            <span>Ativar Chat com IA no site</span>
+                            <span><?php esc_html_e( 'Enable AI Chat on site', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
 
@@ -2969,19 +2930,19 @@ function mif_settings_page() {
                         <!-- Provider selection -->
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="ai_provider">Provedor de IA</label>
+                                <label for="ai_provider"><?php esc_html_e( 'AI Provider', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_provider" name="ai_provider" onchange="mifToggleAiProvider(this.value)">
-                                    <option value="groq"       <?php selected(mif_get('ai_provider'),'groq');       ?>>🟢 Groq — Llama 3.3 70B (gratuito)</option>
-                                    <option value="cerebras"   <?php selected(mif_get('ai_provider'),'cerebras');   ?>>🟢 Cerebras — 1M tokens/dia (gratuito)</option>
-                                    <option value="gemini"     <?php selected(mif_get('ai_provider'),'gemini');     ?>>🟢 Google Gemini 2.5 Flash (gratuito)</option>
-                                    <option value="openrouter" <?php selected(mif_get('ai_provider'),'openrouter'); ?>>🟡 OpenRouter — modelos gratuitos e pagos</option>
-                                    <option value="openai"     <?php selected(mif_get('ai_provider'),'openai');     ?>>🔴 OpenAI — GPT-4o-mini (pago)</option>
-                                    <option value="anthropic"  <?php selected(mif_get('ai_provider'),'anthropic');  ?>>🔴 Anthropic — Claude Haiku (pago)</option>
+                                    <option value="groq"       <?php selected(mif_get('ai_provider'),'groq');       ?>><?php esc_html_e( '🟢 Groq — Llama 3.3 70B (free)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="cerebras"   <?php selected(mif_get('ai_provider'),'cerebras');   ?>><?php esc_html_e( '🟢 Cerebras — 1M tokens/day (free)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="gemini"     <?php selected(mif_get('ai_provider'),'gemini');     ?>><?php esc_html_e( '🟢 Google Gemini 2.5 Flash (free)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="openrouter" <?php selected(mif_get('ai_provider'),'openrouter'); ?>><?php esc_html_e( '🟡 OpenRouter — free and paid models', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="openai"     <?php selected(mif_get('ai_provider'),'openai');     ?>><?php esc_html_e( '🔴 OpenAI — GPT-4o-mini (paid)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="anthropic"  <?php selected(mif_get('ai_provider'),'anthropic');  ?>><?php esc_html_e( '🔴 Anthropic — Claude Haiku (paid)', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                             <div class="mif-f">
-                                <label for="ai_nome_bot">Nome do assistente</label>
-                                <input type="text" id="ai_nome_bot" name="ai_nome_bot" value="<?php echo $e('ai_nome_bot'); ?>" placeholder="Assistente Virtual">
+                                <label for="ai_nome_bot"><?php esc_html_e( 'Assistant name', 'wp-bonjour-hi-forms' ); ?></label>
+                                <input type="text" id="ai_nome_bot" name="ai_nome_bot" value="<?php echo $e('ai_nome_bot'); ?>" placeholder="<?php echo esc_attr__( 'Virtual Assistant', 'wp-bonjour-hi-forms' ); ?>">
                             </div>
                         </div>
 
@@ -2989,14 +2950,14 @@ function mif_settings_page() {
                         <!-- Groq -->
                         <div id="mif-ai-key-groq" class="mif-smtp-box <?php echo mif_get('ai_provider')==='groq' ? '' : 'hidden'; ?>" style="margin-top:10px;">
                             <div class="mif-f">
-                                <label for="ai_groq_key">Chave de API — Groq</label>
+                                <label for="ai_groq_key"><?php esc_html_e( 'API Key — Groq', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="password" id="ai_groq_key" name="ai_groq_key" value="<?php echo $e('ai_groq_key'); ?>" placeholder="gsk_••••••••">
-                                <span class="mif-hint">🟢 Gratuito. 30 RPM · 1.000 req/dia · 12K TPM. Crie em <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>.</span>
+                                <span class="mif-hint">🟢 <?php echo wp_kses( __( 'Free. 30 RPM · 1,000 req/day · 12K TPM. Create at <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]]] ); ?></span>
                             </div>
                             <div class="mif-f" style="margin-top:10px;">
-                                <label for="ai_model_groq">Modelo</label>
+                                <label for="ai_model_groq"><?php esc_html_e( 'Model', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_model_groq" name="ai_model_groq">
-                                    <option value="llama-3.3-70b-versatile" <?php selected(mif_get('ai_model_groq'),'llama-3.3-70b-versatile'); ?>>Llama 3.3 70B Versatile (recomendado)</option>
+                                    <option value="llama-3.3-70b-versatile" <?php selected(mif_get('ai_model_groq'),'llama-3.3-70b-versatile'); ?>><?php esc_html_e( 'Llama 3.3 70B Versatile (recommended)', 'wp-bonjour-hi-forms' ); ?></option>
                                     <option value="llama-4-scout-17b-16e-instruct" <?php selected(mif_get('ai_model_groq'),'llama-4-scout-17b-16e-instruct'); ?>>Llama 4 Scout 17B</option>
                                     <option value="qwen-qwq-32b" <?php selected(mif_get('ai_model_groq'),'qwen-qwq-32b'); ?>>Qwen QwQ 32B</option>
                                     <option value="gemma2-9b-it" <?php selected(mif_get('ai_model_groq'),'gemma2-9b-it'); ?>>Gemma 2 9B</option>
@@ -3006,14 +2967,14 @@ function mif_settings_page() {
                         <!-- Cerebras -->
                         <div id="mif-ai-key-cerebras" class="mif-smtp-box <?php echo mif_get('ai_provider')==='cerebras' ? '' : 'hidden'; ?>" style="margin-top:10px;">
                             <div class="mif-f">
-                                <label for="ai_cerebras_key">Chave de API — Cerebras</label>
+                                <label for="ai_cerebras_key"><?php esc_html_e( 'API Key — Cerebras', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="password" id="ai_cerebras_key" name="ai_cerebras_key" value="<?php echo $e('ai_cerebras_key'); ?>" placeholder="csk-••••••••">
-                                <span class="mif-hint">🟢 Gratuito. 1M tokens/dia · 30 RPM · context cap 8K no free tier. Crie em <a href="https://cloud.cerebras.ai" target="_blank">cloud.cerebras.ai</a>.</span>
+                                <span class="mif-hint">🟢 <?php echo wp_kses( __( 'Free. 1M tokens/day · 30 RPM · 8K context cap on free tier. Create at <a href="https://cloud.cerebras.ai" target="_blank">cloud.cerebras.ai</a>.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]]] ); ?></span>
                             </div>
                             <div class="mif-f" style="margin-top:10px;">
-                                <label for="ai_model_cerebras">Modelo</label>
+                                <label for="ai_model_cerebras"><?php esc_html_e( 'Model', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_model_cerebras" name="ai_model_cerebras">
-                                    <option value="llama-3.3-70b" <?php selected(mif_get('ai_model_cerebras'),'llama-3.3-70b'); ?>>Llama 3.3 70B (recomendado)</option>
+                                    <option value="llama-3.3-70b" <?php selected(mif_get('ai_model_cerebras'),'llama-3.3-70b'); ?>><?php esc_html_e( 'Llama 3.3 70B (recommended)', 'wp-bonjour-hi-forms' ); ?></option>
                                     <option value="qwen3-32b" <?php selected(mif_get('ai_model_cerebras'),'qwen3-32b'); ?>>Qwen3 32B</option>
                                 </select>
                             </div>
@@ -3021,99 +2982,98 @@ function mif_settings_page() {
                         <!-- Gemini -->
                         <div id="mif-ai-key-gemini" class="mif-smtp-box <?php echo mif_get('ai_provider')==='gemini' ? '' : 'hidden'; ?>" style="margin-top:10px;">
                             <div class="mif-f">
-                                <label for="ai_gemini_key">Chave de API — Google Gemini</label>
+                                <label for="ai_gemini_key"><?php esc_html_e( 'API Key — Google Gemini', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="password" id="ai_gemini_key" name="ai_gemini_key" value="<?php echo $e('ai_gemini_key'); ?>" placeholder="AIzaSy••••••••">
-                                <span class="mif-hint">🟢 Gratuito com uso comercial permitido. 1.500 RPD · 1M TPM. Crie em <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a>.</span>
+                                <span class="mif-hint">🟢 <?php echo wp_kses( __( 'Free with commercial use allowed. 1,500 RPD · 1M TPM. Create at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a>.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]]] ); ?></span>
                             </div>
                             <div class="mif-f" style="margin-top:10px;">
-                                <label for="ai_model_gemini">Modelo</label>
+                                <label for="ai_model_gemini"><?php esc_html_e( 'Model', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_model_gemini" name="ai_model_gemini">
-                                    <option value="gemini-2.5-flash" <?php selected(mif_get('ai_model_gemini'),'gemini-2.5-flash'); ?>>Gemini 2.5 Flash (recomendado)</option>
-                                    <option value="gemini-2.5-flash-lite" <?php selected(mif_get('ai_model_gemini'),'gemini-2.5-flash-lite'); ?>>Gemini 2.5 Flash-Lite (mais rápido)</option>
+                                    <option value="gemini-2.5-flash" <?php selected(mif_get('ai_model_gemini'),'gemini-2.5-flash'); ?>><?php esc_html_e( 'Gemini 2.5 Flash (recommended)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="gemini-2.5-flash-lite" <?php selected(mif_get('ai_model_gemini'),'gemini-2.5-flash-lite'); ?>><?php esc_html_e( 'Gemini 2.5 Flash-Lite (faster)', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                         </div>
                         <!-- OpenRouter -->
                         <div id="mif-ai-key-openrouter" class="mif-smtp-box <?php echo mif_get('ai_provider')==='openrouter' ? '' : 'hidden'; ?>" style="margin-top:10px;">
                             <div class="mif-f">
-                                <label for="ai_openrouter_key">Chave de API — OpenRouter</label>
+                                <label for="ai_openrouter_key"><?php esc_html_e( 'API Key — OpenRouter', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="password" id="ai_openrouter_key" name="ai_openrouter_key" value="<?php echo $e('ai_openrouter_key'); ?>" placeholder="sk-or-v1-••••••••">
-                                <span class="mif-hint">🟡 Modelos gratuitos: 20 RPM · 50 RPD sem créditos, 1.000 RPD com $10+ depositados. Crie em <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>.</span>
+                                <span class="mif-hint">🟡 <?php echo wp_kses( __( 'Free models: 20 RPM · 50 RPD without credits, 1,000 RPD with $10+ deposited. Create at <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]]] ); ?></span>
                             </div>
                             <div class="mif-f" style="margin-top:10px;">
-                                <label>Modelo gratuito disponível agora</label>
+                                <label><?php esc_html_e( 'Available free model', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_model_openrouter" name="ai_model_openrouter" style="width:100%;">
-                                    <option value="<?php echo esc_attr(mif_get('ai_model_openrouter')); ?>"><?php echo esc_html(mif_get('ai_model_openrouter') ?: '— clique em Atualizar modelos →'); ?></option>
+                                    <option value="<?php echo esc_attr(mif_get('ai_model_openrouter')); ?>"><?php echo esc_html(mif_get('ai_model_openrouter') ?: __( '— click Refresh models →', 'wp-bonjour-hi-forms' )); ?></option>
                                 </select>
-                                <button type="button" class="mif-btn-test" style="margin-top:6px;" onclick="mifLoadOpenRouterModels()">🔄 Atualizar modelos disponíveis</button>
+                                <button type="button" class="mif-btn-test" style="margin-top:6px;" onclick="mifLoadOpenRouterModels()">🔄 <?php esc_html_e( 'Refresh available models', 'wp-bonjour-hi-forms' ); ?></button>
                             </div>
                             <div class="mif-tip" style="margin-top:8px;">
-                                ⚠️ <strong>Atenção:</strong> o catálogo de modelos <code>:free</code> do OpenRouter muda sem aviso prévio. Clique em "Atualizar modelos disponíveis" periodicamente para verificar se o modelo escolhido ainda está disponível.
+                                ⚠️ <?php echo wp_kses( __( '<strong>Note:</strong> OpenRouter <code>:free</code> model catalog changes without prior notice. Click "Refresh available models" periodically to verify your selected model is still available.', 'wp-bonjour-hi-forms' ), ['strong'=>[],'code'=>[]] ); ?>
                             </div>
                         </div>
                         <!-- OpenAI -->
                         <div id="mif-ai-key-openai" class="mif-smtp-box <?php echo mif_get('ai_provider')==='openai' ? '' : 'hidden'; ?>" style="margin-top:10px;">
                             <div class="mif-f">
-                                <label for="ai_openai_key">Chave de API — OpenAI</label>
+                                <label for="ai_openai_key"><?php esc_html_e( 'API Key — OpenAI', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="password" id="ai_openai_key" name="ai_openai_key" value="<?php echo $e('ai_openai_key'); ?>" placeholder="sk-••••••••">
-                                <span class="mif-hint">🔴 Pago. ~$0,15/milhão de tokens. Crie em <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a>.</span>
+                                <span class="mif-hint">🔴 <?php echo wp_kses( __( 'Paid. ~$0.15/million tokens. Create at <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a>.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]]] ); ?></span>
                             </div>
                             <div class="mif-f" style="margin-top:10px;">
-                                <label for="ai_model_openai">Modelo</label>
+                                <label for="ai_model_openai"><?php esc_html_e( 'Model', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_model_openai" name="ai_model_openai">
-                                    <option value="gpt-4o-mini" <?php selected(mif_get('ai_model_openai'),'gpt-4o-mini'); ?>>GPT-4o Mini (recomendado, mais barato)</option>
-                                    <option value="gpt-4o"      <?php selected(mif_get('ai_model_openai'),'gpt-4o'); ?>>GPT-4o (mais capaz, mais caro)</option>
+                                    <option value="gpt-4o-mini" <?php selected(mif_get('ai_model_openai'),'gpt-4o-mini'); ?>><?php esc_html_e( 'GPT-4o Mini (recommended, cheaper)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="gpt-4o"      <?php selected(mif_get('ai_model_openai'),'gpt-4o'); ?>><?php esc_html_e( 'GPT-4o (more capable, higher cost)', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                         </div>
                         <!-- Anthropic -->
                         <div id="mif-ai-key-anthropic" class="mif-smtp-box <?php echo mif_get('ai_provider')==='anthropic' ? '' : 'hidden'; ?>" style="margin-top:10px;">
                             <div class="mif-f">
-                                <label for="ai_anthropic_key">Chave de API — Anthropic</label>
+                                <label for="ai_anthropic_key"><?php esc_html_e( 'API Key — Anthropic', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="password" id="ai_anthropic_key" name="ai_anthropic_key" value="<?php echo $e('ai_anthropic_key'); ?>" placeholder="sk-ant-••••••••">
-                                <span class="mif-hint">🔴 Pago. Claude Haiku é o mais econômico da Anthropic. Crie em <a href="https://console.anthropic.com/keys" target="_blank">console.anthropic.com/keys</a>.</span>
+                                <span class="mif-hint">🔴 <?php echo wp_kses( __( 'Paid. Claude Haiku is Anthropic\'s most economical model. Create at <a href="https://console.anthropic.com/keys" target="_blank">console.anthropic.com/keys</a>.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[],'target'=>[]]] ); ?></span>
                             </div>
                             <div class="mif-f" style="margin-top:10px;">
-                                <label for="ai_model_anthropic">Modelo</label>
+                                <label for="ai_model_anthropic"><?php esc_html_e( 'Model', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_model_anthropic" name="ai_model_anthropic">
-                                    <option value="claude-haiku-4-5"  <?php selected(mif_get('ai_model_anthropic'),'claude-haiku-4-5');  ?>>Claude Haiku 4.5 (rápido e econômico)</option>
-                                    <option value="claude-sonnet-4-6" <?php selected(mif_get('ai_model_anthropic'),'claude-sonnet-4-6'); ?>>Claude Sonnet 4.6 (mais capaz)</option>
+                                    <option value="claude-haiku-4-5"  <?php selected(mif_get('ai_model_anthropic'),'claude-haiku-4-5');  ?>><?php esc_html_e( 'Claude Haiku 4.5 (fast & economical)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="claude-sonnet-4-6" <?php selected(mif_get('ai_model_anthropic'),'claude-sonnet-4-6'); ?>><?php esc_html_e( 'Claude Sonnet 4.6 (more capable)', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                         </div>
 
-                        <!-- Training field -->
                         <!-- Advanced: temperature + max tokens -->
                         <div class="mif-row" style="margin-top:14px;">
                             <div class="mif-f">
-                                <label for="ai_temperature">Temperatura (<span id="ai_temp_val"><?php echo number_format((mif_get('ai_temperature')?:40)/100,2); ?></span>)</label>
+                                <label for="ai_temperature"><?php esc_html_e( 'Temperature', 'wp-bonjour-hi-forms' ); ?> (<span id="ai_temp_val"><?php echo number_format((mif_get('ai_temperature')?:40)/100,2); ?></span>)</label>
                                 <input type="range" id="ai_temperature" name="ai_temperature" min="0" max="100" step="5"
                                        value="<?php echo (int)(mif_get('ai_temperature') ?: 40); ?>"
                                        oninput="document.getElementById('ai_temp_val').textContent=(this.value/100).toFixed(2)"
                                        style="width:100%;accent-color:#0072ff;">
-                                <span class="mif-hint">0.00 = determinístico · 1.00 = criativo. Recomendado: 0.40 para atendimento.</span>
+                                <span class="mif-hint"><?php esc_html_e( '0.00 = deterministic · 1.00 = creative. Recommended: 0.40 for support.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                             <div class="mif-f">
-                                <label for="ai_max_tokens">Máx. tokens por resposta</label>
+                                <label for="ai_max_tokens"><?php esc_html_e( 'Max tokens per reply', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="number" id="ai_max_tokens" name="ai_max_tokens"
                                        value="<?php echo (int)(mif_get('ai_max_tokens') ?: 600); ?>"
                                        min="100" max="2000" step="50"
                                        style="border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 12px;width:100%;font-family:'Sora',sans-serif;">
-                                <span class="mif-hint">Padrão: 600. Respostas acima de 800 tokens raramente melhoram o atendimento e consomem mais do free tier.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Default: 600. Replies over 800 tokens rarely improve support and consume more free-tier quota.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
 
                         <div class="mif-row single" style="margin-top:14px;">
                             <div class="mif-f">
-                                <label for="ai_training">Treinamento do assistente (contexto e personalidade)</label>
+                                <label for="ai_training"><?php esc_html_e( 'Assistant training (context & personality)', 'wp-bonjour-hi-forms' ); ?></label>
                                 <textarea id="ai_training" name="ai_training" rows="5" style="width:100%;border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 12px;font-family:'Sora',sans-serif;font-size:.85rem;color:#1e2937;outline:none;resize:vertical;"><?php echo esc_textarea(mif_get('ai_training')); ?></textarea>
-                                <span class="mif-hint">Descreva sua empresa, produtos/serviços, tom de voz e o que o assistente deve ou não responder. Isso é enviado como contexto em toda conversa.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Describe your company, products/services, tone of voice, and what the assistant should or should not answer. Sent as context in every conversation.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
 
                         <div class="mif-row single">
                             <div class="mif-f">
-                                <label for="ai_msg_inicial">Mensagem inicial</label>
+                                <label for="ai_msg_inicial"><?php esc_html_e( 'Initial greeting', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="text" id="ai_msg_inicial" name="ai_msg_inicial" value="<?php echo $e('ai_msg_inicial'); ?>">
                             </div>
                         </div>
@@ -3121,38 +3081,38 @@ function mif_settings_page() {
                         <div class="mif-row">
                             <label class="mif-toggle">
                                 <input type="checkbox" name="ai_pedir_lead" value="1" <?php checked(mif_get('ai_pedir_lead'),'1'); ?>>
-                                <span>Pedir nome e e-mail durante a conversa (captação de lead)</span>
+                                <span><?php esc_html_e( 'Ask for name and email during chat (lead capture)', 'wp-bonjour-hi-forms' ); ?></span>
                             </label>
                             <label class="mif-toggle">
                                 <input type="checkbox" name="ai_oferecer_wa" value="1" <?php checked(mif_get('ai_oferecer_wa'),'1'); ?>>
-                                <span>Oferecer "Continuar no WhatsApp" (requer Botão Flutuante WhatsApp ativo abaixo)</span>
+                                <span><?php esc_html_e( 'Offer "Continue on WhatsApp" (requires WhatsApp Floating Button active below)', 'wp-bonjour-hi-forms' ); ?></span>
                             </label>
                         </div>
 
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label>Cor do balão</label>
+                                <label><?php esc_html_e( 'Bubble color', 'wp-bonjour-hi-forms' ); ?></label>
                                 <div class="mif-colorpair">
                                     <input type="color" class="mif-cp" data-target="fh_ai_cor" value="<?php echo esc_attr(mif_get('ai_bubble_cor') ?: '#7c3aed'); ?>">
                                     <input type="text" id="fh_ai_cor" class="mif-ch" name="ai_bubble_cor" value="<?php echo $e('ai_bubble_cor'); ?>" placeholder="#7c3aed" pattern="^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$">
                                 </div>
                             </div>
                             <div class="mif-f">
-                                <label for="ai_bubble_pos">Posição na tela</label>
+                                <label for="ai_bubble_pos"><?php esc_html_e( 'Screen position', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="ai_bubble_pos" name="ai_bubble_pos">
-                                    <option value="right" <?php selected(mif_get('ai_bubble_pos'),'right'); ?>>Direita</option>
-                                    <option value="left"  <?php selected(mif_get('ai_bubble_pos'),'left');  ?>>Esquerda</option>
+                                    <option value="right" <?php selected(mif_get('ai_bubble_pos'),'right'); ?>><?php esc_html_e( 'Right', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="left"  <?php selected(mif_get('ai_bubble_pos'),'left');  ?>><?php esc_html_e( 'Left', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="mif-tip" style="margin-top:10px;">
-                            💡 Os leads capturados pelo chat aparecem em <a href="<?php echo admin_url('admin.php?page=mif-leads'); ?>">Leads &amp; Newsletter</a> com origem "Chat IA".<br>
-                            💡 Se o Telegram ou WhatsApp de notificação estiverem ativos, você recebe um aviso a cada lead capturado pela IA.
+                            💡 <?php echo sprintf( wp_kses( __( 'Leads captured by chat appear under <a href="%s">Leads &amp; Newsletter</a> with source "AI Chat".', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[]]] ), esc_url(admin_url('admin.php?page=mif-leads')) ); ?><br>
+                            💡 <?php esc_html_e( 'If Telegram or WhatsApp notifications are active, you receive an alert for every AI-captured lead.', 'wp-bonjour-hi-forms' ); ?>
                         </div>
 
                         <div style="margin-top:12px;">
-                            <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=wp-bonjour-hi-forms&mif_test_ai=1'),'mif_test_ai'); ?>" class="mif-btn-test">🤖 Testar conexão com a IA</a>
+                            <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=wp-bonjour-hi-forms&mif_test_ai=1'),'mif_test_ai'); ?>" class="mif-btn-test">🤖 <?php esc_html_e( 'Test AI connection', 'wp-bonjour-hi-forms' ); ?></a>
                         </div>
                     </div>
                 </div>
@@ -3161,60 +3121,59 @@ function mif_settings_page() {
             <!-- WHATSAPP BUBBLE -->
             <div class="mif-card">
                 <div class="mif-card-head">
-                    <h2>💬 Botão Flutuante WhatsApp</h2>
-                    <span class="mif-badge">Front-end</span>
+                    <h2>💬 <?php esc_html_e( 'WhatsApp Floating Button', 'wp-bonjour-hi-forms' ); ?></h2>
+                    <span class="mif-badge"><?php esc_html_e( 'Front-end', 'wp-bonjour-hi-forms' ); ?></span>
                 </div>
                 <div class="mif-card-body">
                     <p style="font-size:.82rem;color:#64748b;margin-bottom:14px;">
-                        Exibe um botão verde flutuante no rodapé do site. Ao clicar, abre um mini-chat
-                        com opção de iniciar conversa no WhatsApp. Funciona em todos os dispositivos, sem API paga.
+                        <?php esc_html_e( 'Displays a floating green button at the bottom of your site. Clicking it opens a mini-chat with an option to start a WhatsApp conversation. Works on all devices, no paid API needed.', 'wp-bonjour-hi-forms' ); ?>
                     </p>
                     <div class="mif-row single">
                         <label class="mif-toggle">
                             <input type="checkbox" id="mif_bubble_ativo" name="wa_bubble_ativo" value="1" <?php checked(mif_get('wa_bubble_ativo'),'1'); ?>>
-                            <span>Exibir botão flutuante no site</span>
+                            <span><?php esc_html_e( 'Show floating button on site', 'wp-bonjour-hi-forms' ); ?></span>
                         </label>
                     </div>
                     <div id="mif-bubble-fields" class="<?php echo mif_get('wa_bubble_ativo')==='1' ? '' : 'hidden'; ?>" style="margin-top:14px;">
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="wa_bubble_numero">Número do WhatsApp</label>
+                                <label for="wa_bubble_numero"><?php esc_html_e( 'WhatsApp Number', 'wp-bonjour-hi-forms' ); ?></label>
                                 <input type="text" id="wa_bubble_numero" name="wa_bubble_numero" value="<?php echo $e('wa_bubble_numero'); ?>" placeholder="5551999990000">
-                                <span class="mif-hint">DDI + DDD + número, apenas dígitos.</span>
+                                <span class="mif-hint"><?php esc_html_e( 'Country code + area code + number, digits only.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                             <div class="mif-f">
-                                <label for="wa_bubble_msg">Mensagem pré-preenchida</label>
-                                <input type="text" id="wa_bubble_msg" name="wa_bubble_msg" value="<?php echo $e('wa_bubble_msg'); ?>" placeholder="Olá! Pode me ajudar?">
-                                <span class="mif-hint">Texto que aparece no campo de mensagem ao abrir o WhatsApp.</span>
-                            </div>
-                        </div>
-                        <div class="mif-row">
-                            <div class="mif-f">
-                                <label for="wa_bubble_nome">Nome do atendente</label>
-                                <input type="text" id="wa_bubble_nome" name="wa_bubble_nome" value="<?php echo $e('wa_bubble_nome'); ?>" placeholder="Ana Costa">
-                                <span class="mif-hint">Aparece no cabeçalho do mini-chat.</span>
-                            </div>
-                            <div class="mif-f">
-                                <label for="wa_bubble_cargo">Cargo / departamento</label>
-                                <input type="text" id="wa_bubble_cargo" name="wa_bubble_cargo" value="<?php echo $e('wa_bubble_cargo'); ?>" placeholder="Atendimento">
+                                <label for="wa_bubble_msg"><?php esc_html_e( 'Pre-filled message', 'wp-bonjour-hi-forms' ); ?></label>
+                                <input type="text" id="wa_bubble_msg" name="wa_bubble_msg" value="<?php echo $e('wa_bubble_msg'); ?>" placeholder="<?php echo esc_attr__( 'Hello! Can you help me?', 'wp-bonjour-hi-forms' ); ?>">
+                                <span class="mif-hint"><?php esc_html_e( 'Text pre-filled in the message box when opening WhatsApp.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                         </div>
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label for="wa_bubble_label">Rótulo do botão</label>
-                                <input type="text" id="wa_bubble_label" name="wa_bubble_label" value="<?php echo $e('wa_bubble_label'); ?>" placeholder="Fale conosco">
+                                <label for="wa_bubble_nome"><?php esc_html_e( 'Agent name', 'wp-bonjour-hi-forms' ); ?></label>
+                                <input type="text" id="wa_bubble_nome" name="wa_bubble_nome" value="<?php echo $e('wa_bubble_nome'); ?>" placeholder="Claire Tremblay">
+                                <span class="mif-hint"><?php esc_html_e( 'Shown in the mini-chat header.', 'wp-bonjour-hi-forms' ); ?></span>
                             </div>
                             <div class="mif-f">
-                                <label for="wa_bubble_pos">Posição na tela</label>
+                                <label for="wa_bubble_cargo"><?php esc_html_e( 'Role / department', 'wp-bonjour-hi-forms' ); ?></label>
+                                <input type="text" id="wa_bubble_cargo" name="wa_bubble_cargo" value="<?php echo $e('wa_bubble_cargo'); ?>" placeholder="<?php echo esc_attr__( 'Support', 'wp-bonjour-hi-forms' ); ?>">
+                            </div>
+                        </div>
+                        <div class="mif-row">
+                            <div class="mif-f">
+                                <label for="wa_bubble_label"><?php esc_html_e( 'Button label', 'wp-bonjour-hi-forms' ); ?></label>
+                                <input type="text" id="wa_bubble_label" name="wa_bubble_label" value="<?php echo $e('wa_bubble_label'); ?>" placeholder="<?php echo esc_attr__( 'Contact us', 'wp-bonjour-hi-forms' ); ?>">
+                            </div>
+                            <div class="mif-f">
+                                <label for="wa_bubble_pos"><?php esc_html_e( 'Screen position', 'wp-bonjour-hi-forms' ); ?></label>
                                 <select id="wa_bubble_pos" name="wa_bubble_pos">
-                                    <option value="right" <?php selected(mif_get('wa_bubble_pos'),'right'); ?>>Direita (padrão)</option>
-                                    <option value="left"  <?php selected(mif_get('wa_bubble_pos'),'left');  ?>>Esquerda</option>
+                                    <option value="right" <?php selected(mif_get('wa_bubble_pos'),'right'); ?>><?php esc_html_e( 'Right (default)', 'wp-bonjour-hi-forms' ); ?></option>
+                                    <option value="left"  <?php selected(mif_get('wa_bubble_pos'),'left');  ?>><?php esc_html_e( 'Left', 'wp-bonjour-hi-forms' ); ?></option>
                                 </select>
                             </div>
                         </div>
                         <div class="mif-row">
                             <div class="mif-f">
-                                <label>Cor do botão</label>
+                                <label><?php esc_html_e( 'Button color', 'wp-bonjour-hi-forms' ); ?></label>
                                 <div class="mif-colorpair">
                                     <input type="color"
                                            class="mif-cp"
@@ -3230,7 +3189,7 @@ function mif_settings_page() {
                                 </div>
                             </div>
                             <div class="mif-f">
-                                <label>Cor do texto/ícone</label>
+                                <label><?php esc_html_e( 'Text/icon color', 'wp-bonjour-hi-forms' ); ?></label>
                                 <div class="mif-colorpair">
                                     <input type="color"
                                            class="mif-cp"
@@ -3250,10 +3209,10 @@ function mif_settings_page() {
                 </div>
             </div>
 
-            <!-- AÇÕES -->
+            <!-- ACTIONS -->
             <div class="mif-actions">
-                <button type="submit" name="mif_save_settings" class="mif-btn-save">💾 Salvar Configurações</button>
-                <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=wp-bonjour-hi-forms&mif_test_mail=1'),'mif_test_mail'); ?>" class="mif-btn-test">📨 Enviar E-mail de Teste</a>
+                <button type="submit" name="mif_save_settings" class="mif-btn-save">💾 <?php esc_html_e( 'Save Settings', 'wp-bonjour-hi-forms' ); ?></button>
+                <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=wp-bonjour-hi-forms&mif_test_mail=1'),'mif_test_mail'); ?>" class="mif-btn-test">📨 <?php esc_html_e( 'Send Test Email', 'wp-bonjour-hi-forms' ); ?></a>
             </div>
         </form>
 
@@ -3301,7 +3260,7 @@ if ( ! function_exists( 'mif_handle_test_mail' ) ) {
 function mif_handle_test_mail() {
     if ( ! isset($_GET['mif_test_mail']) || ! current_user_can('manage_options') || ! check_admin_referer('mif_test_mail') ) return;
     $dest = mif_get('email_destino');
-    $ok   = wp_mail( $dest, '📨 Teste – WP Bonjour Hi Forms', "Este é um e-mail de teste.\n\nSe recebeu, o envio está funcionando!\n\n— Fernando Scherer" );
+    $ok   = wp_mail( $dest, __( '📨 Test – WP Bonjour Hi Forms', 'wp-bonjour-hi-forms' ), __( "This is a test email.\n\nIf you received it, email delivery is working!\n\n— Fernando Scherer", 'wp-bonjour-hi-forms' ) );
     if ($ok) echo "<div class=\"mif-notice ok\">" . sprintf( esc_html__( '📨 Test email sent to %s. Check your inbox (and spam folder).', 'wp-bonjour-hi-forms' ), "<strong>" . esc_html($dest) . "</strong>" ) . "</div>";
     else     echo "<div class=\"mif-notice err\">" . esc_html__( '❌ Failed to send the test email. Check your SMTP settings and try again.', 'wp-bonjour-hi-forms' ) . "</div>";
 }
@@ -3585,31 +3544,31 @@ function mif_leads_page() {
         .mif-modal h3{margin:0 0 10px;font-size:1rem;} .mif-modal p{font-size:.875rem;color:#64748b;margin:0 0 18px;}
     </style>
     <div id="mif-leads">
-        <h1>Leads &amp; Newsletter</h1>
+        <h1><?php esc_html_e( 'Leads & Newsletter', 'wp-bonjour-hi-forms' ); ?></h1>
         <div class="mif-kpi-grid">
-            <div class="mif-kpi"><div class="num"><?php echo number_format($total_all); ?></div><div class="lbl">Total de leads</div></div>
-            <div class="mif-kpi"><div class="num" style="color:#10b981;"><?php echo number_format($total_active); ?></div><div class="lbl">Ativos (inscritos)</div></div>
-            <div class="mif-kpi"><div class="num" style="color:#f59e0b;"><?php echo number_format($total_all - $total_active); ?></div><div class="lbl">Descadastrados</div></div>
+            <div class="mif-kpi"><div class="num"><?php echo number_format($total_all); ?></div><div class="lbl"><?php esc_html_e( 'Total leads', 'wp-bonjour-hi-forms' ); ?></div></div>
+            <div class="mif-kpi"><div class="num" style="color:#10b981;"><?php echo number_format($total_active); ?></div><div class="lbl"><?php esc_html_e( 'Active (subscribed)', 'wp-bonjour-hi-forms' ); ?></div></div>
+            <div class="mif-kpi"><div class="num" style="color:#f59e0b;"><?php echo number_format($total_all - $total_active); ?></div><div class="lbl"><?php esc_html_e( 'Unsubscribed', 'wp-bonjour-hi-forms' ); ?></div></div>
         </div>
         <form method="get"><input type="hidden" name="page" value="mif-leads">
         <div class="mif-filter-bar">
-            <label>Status<select name="mif_status"><option value="">Todos</option><option value="active" <?php selected($f_status,'active'); ?>>Ativo</option><option value="unsubscribed" <?php selected($f_status,'unsubscribed'); ?>>Descadastrado</option></select></label>
-            <?php if($all_forms): ?><label>Formulário<select name="mif_fid"><option value="0">Todos</option><?php foreach($all_forms as $f) echo '<option value="'.(int)$f->id.'" '.selected($f_fid,$f->id,false).'>'.esc_html($f->nome).'</option>'; ?></select></label><?php endif; ?>
-            <label>Buscar<input type="text" name="mif_busca" value="<?php echo esc_attr($f_busca); ?>" placeholder="Nome ou e-mail…"></label>
-            <button type="submit" class="mif-filter-btn">Filtrar</button>
-            <a href="<?php echo admin_url('admin.php?page=mif-leads'); ?>" style="color:#64748b;font-size:.83rem;align-self:center;">Limpar</a>
+            <label><?php esc_html_e( 'Status', 'wp-bonjour-hi-forms' ); ?><select name="mif_status"><option value=""><?php esc_html_e( 'All', 'wp-bonjour-hi-forms' ); ?></option><option value="active" <?php selected($f_status,'active'); ?>><?php esc_html_e( 'Active', 'wp-bonjour-hi-forms' ); ?></option><option value="unsubscribed" <?php selected($f_status,'unsubscribed'); ?>><?php esc_html_e( 'Unsubscribed', 'wp-bonjour-hi-forms' ); ?></option></select></label>
+            <?php if($all_forms): ?><label><?php esc_html_e( 'Form', 'wp-bonjour-hi-forms' ); ?><select name="mif_fid"><option value="0"><?php esc_html_e( 'All', 'wp-bonjour-hi-forms' ); ?></option><?php foreach($all_forms as $f) echo '<option value="'.(int)$f->id.'" '.selected($f_fid,$f->id,false).'>'.esc_html($f->nome).'</option>'; ?></select></label><?php endif; ?>
+            <label><?php esc_html_e( 'Search', 'wp-bonjour-hi-forms' ); ?><input type="text" name="mif_busca" value="<?php echo esc_attr($f_busca); ?>" placeholder="<?php echo esc_attr__( 'Name or email…', 'wp-bonjour-hi-forms' ); ?>"></label>
+            <button type="submit" class="mif-filter-btn"><?php esc_html_e( 'Filter', 'wp-bonjour-hi-forms' ); ?></button>
+            <a href="<?php echo admin_url('admin.php?page=mif-leads'); ?>" style="color:#64748b;font-size:.83rem;align-self:center;"><?php esc_html_e( 'Clear', 'wp-bonjour-hi-forms' ); ?></a>
         </div></form>
         <div class="mif-actions-bar">
-            <span style="font-size:.82rem;color:#64748b;"><?php echo number_format($total); ?> lead<?php echo $total!==1?'s':''; ?></span>
+            <span style="font-size:.82rem;color:#64748b;"><?php echo sprintf( esc_html( _n( '%s lead', '%s leads', $total, 'wp-bonjour-hi-forms' ) ), number_format($total) ); ?></span>
             <div style="display:flex;gap:8px;">
-                <a href="<?php echo esc_url($export_url); ?>" class="mif-export-btn">⬇️ Exportar CSV</a>
-                <button type="button" class="mif-del-all-btn" onclick="document.getElementById('mif-modal-leads').classList.add('open')">🗑️ Apagar tudo</button>
+                <a href="<?php echo esc_url($export_url); ?>" class="mif-export-btn">⬇️ <?php esc_html_e( 'Export CSV', 'wp-bonjour-hi-forms' ); ?></a>
+                <button type="button" class="mif-del-all-btn" onclick="document.getElementById('mif-modal-leads').classList.add('open')">🗑️ <?php esc_html_e( 'Delete all', 'wp-bonjour-hi-forms' ); ?></button>
             </div>
         </div>
         <div class="mif-table-wrap">
-            <?php if(empty($rows)): ?><p style="text-align:center;padding:40px;color:#94a3b8;">Nenhum lead encontrado.</p>
+            <?php if(empty($rows)): ?><p style="text-align:center;padding:40px;color:#94a3b8;"><?php esc_html_e( 'No leads found.', 'wp-bonjour-hi-forms' ); ?></p>
             <?php else: ?>
-            <table><thead><tr><th>#</th><th>Data</th><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Formulário</th><th>Status</th><th>Origem</th><th></th></tr></thead>
+            <table><thead><tr><th>#</th><th><?php esc_html_e( 'Date', 'wp-bonjour-hi-forms' ); ?></th><th><?php esc_html_e( 'Name', 'wp-bonjour-hi-forms' ); ?></th><th><?php esc_html_e( 'Email', 'wp-bonjour-hi-forms' ); ?></th><th><?php esc_html_e( 'Phone', 'wp-bonjour-hi-forms' ); ?></th><th><?php esc_html_e( 'Form', 'wp-bonjour-hi-forms' ); ?></th><th><?php esc_html_e( 'Status', 'wp-bonjour-hi-forms' ); ?></th><th><?php esc_html_e( 'Source', 'wp-bonjour-hi-forms' ); ?></th><th></th></tr></thead>
             <tbody><?php foreach($rows as $r):
                 $del_url = wp_nonce_url(add_query_arg(['page'=>'mif-leads','mif_del_lead'=>$r->id],admin_url('admin.php')),'mif_del_lead');
             ?><tr>
@@ -3621,7 +3580,7 @@ function mif_leads_page() {
                 <td style="font-size:.75rem;"><?php echo esc_html($r->form_nome ?? '—'); ?></td>
                 <td><span class="mif-pill <?php echo esc_attr($r->status); ?>"><?php echo esc_html($r->status); ?></span></td>
                 <td style="color:#94a3b8;font-size:.72rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><?php echo esc_html($r->origem); ?></td>
-                <td><a href="<?php echo esc_url($del_url); ?>" class="mif-del-link" onclick="return confirm('Remover este lead?')">✕</a></td>
+                <td><a href="<?php echo esc_url($del_url); ?>" class="mif-del-link" onclick="return confirm('<?php echo esc_js( __( 'Remove this lead?', 'wp-bonjour-hi-forms' ) ); ?>')">✕</a></td>
             </tr><?php endforeach; ?></tbody></table>
             <?php if(ceil($total/$per)>1): ?>
             <div class="mif-pagination"><?php
@@ -3634,11 +3593,11 @@ function mif_leads_page() {
             <?php endif; ?>
         </div>
         <div class="mif-modal-overlay" id="mif-modal-leads" onclick="if(event.target===this)this.classList.remove('open')">
-            <div class="mif-modal"><h3>⚠️ Apagar todos os leads?</h3>
-            <p>Esta ação é irreversível. Todos os <?php echo number_format($total_all); ?> leads serão removidos.</p>
+            <div class="mif-modal"><h3>⚠️ <?php esc_html_e( 'Delete all leads?', 'wp-bonjour-hi-forms' ); ?></h3>
+            <p><?php echo sprintf( esc_html__( 'This action is irreversible. All %s leads will be removed.', 'wp-bonjour-hi-forms' ), number_format($total_all) ); ?></p>
             <form method="post" style="display:flex;gap:10px;"><?php wp_nonce_field('mif_del_all_leads'); ?>
-                <button type="submit" name="mif_del_all_leads" style="background:#ef4444;color:#fff;border:none;padding:9px 20px;border-radius:7px;font-family:'Sora',sans-serif;font-weight:700;cursor:pointer;">Sim, apagar</button>
-                <button type="button" onclick="document.getElementById('mif-modal-leads').classList.remove('open')" style="background:#f1f5f9;border:none;padding:9px 18px;border-radius:7px;cursor:pointer;font-family:'Sora',sans-serif;">Cancelar</button>
+                <button type="submit" name="mif_del_all_leads" style="background:#ef4444;color:#fff;border:none;padding:9px 20px;border-radius:7px;font-family:'Sora',sans-serif;font-weight:700;cursor:pointer;"><?php esc_html_e( 'Yes, delete', 'wp-bonjour-hi-forms' ); ?></button>
+                <button type="button" onclick="document.getElementById('mif-modal-leads').classList.remove('open')" style="background:#f1f5f9;border:none;padding:9px 18px;border-radius:7px;cursor:pointer;font-family:'Sora',sans-serif;"><?php esc_html_e( 'Cancel', 'wp-bonjour-hi-forms' ); ?></button>
             </form></div>
         </div>
     </div>
@@ -3718,20 +3677,20 @@ add_action( 'admin_footer', function() {
 
         function getFieldDef(type) {
             var defs = {
-                text:     { label:'Texto',              placeholder:'Digite aqui…' },
-                email:    { label:'E-mail',             placeholder:'seu@email.com' },
-                tel:      { label:'Telefone',           placeholder:'(51) 90000-0000' },
-                textarea: { label:'Mensagem',           placeholder:'Escreva aqui…' },
-                select:   { label:'Assunto',            options:"Opção 1\nOpção 2\nOpção 3" },
-                radio:    { label:'Escolha uma opção',  options:"Opção 1\nOpção 2" },
-                checkbox: { label:'Opções',             options:"Opção 1\nOpção 2" },
-                number:   { label:'Número',             placeholder:'0', min:'', max:'' },
-                date:     { label:'Data' },
-                file:     { label:'Arquivo',            accept:'', max_size:5 },
-                stars:    { label:'Avaliação' },
-                lgpd:     { label:'Aceite LGPD',        lgpd_text:'Concordo com a <a href="#" target="_blank">Política de Privacidade</a>' }
+                text:     { label:'<?php echo esc_js( __( 'Text', 'wp-bonjour-hi-forms' ) ); ?>',              placeholder:'<?php echo esc_js( __( 'Type here…', 'wp-bonjour-hi-forms' ) ); ?>' },
+                email:    { label:'<?php echo esc_js( __( 'Email', 'wp-bonjour-hi-forms' ) ); ?>',             placeholder:'<?php echo esc_js( __( 'your@email.com', 'wp-bonjour-hi-forms' ) ); ?>' },
+                tel:      { label:'<?php echo esc_js( __( 'Phone', 'wp-bonjour-hi-forms' ) ); ?>',             placeholder:'<?php echo esc_js( __( '(51) 90000-0000', 'wp-bonjour-hi-forms' ) ); ?>' },
+                textarea: { label:'<?php echo esc_js( __( 'Message', 'wp-bonjour-hi-forms' ) ); ?>',           placeholder:'<?php echo esc_js( __( 'Write here…', 'wp-bonjour-hi-forms' ) ); ?>' },
+                select:   { label:'<?php echo esc_js( __( 'Subject', 'wp-bonjour-hi-forms' ) ); ?>',           options:"<?php echo esc_js( __( "Option 1\nOption 2\nOption 3", 'wp-bonjour-hi-forms' ) ); ?>" },
+                radio:    { label:'<?php echo esc_js( __( 'Choose an option', 'wp-bonjour-hi-forms' ) ); ?>',  options:"<?php echo esc_js( __( "Option 1\nOption 2", 'wp-bonjour-hi-forms' ) ); ?>" },
+                checkbox: { label:'<?php echo esc_js( __( 'Options', 'wp-bonjour-hi-forms' ) ); ?>',           options:"<?php echo esc_js( __( "Option 1\nOption 2", 'wp-bonjour-hi-forms' ) ); ?>" },
+                number:   { label:'<?php echo esc_js( __( 'Number', 'wp-bonjour-hi-forms' ) ); ?>',            placeholder:'0', min:'', max:'' },
+                date:     { label:'<?php echo esc_js( __( 'Date', 'wp-bonjour-hi-forms' ) ); ?>' },
+                file:     { label:'<?php echo esc_js( __( 'File', 'wp-bonjour-hi-forms' ) ); ?>',            accept:'', max_size:5 },
+                stars:    { label:'<?php echo esc_js( __( 'Rating', 'wp-bonjour-hi-forms' ) ); ?>' },
+                lgpd:     { label:'<?php echo esc_js( __( 'Privacy consent', 'wp-bonjour-hi-forms' ) ); ?>',   lgpd_text:'<?php echo esc_js( __( 'I agree to the <a href="#" target="_blank">Privacy Policy</a>', 'wp-bonjour-hi-forms' ) ); ?>' }
             };
-            return defs[type] || { label:'Campo' };
+            return defs[type] || { label:'<?php echo esc_js( __( 'Field', 'wp-bonjour-hi-forms' ) ); ?>' };
         }
 
         function syncFieldData(el) {
@@ -3845,7 +3804,7 @@ add_action( 'admin_footer', function() {
         /* ── Render a field card ────────────────────────────────── */
         function renderField(d) {
             var icons  = {text:'✏️',email:'📧',tel:'📞',textarea:'📝',select:'🔽',radio:'🔘',checkbox:'☑️',number:'🔢',date:'📅',file:'📎',stars:'⭐',lgpd:'🔒'};
-            var labels = {text:'Texto',email:'E-mail',tel:'Telefone',textarea:'Texto longo',select:'Select',radio:'Radio',checkbox:'Checkbox',number:'Número',date:'Data',file:'Arquivo',stars:'Avaliação',lgpd:'Aceite LGPD'};
+            var labels = {text:'<?php echo esc_js( __( 'Text', 'wp-bonjour-hi-forms' ) ); ?>',email:'<?php echo esc_js( __( 'Email', 'wp-bonjour-hi-forms' ) ); ?>',tel:'<?php echo esc_js( __( 'Phone', 'wp-bonjour-hi-forms' ) ); ?>',textarea:'<?php echo esc_js( __( 'Long text', 'wp-bonjour-hi-forms' ) ); ?>',select:'Select',radio:'Radio',checkbox:'Checkbox',number:'<?php echo esc_js( __( 'Number', 'wp-bonjour-hi-forms' ) ); ?>',date:'<?php echo esc_js( __( 'Date', 'wp-bonjour-hi-forms' ) ); ?>',file:'<?php echo esc_js( __( 'File', 'wp-bonjour-hi-forms' ) ); ?>',stars:'<?php echo esc_js( __( 'Rating', 'wp-bonjour-hi-forms' ) ); ?>',lgpd:'<?php echo esc_js( __( 'Privacy consent', 'wp-bonjour-hi-forms' ) ); ?>'};
 
             var el      = document.createElement('div');
             el.className= 'mif-field-item';
@@ -3853,40 +3812,40 @@ add_action( 'admin_footer', function() {
 
             var extra = '';
             if (['select','radio','checkbox'].includes(d.type)) {
-                extra += '<div class="mif-field-inputs single"><label>Opções (uma por linha)'
+                extra += '<div class="mif-field-inputs single"><label><?php echo esc_js( __( 'Options (one per line)', 'wp-bonjour-hi-forms' ) ); ?>'
                     + '<textarea data-key="options" rows="3">' + esc(d.options||'') + '</textarea></label></div>';
             }
             if (d.type === 'file') {
                 extra += '<div class="mif-field-inputs">'
-                    + '<label>Tipos aceitos (ex: .pdf,.jpg)<input type="text" data-key="accept" value="'+esc(d.accept||'')+'"></label>'
-                    + '<label>Tamanho máx (MB)<input type="number" data-key="max_size" value="'+(d.max_size||5)+'" min="1" max="50"></label>'
+                    + '<label><?php echo esc_js( __( 'Accepted types (e.g. .pdf,.jpg)', 'wp-bonjour-hi-forms' ) ); ?><input type="text" data-key="accept" value="'+esc(d.accept||'')+'"></label>'
+                    + '<label><?php echo esc_js( __( 'Max size (MB)', 'wp-bonjour-hi-forms' ) ); ?><input type="number" data-key="max_size" value="'+(d.max_size||5)+'" min="1" max="50"></label>'
                     + '</div>';
             }
             if (d.type === 'number') {
                 extra += '<div class="mif-field-inputs">'
-                    + '<label>Mínimo<input type="text" data-key="min" value="'+esc(d.min||'')+'"></label>'
-                    + '<label>Máximo<input type="text" data-key="max" value="'+esc(d.max||'')+'"></label>'
+                    + '<label><?php echo esc_js( __( 'Min', 'wp-bonjour-hi-forms' ) ); ?><input type="text" data-key="min" value="'+esc(d.min||'')+'"></label>'
+                    + '<label><?php echo esc_js( __( 'Max', 'wp-bonjour-hi-forms' ) ); ?><input type="text" data-key="max" value="'+esc(d.max||'')+'"></label>'
                     + '</div>';
             }
             if (d.type === 'lgpd') {
-                extra += '<div class="mif-field-inputs single"><label>Texto (HTML permitido)'
+                extra += '<div class="mif-field-inputs single"><label><?php echo esc_js( __( 'Text (HTML allowed)', 'wp-bonjour-hi-forms' ) ); ?>'
                     + '<textarea data-key="lgpd_text">' + esc(d.lgpd_text||'') + '</textarea></label></div>';
             }
 
             var hasPlaceholder = ['text','email','tel','textarea','number'].includes(d.type);
 
             el.innerHTML =
-                '<span class="mif-field-handle" title="Segurar e arrastar para reordenar">⠿</span>'
+                '<span class="mif-field-handle" title="<?php echo esc_js( __( 'Drag to reorder', 'wp-bonjour-hi-forms' ) ); ?>">⠿</span>'
                 + '<div class="mif-field-body">'
                 +   '<span class="mif-field-tag">' + (icons[d.type]||'📋') + ' ' + (labels[d.type]||d.type) + '</span>'
                 +   '<div class="mif-field-inputs">'
-                +     '<label>Label<input type="text" data-key="label" value="'+esc(d.label||'')+'"></label>'
-                +     (hasPlaceholder ? '<label>Placeholder<input type="text" data-key="placeholder" value="'+esc(d.placeholder||'')+'"></label>' : '')
+                +     '<label><?php echo esc_js( __( 'Label', 'wp-bonjour-hi-forms' ) ); ?><input type="text" data-key="label" value="'+esc(d.label||'')+'"></label>'
+                +     (hasPlaceholder ? '<label><?php echo esc_js( __( 'Placeholder', 'wp-bonjour-hi-forms' ) ); ?><input type="text" data-key="placeholder" value="'+esc(d.placeholder||'')+'"></label>' : '')
                 +   '</div>'
                 +   extra
-                +   (d.type !== 'lgpd' ? '<label class="mif-req-toggle"><input type="checkbox" data-key="required"'+(d.required?' checked':'')+'>  Campo obrigatório</label>' : '')
+                +   (d.type !== 'lgpd' ? '<label class="mif-req-toggle"><input type="checkbox" data-key="required"'+(d.required?' checked':'')+'>  <?php echo esc_js( __( 'Required field', 'wp-bonjour-hi-forms' ) ); ?></label>' : '')
                 + '</div>'
-                + '<button type="button" class="mif-field-del" title="Remover campo">✕</button>';
+                + '<button type="button" class="mif-field-del" title="<?php echo esc_js( __( 'Remove field', 'wp-bonjour-hi-forms' ) ); ?>">✕</button>';
 
             /* Input sync */
             el.querySelectorAll('[data-key]').forEach(function(inp){
@@ -4109,59 +4068,59 @@ function mif_render_dashboard_widget() {
     </style>
     <div class="mif-dw-wrap">
         <div class="mif-dw-tabs">
-            <a href="<?php echo esc_url(add_query_arg('mif_dw_period','7')); ?>#mif_dashboard_widget" class="mif-dw-tab <?php echo $period==='7'?'active':''; ?>">7 dias</a>
-            <a href="<?php echo esc_url(add_query_arg('mif_dw_period','30')); ?>#mif_dashboard_widget" class="mif-dw-tab <?php echo $period==='30'?'active':''; ?>">30 dias</a>
+            <a href="<?php echo esc_url(add_query_arg('mif_dw_period','7')); ?>#mif_dashboard_widget" class="mif-dw-tab <?php echo $period==='7'?'active':''; ?>"><?php esc_html_e( '7 days', 'wp-bonjour-hi-forms' ); ?></a>
+            <a href="<?php echo esc_url(add_query_arg('mif_dw_period','30')); ?>#mif_dashboard_widget" class="mif-dw-tab <?php echo $period==='30'?'active':''; ?>"><?php esc_html_e( '30 days', 'wp-bonjour-hi-forms' ); ?></a>
         </div>
 
         <?php if ( $total_all === 0 ): ?>
-            <div class="mif-dw-empty">Nenhuma mensagem recebida ainda.<br>Adicione um formulário com <code>[formulario_contato]</code>.</div>
+            <div class="mif-dw-empty"><?php echo wp_kses( __( 'No messages received yet.<br>Add a form using <code>[formulario_contato]</code>.', 'wp-bonjour-hi-forms' ), ['br'=>[],'code'=>[]] ); ?></div>
         <?php else: ?>
         <div class="mif-dw-kpis">
             <div class="mif-dw-kpi">
                 <div class="num"><?php echo number_format($total); ?></div>
-                <div class="lbl">Mensagens (<?php echo $period; ?>d)</div>
+                <div class="lbl"><?php echo sprintf( esc_html__( 'Messages (%sd)', 'wp-bonjour-hi-forms' ), $period ); ?></div>
             </div>
             <div class="mif-dw-kpi">
                 <div class="num green"><?php echo number_format($sent); ?></div>
-                <div class="lbl">Respondíveis</div>
+                <div class="lbl"><?php esc_html_e( 'Deliverable', 'wp-bonjour-hi-forms' ); ?></div>
             </div>
             <div class="mif-dw-kpi">
                 <div class="num amber"><?php echo number_format($spam); ?></div>
-                <div class="lbl">Spam bloqueado</div>
+                <div class="lbl"><?php esc_html_e( 'Spam blocked', 'wp-bonjour-hi-forms' ); ?></div>
             </div>
             <div class="mif-dw-kpi">
                 <div class="num gray"><?php echo number_format($today); ?></div>
-                <div class="lbl">Hoje</div>
+                <div class="lbl"><?php esc_html_e( 'Today', 'wp-bonjour-hi-forms' ); ?></div>
             </div>
         </div>
 
         <?php if ( $trend !== null ): ?>
         <div class="mif-dw-trend">
             <?php if ( $trend > 0 ): ?>
-                <span class="up">▲ <?php echo abs($trend); ?>%</span> vs. <?php echo $period; ?> dias anteriores
+                <span class="up">▲ <?php echo abs($trend); ?>%</span> <?php echo sprintf( esc_html__( 'vs. previous %s days', 'wp-bonjour-hi-forms' ), $period ); ?>
             <?php elseif ( $trend < 0 ): ?>
-                <span class="down">▼ <?php echo abs($trend); ?>%</span> vs. <?php echo $period; ?> dias anteriores
+                <span class="down">▼ <?php echo abs($trend); ?>%</span> <?php echo sprintf( esc_html__( 'vs. previous %s days', 'wp-bonjour-hi-forms' ), $period ); ?>
             <?php else: ?>
-                Estável vs. período anterior
+                <?php esc_html_e( 'Steady vs. previous period', 'wp-bonjour-hi-forms' ); ?>
             <?php endif; ?>
         </div>
         <?php endif; ?>
 
         <?php if ( $visitor_count !== null ): ?>
         <div class="mif-dw-trend" style="padding-top:0;">
-            👥 <strong><?php echo number_format($visitor_count); ?></strong> visitantes (<?php echo esc_html($visitor_label); ?>)
+            👥 <strong><?php echo number_format($visitor_count); ?></strong> <?php esc_html_e( 'visitors', 'wp-bonjour-hi-forms' ); ?> (<?php echo esc_html($visitor_label); ?>)
         </div>
         <?php elseif ( $visitor_label ): ?>
-        <div class="mif-dw-visitor-note">📊 <?php echo esc_html($visitor_label); ?> detectado — dados de visitantes não disponíveis nesta consulta.</div>
+        <div class="mif-dw-visitor-note">📊 <?php echo sprintf( esc_html__( '%s detected — visitor data unavailable in this query.', 'wp-bonjour-hi-forms' ), esc_html($visitor_label) ); ?></div>
         <?php else: ?>
-        <div class="mif-dw-visitor-note">💡 Instale o <a href="<?php echo esc_url(admin_url('plugin-install.php?s=wp-statistics&tab=search&type=term')); ?>">WP Statistics</a> (gratuito) para ver visitantes aqui.</div>
+        <div class="mif-dw-visitor-note">💡 <?php echo sprintf( wp_kses( __( 'Install <a href="%s">WP Statistics</a> (free) to see visitors here.', 'wp-bonjour-hi-forms' ), ['a'=>['href'=>[]]] ), esc_url(admin_url('plugin-install.php?s=wp-statistics&tab=search&type=term')) ); ?></div>
         <?php endif; ?>
 
         <?php endif; ?>
 
         <div class="mif-dw-actions">
-            <a href="<?php echo esc_url($logs_url); ?>" class="mif-dw-btn primary">📋 Ver mensagens</a>
-            <a href="<?php echo esc_url($reports_url); ?>" class="mif-dw-btn secondary">📊 Relatórios</a>
+            <a href="<?php echo esc_url($logs_url); ?>" class="mif-dw-btn primary">📋 <?php esc_html_e( 'View messages', 'wp-bonjour-hi-forms' ); ?></a>
+            <a href="<?php echo esc_url($reports_url); ?>" class="mif-dw-btn secondary">📊 <?php esc_html_e( 'Reports', 'wp-bonjour-hi-forms' ); ?></a>
         </div>
     </div>
     <?php
@@ -4172,7 +4131,7 @@ function mif_render_dashboard_widget() {
 if ( ! function_exists( 'mif_dashboard_widget_config' ) ) {
 function mif_dashboard_widget_config() {
     // Reserved for future per-widget settings (kept minimal per WP dashboard widget API)
-    echo '<p style="font-size:12px;color:#64748b;">Exibe o total de mensagens recebidas pelos formulários e link rápido para os logs. Use as abas acima para alternar entre 7 e 30 dias.</p>';
+    echo '<p style="font-size:12px;color:#64748b;">' . esc_html__( 'Displays total messages received by forms and quick links to logs. Use the tabs above to switch between 7 and 30 days.', 'wp-bonjour-hi-forms' ) . '</p>';
 }
 }
 
@@ -4279,11 +4238,11 @@ function mif_render_digest_email( array $d ) {
     $trend_html = '';
     if ( $d['trend'] !== null ) {
         if ( $d['trend'] > 0 ) {
-            $trend_html = '<span style="color:#059669;font-weight:600;">▲ ' . abs($d['trend']) . '% vs período anterior</span>';
+            $trend_html = '<span style="color:#059669;font-weight:600;">▲ ' . sprintf( esc_html__( '%s%% vs previous period', 'wp-bonjour-hi-forms' ), abs($d['trend']) ) . '</span>';
         } elseif ( $d['trend'] < 0 ) {
-            $trend_html = '<span style="color:#dc2626;font-weight:600;">▼ ' . abs($d['trend']) . '% vs período anterior</span>';
+            $trend_html = '<span style="color:#dc2626;font-weight:600;">▼ ' . sprintf( esc_html__( '%s%% vs previous period', 'wp-bonjour-hi-forms' ), abs($d['trend']) ) . '</span>';
         } else {
-            $trend_html = '<span style="color:#6b7280;">= estável</span>';
+            $trend_html = '<span style="color:#6b7280;">= ' . esc_html__( 'steady', 'wp-bonjour-hi-forms' ) . '</span>';
         }
     }
 
@@ -4291,7 +4250,7 @@ function mif_render_digest_email( array $d ) {
     $form_rows = '';
     if ( ! empty($d['per_form']) ) {
         foreach ( $d['per_form'] as $f ) {
-            $name      = esc_html( $f->nome ?: 'Formulário sem nome' );
+            $name      = esc_html( $f->nome ?: __( 'Unnamed form', 'wp-bonjour-hi-forms' ) );
             $pct_spam  = $f->total > 0 ? round($f->spam / $f->total * 100) : 0;
             $bar_width = $d['total'] > 0 ? round((int)$f->total / $d['total'] * 120) : 0;
             $form_rows .= '<tr>
@@ -4306,7 +4265,7 @@ function mif_render_digest_email( array $d ) {
             </tr>';
         }
     } else {
-        $form_rows = '<tr><td colspan="4" style="padding:16px;text-align:center;color:#94a3b8;font-size:13px;">Nenhum envio no período.</td></tr>';
+        $form_rows = '<tr><td colspan="4" style="padding:16px;text-align:center;color:#94a3b8;font-size:13px;">' . esc_html__( 'No submissions in this period.', 'wp-bonjour-hi-forms' ) . '</td></tr>';
     }
 
     /* Top subjects */
@@ -4328,8 +4287,8 @@ function mif_render_digest_email( array $d ) {
 
     ob_start(); ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumo de Formulários — <?php echo esc_html($site); ?></title></head>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?php echo esc_html__( 'Form Summary', 'wp-bonjour-hi-forms' ); ?> — <?php echo esc_html($site); ?></title></head>
 <body style="margin:0;padding:0;background:#f8fafc;font-family:'Helvetica Neue',Arial,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f8fafc;padding:32px 16px;">
 <tr><td align="center">
@@ -4339,15 +4298,15 @@ function mif_render_digest_email( array $d ) {
   <tr><td style="background:linear-gradient(135deg,#0072ff 0%,#00c6ff 100%);padding:32px 40px;">
     <table width="100%"><tr>
       <td>
-        <div style="font-size:11px;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;">Resumo automático</div>
-        <div style="font-size:24px;font-weight:700;color:#fff;line-height:1.2;">📊 Relatório de Formulários</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;"><?php esc_html_e( 'Automatic summary', 'wp-bonjour-hi-forms' ); ?></div>
+        <div style="font-size:24px;font-weight:700;color:#fff;line-height:1.2;">📊 <?php esc_html_e( 'Forms Report', 'wp-bonjour-hi-forms' ); ?></div>
         <div style="font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;"><?php echo esc_html($site); ?> · <?php echo $date_from; ?> – <?php echo $date_to; ?></div>
       </td>
       <td align="right" style="vertical-align:top;">
         <div style="background:rgba(255,255,255,.2);border-radius:10px;padding:8px 14px;display:inline-block;">
-          <div style="font-size:11px;color:rgba(255,255,255,.8);text-align:center;">Período</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.8);text-align:center;"><?php esc_html_e( 'Period', 'wp-bonjour-hi-forms' ); ?></div>
           <div style="font-size:22px;font-weight:700;color:#fff;text-align:center;"><?php echo $period; ?></div>
-          <div style="font-size:11px;color:rgba(255,255,255,.8);text-align:center;">dias</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.8);text-align:center;"><?php esc_html_e( 'days', 'wp-bonjour-hi-forms' ); ?></div>
         </div>
       </td>
     </tr></table>
@@ -4359,50 +4318,50 @@ function mif_render_digest_email( array $d ) {
     <tr>
       <td width="25%" style="background:#eff6ff;border-radius:12px;padding:18px;text-align:center;">
         <div style="font-size:28px;font-weight:700;color:#0072ff;"><?php echo number_format($d['total']); ?></div>
-        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;">Total</div>
+        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;"><?php esc_html_e( 'Total', 'wp-bonjour-hi-forms' ); ?></div>
         <div style="font-size:11px;margin-top:4px;"><?php echo $trend_html; ?></div>
       </td>
       <td width="25%" style="background:#f0fdf4;border-radius:12px;padding:18px;text-align:center;">
         <div style="font-size:28px;font-weight:700;color:#059669;"><?php echo number_format($d['sent']); ?></div>
-        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;">Enviados</div>
-        <div style="font-size:11px;color:#059669;margin-top:4px;"><?php echo $deliv; ?>% entregues</div>
+        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;"><?php esc_html_e( 'Sent', 'wp-bonjour-hi-forms' ); ?></div>
+        <div style="font-size:11px;color:#059669;margin-top:4px;"><?php echo sprintf( esc_html__( '%s%% delivered', 'wp-bonjour-hi-forms' ), $deliv ); ?></div>
       </td>
       <td width="25%" style="background:#fffbeb;border-radius:12px;padding:18px;text-align:center;">
         <div style="font-size:28px;font-weight:700;color:#d97706;"><?php echo number_format($d['spam']); ?></div>
-        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;">Spam/Bloq.</div>
-        <div style="font-size:11px;color:#d97706;margin-top:4px;"><?php echo $spam_rate; ?>% do total</div>
+        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;"><?php esc_html_e( 'Spam/Blocked', 'wp-bonjour-hi-forms' ); ?></div>
+        <div style="font-size:11px;color:#d97706;margin-top:4px;"><?php echo sprintf( esc_html__( '%s%% of total', 'wp-bonjour-hi-forms' ), $spam_rate ); ?></div>
       </td>
       <td width="25%" style="background:#fef2f2;border-radius:12px;padding:18px;text-align:center;">
         <div style="font-size:28px;font-weight:700;color:#dc2626;"><?php echo number_format($d['error']); ?></div>
-        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;">Erros</div>
-        <div style="font-size:11px;color:#94a3b8;margin-top:4px;">falhas SMTP</div>
+        <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;"><?php esc_html_e( 'Errors', 'wp-bonjour-hi-forms' ); ?></div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:4px;"><?php esc_html_e( 'SMTP failures', 'wp-bonjour-hi-forms' ); ?></div>
       </td>
     </tr>
     </table>
   </td></tr>
 
-  <!-- POR FORMULÁRIO -->
+  <!-- PER FORM -->
   <tr><td style="padding:28px 40px 0;">
-    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#374151;margin-bottom:12px;">Desempenho por formulário</div>
+    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#374151;margin-bottom:12px;"><?php esc_html_e( 'Performance by form', 'wp-bonjour-hi-forms' ); ?></div>
     <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
       <tr style="background:#f8fafc;">
-        <th style="padding:10px 16px;text-align:left;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">Formulário</th>
-        <th style="padding:10px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">Total</th>
-        <th style="padding:10px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">Enviados</th>
-        <th style="padding:10px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">Volume</th>
+        <th style="padding:10px 16px;text-align:left;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;"><?php esc_html_e( 'Form', 'wp-bonjour-hi-forms' ); ?></th>
+        <th style="padding:10px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;"><?php esc_html_e( 'Total', 'wp-bonjour-hi-forms' ); ?></th>
+        <th style="padding:10px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;"><?php esc_html_e( 'Sent', 'wp-bonjour-hi-forms' ); ?></th>
+        <th style="padding:10px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;"><?php esc_html_e( 'Volume', 'wp-bonjour-hi-forms' ); ?></th>
       </tr>
       <?php echo $form_rows; ?>
     </table>
   </td></tr>
 
   <?php if ( ! empty($d['top_subjects']) ): ?>
-  <!-- TOP ASSUNTOS -->
+  <!-- TOP SUBJECTS -->
   <tr><td style="padding:24px 40px 0;">
-    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#374151;margin-bottom:12px;">Assuntos mais frequentes</div>
+    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#374151;margin-bottom:12px;"><?php esc_html_e( 'Top subjects', 'wp-bonjour-hi-forms' ); ?></div>
     <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
       <tr style="background:#f8fafc;">
-        <th style="padding:8px 16px;text-align:left;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">Assunto</th>
-        <th style="padding:8px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">Qtd</th>
+        <th style="padding:8px 16px;text-align:left;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;"><?php esc_html_e( 'Subject', 'wp-bonjour-hi-forms' ); ?></th>
+        <th style="padding:8px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;"><?php esc_html_e( 'Count', 'wp-bonjour-hi-forms' ); ?></th>
         <th style="padding:8px 16px;text-align:center;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">%</th>
       </tr>
       <?php echo $subj_rows; ?>
@@ -4413,7 +4372,7 @@ function mif_render_digest_email( array $d ) {
   <!-- CTA BUTTON -->
   <tr><td style="padding:28px 40px;">
     <table width="100%"><tr><td align="center">
-      <a href="<?php echo esc_url($admin_url); ?>" style="display:inline-block;background:linear-gradient(135deg,#0072ff,#00c6ff);color:#fff;text-decoration:none;padding:14px 32px;border-radius:10px;font-size:14px;font-weight:700;letter-spacing:.02em;">Ver relatório completo →</a>
+      <a href="<?php echo esc_url($admin_url); ?>" style="display:inline-block;background:linear-gradient(135deg,#0072ff,#00c6ff);color:#fff;text-decoration:none;padding:14px 32px;border-radius:10px;font-size:14px;font-weight:700;letter-spacing:.02em;"><?php esc_html_e( 'View full report →', 'wp-bonjour-hi-forms' ); ?></a>
     </td></tr></table>
   </td></tr>
 
@@ -4421,10 +4380,10 @@ function mif_render_digest_email( array $d ) {
   <tr><td style="background:#f8fafc;padding:20px 40px;border-top:1px solid #e2e8f0;">
     <table width="100%"><tr>
       <td style="font-size:11px;color:#94a3b8;">
-        Enviado automaticamente por <strong>WP Bonjour Hi Forms</strong> · <a href="<?php echo esc_url($site_url); ?>" style="color:#0072ff;text-decoration:none;"><?php echo esc_html($site); ?></a>
+        <?php echo wp_kses( __( 'Automatically sent by <strong>WP Bonjour Hi Forms</strong>', 'wp-bonjour-hi-forms' ), ['strong'=>[]] ); ?> · <a href="<?php echo esc_url($site_url); ?>" style="color:#0072ff;text-decoration:none;"><?php echo esc_html($site); ?></a>
       </td>
       <td align="right" style="font-size:11px;color:#94a3b8;">
-        <a href="<?php echo esc_url(admin_url('options-general.php?page=wp-bonjour-hi-forms')); ?>" style="color:#94a3b8;">Gerenciar resumos</a>
+        <a href="<?php echo esc_url(admin_url('options-general.php?page=wp-bonjour-hi-forms')); ?>" style="color:#94a3b8;"><?php esc_html_e( 'Manage digests', 'wp-bonjour-hi-forms' ); ?></a>
       </td>
     </tr></table>
   </td></tr>
@@ -4461,7 +4420,7 @@ function mif_send_digest() {
     if ( $data['total'] === 0 ) return;
 
     $site    = get_bloginfo('name');
-    $subject = sprintf('[%s] Resumo de %d dias — %d contatos recebidos', $site, $days, $data['total']);
+    $subject = sprintf( __( '[%1$s] %2$d-day Summary — %3$d contacts received', 'wp-bonjour-hi-forms' ), $site, $days, $data['total'] );
     $html    = mif_render_digest_email($data);
 
     $headers = [
@@ -4523,7 +4482,7 @@ if ( ! function_exists( 'mif_ai_call_groq' ) ) {
 function mif_ai_call_groq( array $messages, int $max_tokens = 600, float $temperature = 0.4 ) {
     $key   = mif_decrypt( mif_get('ai_groq_key') );
     $model = mif_get('ai_model_groq') ?: 'llama-3.3-70b-versatile';
-    if ( empty($key) ) return ['error' => 'Chave da Groq não configurada.'];
+    if ( empty($key) ) return ['error' => __( 'Groq API key is not configured.', 'wp-bonjour-hi-forms' )];
 
     $response = wp_remote_post( 'https://api.groq.com/openai/v1/chat/completions', [
         'headers'   => [ 'Content-Type' => 'application/json', 'Authorization' => 'Bearer ' . $key ],
@@ -4535,7 +4494,7 @@ function mif_ai_call_groq( array $messages, int $max_tokens = 600, float $temper
     if ( is_wp_error($response) ) return ['error' => $response->get_error_message()];
     $body = json_decode( wp_remote_retrieve_body($response), true );
     if ( isset($body['choices'][0]['message']['content']) ) return ['reply' => $body['choices'][0]['message']['content']];
-    return ['error' => $body['error']['message'] ?? 'Erro na Groq.'];
+    return ['error' => $body['error']['message'] ?? __( 'Groq error.', 'wp-bonjour-hi-forms' )];
 }
 }
 
@@ -4544,7 +4503,7 @@ if ( ! function_exists( 'mif_ai_call_openai' ) ) {
 function mif_ai_call_openai( array $messages, int $max_tokens = 600, float $temperature = 0.4 ) {
     $key   = mif_decrypt( mif_get('ai_openai_key') );
     $model = mif_get('ai_model_openai') ?: 'gpt-4o-mini';
-    if ( empty($key) ) return ['error' => 'Chave da OpenAI não configurada.'];
+    if ( empty($key) ) return ['error' => __( 'OpenAI API key is not configured.', 'wp-bonjour-hi-forms' )];
 
     $response = wp_remote_post( 'https://api.openai.com/v1/chat/completions', [
         'headers'   => [ 'Content-Type' => 'application/json', 'Authorization' => 'Bearer ' . $key ],
@@ -4556,7 +4515,7 @@ function mif_ai_call_openai( array $messages, int $max_tokens = 600, float $temp
     if ( is_wp_error($response) ) return ['error' => $response->get_error_message()];
     $body = json_decode( wp_remote_retrieve_body($response), true );
     if ( isset($body['choices'][0]['message']['content']) ) return ['reply' => $body['choices'][0]['message']['content']];
-    return ['error' => $body['error']['message'] ?? 'Erro na OpenAI.'];
+    return ['error' => $body['error']['message'] ?? __( 'OpenAI error.', 'wp-bonjour-hi-forms' )];
 }
 }
 
@@ -4564,7 +4523,7 @@ function mif_ai_call_openai( array $messages, int $max_tokens = 600, float $temp
 if ( ! function_exists( 'mif_ai_call_gemini' ) ) {
 function mif_ai_call_gemini( array $messages, int $max_tokens = 600, float $temperature = 0.4 ) {
     $key = mif_decrypt( mif_get('ai_gemini_key') );
-    if ( empty($key) ) return ['error' => 'Chave do Gemini não configurada.'];
+    if ( empty($key) ) return ['error' => __( 'Gemini API key is not configured.', 'wp-bonjour-hi-forms' )];
 
     // Convert OpenAI-style messages to Gemini format
     $system = '';
@@ -4596,7 +4555,7 @@ function mif_ai_call_gemini( array $messages, int $max_tokens = 600, float $temp
     if ( isset($data['candidates'][0]['content']['parts'][0]['text']) ) {
         return ['reply' => $data['candidates'][0]['content']['parts'][0]['text']];
     }
-    return ['error' => $data['error']['message'] ?? 'Erro desconhecido no Gemini.'];
+    return ['error' => $data['error']['message'] ?? __( 'Unknown Gemini error.', 'wp-bonjour-hi-forms' )];
 }
 }
 
@@ -4605,7 +4564,7 @@ if ( ! function_exists( 'mif_ai_call_cerebras' ) ) {
 function mif_ai_call_cerebras( array $messages, int $max_tokens = 600, float $temperature = 0.4 ) {
     $key   = mif_decrypt( mif_get('ai_cerebras_key') );
     $model = mif_get('ai_model_cerebras') ?: 'llama-3.3-70b';
-    if ( empty($key) ) return ['error' => 'Chave do Cerebras não configurada.'];
+    if ( empty($key) ) return ['error' => __( 'Cerebras API key is not configured.', 'wp-bonjour-hi-forms' )];
 
     $response = wp_remote_post( 'https://api.cerebras.ai/v1/chat/completions', [
         'headers'   => [ 'Content-Type' => 'application/json', 'Authorization' => 'Bearer ' . $key ],
@@ -4617,7 +4576,7 @@ function mif_ai_call_cerebras( array $messages, int $max_tokens = 600, float $te
     if ( is_wp_error($response) ) return ['error' => $response->get_error_message()];
     $body = json_decode( wp_remote_retrieve_body($response), true );
     if ( isset($body['choices'][0]['message']['content']) ) return ['reply' => $body['choices'][0]['message']['content']];
-    return ['error' => $body['error']['message'] ?? 'Erro no Cerebras.'];
+    return ['error' => $body['error']['message'] ?? __( 'Cerebras error.', 'wp-bonjour-hi-forms' )];
 }
 }
 
@@ -4625,8 +4584,8 @@ if ( ! function_exists( 'mif_ai_call_openrouter' ) ) {
 function mif_ai_call_openrouter( array $messages, int $max_tokens = 600, float $temperature = 0.4 ) {
     $key   = mif_decrypt( mif_get('ai_openrouter_key') );
     $model = mif_get('ai_model_openrouter');
-    if ( empty($key) )   return ['error' => 'Chave do OpenRouter não configurada.'];
-    if ( empty($model) ) return ['error' => 'Selecione um modelo do OpenRouter nas configurações.'];
+    if ( empty($key) )   return ['error' => __( 'OpenRouter API key is not configured.', 'wp-bonjour-hi-forms' )];
+    if ( empty($model) ) return ['error' => __( 'Select an OpenRouter model in settings.', 'wp-bonjour-hi-forms' )];
 
     $response = wp_remote_post( 'https://openrouter.ai/api/v1/chat/completions', [
         'headers'   => [
@@ -4643,9 +4602,9 @@ function mif_ai_call_openrouter( array $messages, int $max_tokens = 600, float $
     if ( is_wp_error($response) ) return ['error' => $response->get_error_message()];
     $code = wp_remote_retrieve_response_code($response);
     $body = json_decode( wp_remote_retrieve_body($response), true );
-    if ( $code === 404 ) return ['error' => 'Modelo não encontrado no OpenRouter. O catálogo de modelos :free muda com frequência — selecione outro modelo.'];
+    if ( $code === 404 ) return ['error' => __( 'Model not found on OpenRouter. The :free model catalog changes frequently — please select another model.', 'wp-bonjour-hi-forms' )];
     if ( isset($body['choices'][0]['message']['content']) ) return ['reply' => $body['choices'][0]['message']['content']];
-    return ['error' => $body['error']['message'] ?? 'Erro no OpenRouter.'];
+    return ['error' => $body['error']['message'] ?? __( 'OpenRouter error.', 'wp-bonjour-hi-forms' )];
 }
 }
 
@@ -4653,7 +4612,7 @@ if ( ! function_exists( 'mif_ai_call_anthropic' ) ) {
 function mif_ai_call_anthropic( array $messages, int $max_tokens = 600, float $temperature = 0.4 ) {
     $key   = mif_decrypt( mif_get('ai_anthropic_key') );
     $model = mif_get('ai_model_anthropic') ?: 'claude-haiku-4-5';
-    if ( empty($key) ) return ['error' => 'Chave da Anthropic não configurada.'];
+    if ( empty($key) ) return ['error' => __( 'Anthropic API key is not configured.', 'wp-bonjour-hi-forms' )];
 
     // Extract system prompt (sent separately for Anthropic)
     $system   = '';
@@ -4839,8 +4798,8 @@ add_action( 'wp_footer', function () {
 
     $cor        = preg_match('/^#[0-9a-fA-F]{3,6}$/', mif_get('ai_bubble_cor') ?: '') ? mif_get('ai_bubble_cor') : '#7c3aed';
     $pos_right  = mif_get('ai_bubble_pos') !== 'left';
-    $bot_nome   = esc_html( mif_get('ai_nome_bot') ?: 'Assistente Virtual' );
-    $msg_inicial= esc_js( mif_get('ai_msg_inicial') ?: 'Olá! Como posso ajudar?' );
+    $bot_nome   = esc_html( mif_get('ai_nome_bot') ?: __( 'Virtual Assistant', 'wp-bonjour-hi-forms' ) );
+    $msg_inicial= esc_js( mif_get('ai_msg_inicial') ?: __( 'Hello! How can I help?', 'wp-bonjour-hi-forms' ) );
     $pedir_lead = mif_get('ai_pedir_lead') === '1';
     $oferecer_wa= mif_get('ai_oferecer_wa') === '1' && mif_get('wa_bubble_ativo') === '1' && ! empty(mif_get('wa_bubble_numero'));
     $wa_numero  = preg_replace('/\D/', '', mif_get('wa_bubble_numero') ?: mif_get('wa_numero_admin'));
@@ -4881,31 +4840,31 @@ add_action( 'wp_footer', function () {
         <div id="mif-ai-chat">
             <div class="mif-ai-head">
                 <div class="mif-ai-avatar">🤖</div>
-                <div><strong><?php echo $bot_nome; ?></strong><span>Atendimento por IA</span></div>
-                <button class="mif-ai-close" onclick="mifAiToggle()" aria-label="Fechar">&times;</button>
+                <div><strong><?php echo $bot_nome; ?></strong><span><?php esc_html_e( 'AI Support', 'wp-bonjour-hi-forms' ); ?></span></div>
+                <button class="mif-ai-close" onclick="mifAiToggle()" aria-label="<?php echo esc_attr__( 'Close', 'wp-bonjour-hi-forms' ); ?>">&times;</button>
             </div>
             <div class="mif-ai-body" id="mif-ai-body"></div>
 
             <div class="mif-ai-lead-form" id="mif-ai-lead-form">
-                <input type="text"  id="mif-ai-lead-nome"  placeholder="Seu nome">
-                <input type="email" id="mif-ai-lead-email" placeholder="Seu e-mail">
-                <input type="tel"   id="mif-ai-lead-tel"    placeholder="Seu telefone (opcional)">
-                <button type="button" onclick="mifAiSaveLead()">Enviar meus dados</button>
+                <input type="text"  id="mif-ai-lead-nome"  placeholder="<?php echo esc_attr__( 'Your name', 'wp-bonjour-hi-forms' ); ?>">
+                <input type="email" id="mif-ai-lead-email" placeholder="<?php echo esc_attr__( 'Your email', 'wp-bonjour-hi-forms' ); ?>">
+                <input type="tel"   id="mif-ai-lead-tel"   placeholder="<?php echo esc_attr__( 'Your phone (optional)', 'wp-bonjour-hi-forms' ); ?>">
+                <button type="button" onclick="mifAiSaveLead()"><?php esc_html_e( 'Send my details', 'wp-bonjour-hi-forms' ); ?></button>
             </div>
 
             <?php if ($oferecer_wa): ?>
             <a href="#" id="mif-ai-wa-link" class="mif-ai-wa-cta" target="_blank" style="display:none;">
-                💬 Continuar no WhatsApp
+                💬 <?php esc_html_e( 'Continue on WhatsApp', 'wp-bonjour-hi-forms' ); ?>
             </a>
             <?php endif; ?>
 
             <div class="mif-ai-footer">
-                <input type="text" id="mif-ai-input" placeholder="Digite sua mensagem…" onkeypress="if(event.key==='Enter')mifAiSend();">
-                <button onclick="mifAiSend()" aria-label="Enviar">→</button>
+                <input type="text" id="mif-ai-input" placeholder="<?php echo esc_attr__( 'Type your message…', 'wp-bonjour-hi-forms' ); ?>" onkeypress="if(event.key==='Enter')mifAiSend();">
+                <button onclick="mifAiSend()" aria-label="<?php echo esc_attr__( 'Send', 'wp-bonjour-hi-forms' ); ?>">→</button>
             </div>
         </div>
 
-        <button id="mif-ai-btn" onclick="mifAiToggle()">🤖 Falar com assistente</button>
+        <button id="mif-ai-btn" onclick="mifAiToggle()">🤖 <?php esc_html_e( 'Chat with assistant', 'wp-bonjour-hi-forms' ); ?></button>
     </div>
 
     <script>
@@ -4934,7 +4893,7 @@ add_action( 'wp_footer', function () {
             var div = document.createElement('div');
             div.className = 'mif-ai-typing';
             div.id = 'mif-ai-typing-indicator';
-            div.textContent = 'digitando…';
+            div.textContent = '<?php echo esc_js( __( 'typing…', 'wp-bonjour-hi-forms' ) ); ?>';
             body.appendChild(div);
             body.scrollTop = body.scrollHeight;
         }
@@ -4980,18 +4939,18 @@ add_action( 'wp_footer', function () {
                     if (oferecerWa) {
                         var waLink = document.getElementById('mif-ai-wa-link');
                         if (waLink) {
-                            var resumo = history.map(function(h){ return (h.role==='user'?'Cliente: ':'Assistente: ')+h.content; }).join('\\n');
-                            waLink.href = 'https://wa.me/'+waNumero+'?text='+encodeURIComponent('Olá! Vim do chat do site.\\n\\n'+resumo.slice(-500));
+                            var resumo = history.map(function(h){ return (h.role==='user'?'<?php echo esc_js( __( 'Client: ', 'wp-bonjour-hi-forms' ) ); ?>':'<?php echo esc_js( __( 'Assistant: ', 'wp-bonjour-hi-forms' ) ); ?>')+h.content; }).join('\\n');
+                            waLink.href = 'https://wa.me/'+waNumero+'?text='+encodeURIComponent('<?php echo esc_js( __( 'Hello! I came from the website chat.', 'wp-bonjour-hi-forms' ) ); ?>\\n\\n'+resumo.slice(-500));
                             waLink.style.display = 'flex';
                         }
                     }
                 } else {
-                    addMsg('assistant', 'Desculpe, tive um problema técnico. Tente novamente em instantes.');
+                    addMsg('assistant', '<?php echo esc_js( __( 'Sorry, I encountered a technical issue. Please try again shortly.', 'wp-bonjour-hi-forms' ) ); ?>');
                 }
             })
             .catch(function(){
                 removeTyping();
-                addMsg('assistant', 'Não consegui me conectar agora. Tente novamente.');
+                addMsg('assistant', '<?php echo esc_js( __( 'Could not connect right now. Please try again.', 'wp-bonjour-hi-forms' ) ); ?>');
             });
         };
 
@@ -4999,9 +4958,9 @@ add_action( 'wp_footer', function () {
             var nome = document.getElementById('mif-ai-lead-nome').value.trim();
             var email= document.getElementById('mif-ai-lead-email').value.trim();
             var tel  = document.getElementById('mif-ai-lead-tel').value.trim();
-            if (!nome && !email) { alert('Preencha ao menos nome ou e-mail.'); return; }
+            if (!nome && !email) { alert('<?php echo esc_js( __( 'Please enter at least your name or email.', 'wp-bonjour-hi-forms' ) ); ?>'); return; }
 
-            var resumo = history.map(function(h){ return (h.role==='user'?'Cliente: ':'Assistente: ')+h.content; }).join('\\n');
+            var resumo = history.map(function(h){ return (h.role==='user'?'<?php echo esc_js( __( 'Client: ', 'wp-bonjour-hi-forms' ) ); ?>':'<?php echo esc_js( __( 'Assistant: ', 'wp-bonjour-hi-forms' ) ); ?>')+h.content; }).join('\\n');
 
             fetch(ajaxUrl, {
                 method:'POST',
@@ -5014,7 +4973,7 @@ add_action( 'wp_footer', function () {
             }).then(function(r){ return r.json(); }).then(function(d){
                 leadCaptured = true;
                 document.getElementById('mif-ai-lead-form').style.display = 'none';
-                addMsg('assistant', 'Obrigado, ' + nome + '! Seus dados foram registrados. Em breve nossa equipe entrará em contato. 😊');
+                addMsg('assistant', '<?php echo esc_js( __( 'Thank you, ', 'wp-bonjour-hi-forms' ) ); ?>' + nome + '<?php echo esc_js( __( '! Your details have been saved. Our team will contact you soon. 😊', 'wp-bonjour-hi-forms' ) ); ?>');
             });
         };
     })();
